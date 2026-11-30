@@ -1,0 +1,84 @@
+# Built with Kition — products made on top of the kits (Kition SDK). They live in
+# the Product Galaxy on the star map, on /built-with/ and under each planet page.
+#
+# Rules (docs/development.md, "Built with Kition"; .github/CONTRIBUTING.md for submissions):
+# - Free to submit and free to list. No paid ranking, no featured slots, no ads.
+# - Order: editors_pick first, then newest `added` first. Every product planet is the same size.
+# - Listing needs a public, working product with the "Built with Kition" badge linking back.
+#   Products made by Kition itself are marked `by_kition` and do not need the badge.
+#   First-party prototypes can be listed as preview without a public URL.
+# - Never invent a product, a number, a review or a user count. Leave out fields you cannot source.
+# - Links to someone else's site carry rel="nofollow ugc" until `badge_verified` is true.
+# - Only the maintainer sets `editors_pick`.
+#
+# kits:     ids from data/universe.yaml, in the fixed order motion, note … design
+# delivery: embed | script | headless | mcp
+# collab:   none | cloud | server (leave out when unknown)
+# category: office | design | video | engineering | education | developer-tools | ai-agent | other
+# status:   live | preview | paused (paused stays online but leaves the star map)
+# planet:   how the product's planet looks: { look, color, ring, moons } (CONTRIBUTING.md, "Your planet");
+#           every product planet is the same size
+
+products:
+  - id: kition
+    name: Kition Desktop
+    planet: { look: terra, color: '#8b7cf0', moons: 1 }
+    url: https://kition.ai
+    by_kition: true
+    tagline: Desktop AI workspace for connected documents, structured tables, editable designs, whiteboards, visual workflows and reviewable AI agents.
+    tagline_zh: 桌面 AI 工作台：互相关联的文档、结构化表格、可编辑的设计、白板、可视化工作流，以及可审阅的 AI Agent。
+    description: >-
+      Kition Desktop is the first product built on the kits. It opens each kit's own editor inside the app, so one
+      workspace edits Markdown notes, tables, whiteboards, PSDs, videos, DOCX, XLSX, PPTX, PDFs, vector art,
+      page layouts, motion graphics, DXF drawings, HTML, 3D scenes and interface designs. When no editor is open, its agent drives the same kits
+      headless, and the kit tools are also served to other AI harnesses over MCP.
+    description_zh: >-
+      Kition Desktop 是第一个用这些 kit 搭起来的产品。它在应用里直接打开每个 kit 自己的编辑器，一个工作台就能编辑
+      Markdown 笔记、表格、白板、PSD、视频、DOCX、XLSX、PPTX、PDF、矢量图、版式、动态图形、DXF 图纸、HTML、三维场景和界面设计。
+      没有打开编辑器时，Agent 以无界面方式驱动同样的 kit；这些 kit 工具也通过 MCP 提供给其他 AI 工具。
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
+    delivery: [embed, headless, mcp]
+    category: office
+    author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
+    open_source: https://github.com/KitionAI/kition
+    screenshot: /assets/products/kition.webp
+    badge_verified: false
+    editors_pick: false
+    status: live
+    added: 2026-10-25
+    last_checked: 2026-10-25
+    sources:
+      - https://kition.ai (tagline, 2026-10-25)
+      - KitionAI/kition docs/kits.md (kit editors in the app, headless kits, the MCP endpoint)
+
+  - id: kition-one
+    name: Kition One
+    planet: { look: city, color: '#4fd8c8', ring: true }
+    by_kition: true
+    tagline: A browser workspace built on the Kition SDK, bringing professional editors, personal and team spaces, and content permissions together.
+    tagline_zh: 基于 Kition SDK 的浏览器工作空间，把专业编辑器、个人与团队空间、文件权限连接在一起。
+    description: >-
+      Kition One is a self-hosted team workspace built only on the Kition SDK and kit packages; it is not
+      released yet. It embeds 16 kit editors for documents, spreadsheets, slides, PDFs, tables, whiteboards,
+      design, media, CAD, HTML and 3D scenes, and creates files through the same kits' headless engines.
+      Organizations get accounts with SSO, personal and team spaces, folders, content permissions, share
+      links, version history, trash, a wiki, full-text search, comments and an inbox. Its built-in sync
+      server gives real-time co-editing for 15 of the 16 kinds, and AI agents, the built-in one or any MCP
+      agent, edit a draft that a person compares and merges.
+    description_zh: >-
+      Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入 16 个 kit 的编辑器，
+      覆盖文档、表格、幻灯片、PDF、多维表、白板、设计、影像、CAD、HTML 和三维场景，并通过同一套 kit 的无界面引擎创建文件。
+      组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
+      全文搜索、评论和信箱。内置的同步服务器为 16 类文件中的 15 类提供实时协同；AI Agent（内置的或任意 MCP Agent）
+      在草稿中修改，由人比较和合并。
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
+    delivery: [embed, headless, mcp]
+    category: office
+    author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
+    badge_verified: false
+    editors_pick: false
+    status: preview
+    added: 2026-10-31
+    last_checked: 2026-11-20
+    sources:
+      - Kition, first party (not released yet)
