@@ -18,7 +18,8 @@ site:
     protocol: https://kitharness.org
     tessera: https://github.com/KitionAI/kition-tessera
     github: https://github.com/KitionAI/kition
-    download: https://github.com/KitionAI/kition/releases/latest
+    # the download page of Kition Desktop (macOS, Windows, Linux)
+    download: https://kition.ai/download
     # Built with Kition: submissions and reports are GitHub issue forms in this site's repo
     submit: https://github.com/KitionAI/kition-universe/issues/new?template=built-with-kition.yml
     report: https://github.com/KitionAI/kition-universe/issues/new?template=report-listing.yml
@@ -27,6 +28,9 @@ site:
     contributing: https://github.com/KitionAI/kition-universe/blob/main/.github/CONTRIBUTING.md
   facts:
     license: Apache-2.0
+    # Each planet's `version` is the kit version this Kition Desktop release ships: the pins in
+    # KitionAI/kition kits/kits.lock.json at the release's tag. Update both together.
+    desktop: 0.1.3
 
 star:
   name: Kit Harness Protocol
@@ -120,6 +124,7 @@ planets:
     kitId: kit.note
     planet: { en: Library Planet, zh: 图书馆星 }
     ext: .md
+    version: 0.1.1
     color: { light: "#5645d4", dark: "#8b7cf0" }
     surface: { style: bands, look: gas, size: 1.18, moons: 1, tilt: 0.2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -136,26 +141,26 @@ planets:
       zh: note 是 Kition 的 Markdown 文档 kit。实时预览写作、把笔记互相链接、插入表格、任务和公式；Agent 在草稿里直接改真实文件，由你审阅。
     capabilities:
       - id: links
-        building: { en: Backlink Library, zh: 反链图书馆 }
+        building: { en: Link Library, zh: 链接图书馆 }
         shape: dome
         title: { en: Connected notes, zh: 互相连接的笔记 }
         body:
-          en: Internal links, backlinks, tags and outlines tie notes together, with embeds, templates and daily notes.
-          zh: 内部链接、反向链接、标签和大纲把笔记连在一起，还有嵌入、模板和日记。
+          en: Links and wikilinks, tags and an outline tie notes together, with embeds and templates.
+          zh: 链接和双链、标签和大纲把笔记连在一起，还能嵌入笔记、插入模板。
       - id: diagrams
         building: { en: Diagram Observatory, zh: 图表天文台 }
         shape: spire
         title: { en: Diagrams and math, zh: 图表和公式 }
         body:
-          en: Mermaid diagrams and KaTeX math render right inside the Markdown.
-          zh: Mermaid 图表和 KaTeX 公式直接在 Markdown 里渲染。
+          en: Mermaid diagrams and LaTeX math are drawn right inside the Markdown.
+          zh: Mermaid 图表和 LaTeX 公式直接在 Markdown 里显示。
       - id: search
         building: { en: Search Stacks, zh: 检索书库 }
         shape: stack
-        title: { en: Full-text search, zh: 全文检索 }
+        title: { en: Find and export, zh: 查找和导出 }
         body:
-          en: Search every note in the workspace, then export finished work to PDF.
-          zh: 检索工作区里的所有笔记，写完可以导出成 PDF。
+          en: Find and replace with a match count and an outline of the headings; export to HTML or PDF.
+          zh: 查找替换（显示匹配数）和标题大纲；可导出 HTML 或 PDF。
       - id: review
         building: { en: Review Hall, zh: 审阅大厅 }
         shape: columns
@@ -191,7 +196,7 @@ planets:
     kitId: kit.table
     planet: { en: Warehouse Planet, zh: 仓库星 }
     ext: .ktable
-    version: 0.2.0
+    version: 0.1.1
     color: { light: "#0c8375", dark: "#3fd1bf" }
     surface: { style: grid, look: city, size: 0.95 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -204,8 +209,8 @@ planets:
     summary:
       en: >-
         table keeps typed records next to your knowledge: fields, attachments, links between tables, views
-        and dashboards. People edit it together live, and the agent reads and writes the same file.
-      zh: table 把带类型的记录放在知识旁边：字段、附件、表间关联、视图和仪表盘。多人可以实时一起编辑，Agent 读写的也是同一个文件。
+        and dashboards. The agent reads and writes the same file.
+      zh: table 把带类型的记录放在知识旁边：字段、附件、表间关联、视图和仪表盘。Agent 读写的也是同一个文件。
     capabilities:
       - id: fields
         building: { en: Field Depot, zh: 字段仓库 }
@@ -235,13 +240,13 @@ planets:
         body:
           en: Import CSV, TSV and XLSX into a table; export CSV and Markdown.
           zh: 把 CSV、TSV、XLSX 导入成表格；导出 CSV 和 Markdown。
-      - id: workflows
-        building: { en: Workflow Rail, zh: 工作流轨道 }
+      - id: lookups
+        building: { en: Lookup Rail, zh: 查找轨道 }
         shape: screen
-        title: { en: Shared with workflows, zh: 和工作流共用 }
+        title: { en: Lookups and buttons, zh: 查找引用和按钮 }
         body:
-          en: Workflows and form or email sync read and write tables through the kit.
-          zh: 工作流、表单和邮件同步都通过这个 kit 读写表格。
+          en: Links and lookups across tables, rollups, and button cells that open a link or run a host workflow.
+          zh: 表间关联和查找引用、汇总，按钮单元格可以打开链接或运行宿主的工作流。
     formats:
       native: [".ktable"]
       opens: [".csv", ".tsv", ".xlsx"]
@@ -251,7 +256,7 @@ planets:
       - { name: field.add, what: { en: Add a field, zh: 新增字段 } }
       - { name: tableView.add, what: { en: Create a view, zh: 新建视图 } }
       - { name: file.runImport, what: { en: Import a file, zh: 导入文件 } }
-      - { name: file.exportCsv, what: { en: Export CSV, zh: 导出 CSV } }
+      - { name: file.export, what: { en: Export CSV or Markdown, zh: 导出 CSV 或 Markdown } }
       - { name: dashboard.set, what: { en: Build a dashboard, zh: 搭建仪表盘 } }
     ship:
       en: Agent ship landing on table to read receipt photos into records
@@ -264,6 +269,7 @@ planets:
     kitId: kit.board
     planet: { en: Doodle Planet, zh: 涂鸦星 }
     ext: .kboard
+    version: 0.1.1
     color: { light: "#966e00", dark: "#ffd04d" }
     surface: { style: patches, look: terra, size: 1.0, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -336,7 +342,7 @@ planets:
     kitId: kit.photo
     planet: { en: Darkroom Planet, zh: 暗房星 }
     ext: .psd
-    version: 0.4.16
+    version: 0.1.2
     color: { light: "#087fa1", dark: "#4ccbf0" }
     surface: { style: swirl, look: storm, size: 1.1, tilt: 0.5 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -411,7 +417,7 @@ planets:
     kitId: kit.film
     planet: { en: Cinema Planet, zh: 电影星 }
     ext: .kfilm
-    version: 0.4.3
+    version: 0.1.1
     color: { light: "#2d2f3a", dark: "#a3a7b8" }
     surface: { style: bands, look: gas, size: 1.12, ring: true, tilt: 0.12 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -471,7 +477,7 @@ planets:
       - { name: timeline.place, what: { en: Place a clip on a track, zh: 把片段放到轨道上 } }
       - { name: edit.rippleDelete, what: { en: Ripple-delete a gap, zh: 波纹删除 } }
       - { name: caption.export, what: { en: Export captions, zh: 导出字幕 } }
-      - { name: file.exportMedia, what: { en: Render the video, zh: 渲染输出视频 } }
+      - { name: file.export, what: { en: Render the video, zh: 渲染输出视频 } }
     ship:
       en: Agent ship landing on film to trim clips and render an MP4
       zh: Agent 飞船降落 film，修剪片段并渲染 MP4
@@ -484,7 +490,7 @@ planets:
     kitId: kit.doc
     planet: { en: Press Planet, zh: 印刷星 }
     ext: .docx
-    version: 0.5.7
+    version: 0.1.1
     color: { light: "#2b5cd9", dark: "#6b9bff" }
     surface: { style: grid, look: terra, size: 1.05, tilt: 0.41 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -536,15 +542,15 @@ planets:
           en: Review tools for editing passes, plus PDF and PNG export.
           zh: 用于修订的审阅工具，以及 PDF、PNG 导出。
     formats:
-      native: [".docx"]
+      native: [".docx", ".kdoc"]
       opens: [".html", ".htm"]
     commands:
       - { name: text.insert, what: { en: Type text, zh: 输入文字 } }
       - { name: format.bold, what: { en: Make text bold, zh: 加粗 } }
       - { name: format.set, what: { en: Apply formatting, zh: 设置格式 } }
-      - { name: edit.replaceAll, what: { en: Find and replace everywhere, zh: 全部查找替换 } }
+      - { name: edit.replace, what: { en: Find and replace, one match or all, zh: 查找替换，单处或全部 } }
       - { name: page.pageNumberFormat, what: { en: Set page number format, zh: 设置页码格式 } }
-      - { name: file.exportPdf, what: { en: Export PDF, zh: 导出 PDF } }
+      - { name: file.export, what: { en: Export PDF or PNG, zh: 导出 PDF 或 PNG } }
     ship:
       en: Agent ship landing on doc to tidy the styles in a DOCX report
       zh: Agent 飞船降落 doc，整理一份 DOCX 报告的样式
@@ -556,7 +562,7 @@ planets:
     kitId: kit.sheet
     planet: { en: Finance Planet, zh: 金融星 }
     ext: .xlsx
-    version: 0.4.19
+    version: 0.1.1
     color: { light: "#1a8641", dark: "#4fd17b" }
     surface: { style: grid, look: city, size: 1.08, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -608,7 +614,7 @@ planets:
           en: Open and save XLSX and XLSM; open XLS, XLSB, ODS, CSV and templates to read them.
           zh: 打开并保存 XLSX、XLSM；打开 XLS、XLSB、ODS、CSV 和模板来读取。
     formats:
-      native: [".xlsx", ".xlsm"]
+      native: [".xlsx", ".xlsm", ".ksheet"]
       opens: [".xltx", ".xltm", ".xls", ".xlt", ".et", ".ett", ".xlsb", ".ods", ".csv"]
     commands:
       - { name: cell.set, what: { en: Set a cell, zh: 写入单元格 } }
@@ -616,8 +622,7 @@ planets:
       - { name: table.formatAs, what: { en: Format as a table, zh: 套用表格格式 } }
       - { name: conditionalFormat.apply, what: { en: Add conditional formatting, zh: 添加条件格式 } }
       - { name: edit.smartFill, what: { en: Fill a column from the pattern beside it, zh: 按旁边数据的规律填充一列 } }
-      - { name: file.exportCsv, what: { en: Export CSV, zh: 导出 CSV } }
-      - { name: file.exportPdf, what: { en: Export PDF, zh: 导出 PDF } }
+      - { name: file.export, what: { en: Export PDF, CSV or HTML, zh: 导出 PDF、CSV 或 HTML } }
     ship:
       en: Agent ship landing on sheet to fix formulas
       zh: Agent 飞船降落 sheet，修公式
@@ -629,7 +634,7 @@ planets:
     kitId: kit.slide
     planet: { en: Theater Planet, zh: 剧场星 }
     ext: .kslide
-    version: 0.5.10
+    version: 0.1.1
     color: { light: "#c0550d", dark: "#ff9a55" }
     surface: { style: swirl, look: gas, size: 1.3, moons: 2, tilt: 0.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -702,7 +707,7 @@ planets:
     kitId: kit.pdf
     planet: { en: Archive Planet, zh: 档案星 }
     ext: .pdf
-    version: 0.3.13
+    version: 0.1.1
     color: { light: "#db3527", dark: "#ff7a6b" }
     surface: { style: craters, look: rock, size: 0.86 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -776,7 +781,7 @@ planets:
     kitId: kit.vector
     planet: { en: Neon Planet, zh: 霓虹星 }
     ext: .kvector
-    version: 0.3.17
+    version: 0.1.1
     color: { light: "#58810f", dark: "#a6d64a" }
     surface: { style: grid, look: ice, size: 0.95, tilt: 0.6 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -850,7 +855,7 @@ planets:
     kitId: kit.layout
     planet: { en: Publishing Planet, zh: 出版星 }
     ext: .klayout
-    version: 0.3.5
+    version: 0.1.2
     color: { light: "#d32f8d", dark: "#f57bbd" }
     surface: { style: patches, look: dunes, size: 1.0 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -863,8 +868,9 @@ planets:
     summary:
       en: >-
         layout lays out pages: pages and guides, text threaded through frames, paragraph and character
-        styles, swatches, gradients and tables. People can co-edit the same layout in real time.
-      zh: layout 做页面排版：页面和参考线、在框架间串接的文字、段落和字符样式、色板、渐变和表格。多人可以实时协同编辑同一份版面。
+        styles, swatches, gradients and tables. An agent reads the pages, writes and formats text, and fixes
+        what the preflight check reports.
+      zh: layout 做页面排版：页面和参考线、在框架间串接的文字、段落和字符样式、色板、渐变和表格。Agent 读取页面、编写和设置文字格式，并修复预检报告的问题。
     capabilities:
       - id: pages
         building: { en: Page Press, zh: 页面印刷所 }
@@ -912,7 +918,7 @@ planets:
     kitId: kit.motion
     planet: { en: Fireworks Planet, zh: 烟花星 }
     ext: .kmotion
-    version: 0.3.17
+    version: 0.1.1
     color: { light: "#b03fd6", dark: "#d27cf0" }
     surface: { style: swirl, look: lava, size: 1.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -985,7 +991,7 @@ planets:
     kitId: kit.cad
     planet: { en: Construction Planet, zh: 工地星 }
     ext: .dxf
-    version: 0.3.18
+    version: 0.1.1
     color: { light: "#4f6d8a", dark: "#8eabc8" }
     surface: { style: craters, look: rock, size: 1.05, ring: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1038,7 +1044,7 @@ planets:
           en: Typed CAD commands at a command line; PDF, SVG and PNG export.
           zh: 在命令行输入 CAD 命令；可导出 PDF、SVG 和 PNG。
     formats:
-      native: [".dxf"]
+      native: [".dxf", ".kcad"]
       opens: []
     commands:
       - { name: line.add, what: { en: Draw a line, zh: 画直线 } }
@@ -1059,7 +1065,7 @@ planets:
     kitId: kit.html
     planet: { en: Web Planet, zh: 网页星 }
     ext: .html
-    version: 0.1.0
+    version: 0.1.1
     color: { light: "#b64b22", dark: "#ff986b" }
     surface: { style: grid, look: storm, size: 0.92, clouds: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1103,7 +1109,7 @@ planets:
     kitId: kit.scene
     planet: { en: Worldbuilding Planet, zh: 造物星 }
     ext: .kscene
-    version: 0.14.0
+    version: 0.1.1
     color: { light: "#9a5a22", dark: "#e3a46b" }
     surface: { style: craters, look: terra, size: 1.2, ring: true, moons: 2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1124,7 +1130,7 @@ planets:
         building: { en: Material Lab, zh: 材质实验室 }
         shape: dome
         title: { en: Materials and UVs, zh: 材质与 UV }
-        body: { en: Unwrap UVs, paint textures and build materials with shader nodes., zh: 展开 UV、绘制纹理，用着色器节点构建材质。 }
+        body: { en: Unwrap UVs and build materials with shader nodes., zh: 展开 UV，用着色器节点构建材质。 }
       - id: animation
         building: { en: Motion Dock, zh: 动画船坞 }
         shape: tower
@@ -1154,7 +1160,7 @@ planets:
     kitId: kit.design
     planet: { en: Interface Planet, zh: 界面星 }
     ext: .kdesign
-    version: 0.1.0
+    version: 0.1.1
     color: { light: "#00875f", dark: "#02da96" }
     surface: { style: patches, look: ice, size: 0.9, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)

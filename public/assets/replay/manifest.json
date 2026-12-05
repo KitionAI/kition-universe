@@ -10,7 +10,7 @@
    "zh": "画一张社区咖啡馆开业筹备的思维导图。"
   },
   "commands": 49,
-  "commit": "058a199d65",
+  "commit": "2d49665cb4",
   "frames": [
    {
     "img": "1.webp",
@@ -91,7 +91,7 @@
    "zh": "为这个迭代搭一块“开始、停止、继续”复盘白板，并列出行动项。"
   },
   "commands": 8,
-  "commit": "058a199d65",
+  "commit": "2d49665cb4",
   "frames": [
    {
     "img": "1.webp",
@@ -158,7 +158,7 @@
    "zh": "画一张 1:50 的两居室户型平面图，带家具和尺寸标注。"
   },
   "commands": 115,
-  "commit": "f5de8885a4",
+  "commit": "6efa2a8ded",
   "frames": [
    {
     "img": "1.webp",
@@ -239,7 +239,7 @@
    "zh": "画一张 DN100 管法兰图，包括主视图、带剖面线的剖视图和尺寸标注。"
   },
   "commands": 64,
-  "commit": "f5de8885a4",
+  "commit": "6efa2a8ded",
   "frames": [
    {
     "img": "1.webp",
@@ -307,7 +307,7 @@
    "zh": "用自动布局设计一个手机登录界面。"
   },
   "commands": 37,
-  "commit": "e28e286cc2",
+  "commit": "6038a87865",
   "frames": [
    {
     "img": "1.webp",
@@ -387,7 +387,7 @@
    "zh": "设计三屏的新手引导流程，并连成可点击的原型。"
   },
   "commands": 64,
-  "commit": "e28e286cc2",
+  "commit": "6038a87865",
   "frames": [
    {
     "img": "1.webp",
@@ -457,7 +457,7 @@
    "zh": "写一页年度影响力报告，包含关键数字和一张环形图。"
   },
   "commands": 77,
-  "commit": "53f0006c84",
+  "commit": "e84c09a17e",
   "frames": [
    {
     "img": "1.webp",
@@ -538,7 +538,7 @@
    "zh": "给森林短片配英文字幕，下面再加一行西班牙语。"
   },
   "commands": 13,
-  "commit": "419793ab39",
+  "commit": "44c9fa1b03",
   "frames": [
    {
     "img": "1.webp",
@@ -592,7 +592,7 @@
    "zh": "给访谈画面加一条滑入的人名条，写上姓名和身份。"
   },
   "commands": 19,
-  "commit": "419793ab39",
+  "commit": "44c9fa1b03",
   "frames": [
    {
     "img": "1.webp",
@@ -659,7 +659,7 @@
    "zh": "做一个咖啡订阅网站落地页的首屏。"
   },
   "commands": 1,
-  "commit": "caf6f811c5",
+  "commit": "d82477a67a",
   "frames": [
    {
     "img": "1.webp",
@@ -688,7 +688,7 @@
    "zh": "为社区花园排一份三折页，包括外页和内页。"
   },
   "commands": 152,
-  "commit": "03786e7eaf",
+  "commit": "8c62116bf9",
   "frames": [
    {
     "img": "1.webp",
@@ -771,7 +771,7 @@
    "zh": "排一本杂志的封面和一个专题跨页，正文在文本框之间串接。"
   },
   "commands": 114,
-  "commit": "03786e7eaf",
+  "commit": "8c62116bf9",
   "frames": [
    {
     "img": "1.webp",
@@ -854,7 +854,7 @@
    "zh": "做一条人名条动画：底板滑入，文字随后升起到位。"
   },
   "commands": 23,
-  "commit": "58494efe18",
+  "commit": "6d77f76a7b",
   "frames": [
    {
     "img": "1.webp",
@@ -921,7 +921,7 @@
    "zh": "做一个纪录片标题动画，旁边是一颗缓慢转动的带环行星。"
   },
   "commands": 18,
-  "commit": "58494efe18",
+  "commit": "6d77f76a7b",
   "frames": [
    {
     "img": "1.webp",
@@ -988,7 +988,7 @@
    "zh": "写一份力学公式复习单，公式用 LaTeX 排版。"
   },
   "commands": 5,
-  "commit": "2537034c4d",
+  "commit": "b6d47ee4cd",
   "frames": [
    {
     "img": "1.webp",
@@ -1042,7 +1042,7 @@
    "zh": "整理周会记录，勾掉已完成的行动项，并对一条决定留下评论。"
   },
   "commands": 6,
-  "commit": "2537034c4d",
+  "commit": "b6d47ee4cd",
   "frames": [
    {
     "img": "1.webp",
@@ -1109,7 +1109,7 @@
    "zh": "写一篇酸面团酵头指南，并链接到相关的笔记。"
   },
   "commands": 7,
-  "commit": "2537034c4d",
+  "commit": "b6d47ee4cd",
   "frames": [
    {
     "img": "1.webp",
@@ -1176,7 +1176,7 @@
    "zh": "填好设计服务协议，并替设计师一方签名。"
   },
   "commands": 44,
-  "commit": "7485c070ee",
+  "commit": "076a730f67",
   "frames": [
    {
     "img": "1.webp",
@@ -1244,7 +1244,7 @@
    "zh": "在备忘录公开前，涂黑其中的姓名、电话、邮箱和证人陈述段落。"
   },
   "commands": 23,
-  "commit": "7485c070ee",
+  "commit": "076a730f67",
   "frames": [
    {
     "img": "1.webp",
@@ -1311,7 +1311,7 @@
    "zh": "做一张复古演唱会海报，有条纹太阳、镜头光晕和发光的标题字。"
   },
   "commands": 40,
-  "commit": "cf9a559a56",
+  "commit": "8435da02dc",
   "frames": [
    {
     "img": "1.webp",
@@ -1392,7 +1392,7 @@
    "zh": "用色相/饱和度调整图层，把同一块亚麻面料做成四种配色。"
   },
   "commands": 34,
-  "commit": "cf9a559a56",
+  "commit": "8435da02dc",
   "frames": [
    {
     "img": "1.webp",
@@ -1473,7 +1473,7 @@
    "zh": "做一张 Instagram 用的方形语录卡片。"
   },
   "commands": 19,
-  "commit": "cf9a559a56",
+  "commit": "8435da02dc",
   "frames": [
    {
     "img": "1.webp",
@@ -1540,7 +1540,7 @@
    "zh": "建一个香水瓶模型，用玻璃和金色材质，并布好产品图的灯光。"
   },
   "commands": 38,
-  "commit": "96f79582aa",
+  "commit": "b1637fdde1",
   "frames": [
    {
     "img": "1.webp",
@@ -1623,7 +1623,7 @@
    "zh": "用三维搭一间小书房，并用等轴测视角取景。"
   },
   "commands": 62,
-  "commit": "96f79582aa",
+  "commit": "b1637fdde1",
   "frames": [
    {
     "img": "1.webp",
@@ -1707,7 +1707,7 @@
    "zh": "做一张家庭月度预算表，对比计划支出和实际支出。"
   },
   "commands": 18,
-  "commit": "70c8a64045",
+  "commit": "01386304e4",
   "frames": [
    {
     "img": "1.webp",
@@ -1788,7 +1788,7 @@
    "zh": "用数据透视表按区域和产品汇总本季度的订单。"
   },
   "commands": 24,
-  "commit": "70c8a64045",
+  "commit": "01386304e4",
   "frames": [
    {
     "img": "1.webp",
@@ -1868,7 +1868,7 @@
    "zh": "做一页季度业绩幻灯片，放三张指标卡和一张分区域营收图表。"
   },
   "commands": 20,
-  "commit": "4edfee6e0b",
+  "commit": "be0303c7ba",
   "frames": [
    {
     "img": "1.webp",
@@ -1935,7 +1935,7 @@
    "zh": "建一张销售管道表，把商机关联到客户公司，并配好视图和仪表盘。"
   },
   "commands": 20,
-  "commit": "039f24a96d",
+  "commit": "39ada1302b",
   "frames": [
    {
     "img": "1.webp",
@@ -2015,7 +2015,7 @@
    "zh": "为应用上线建一张任务跟踪表，带里程碑和多个视图。"
   },
   "commands": 17,
-  "commit": "039f24a96d",
+  "commit": "39ada1302b",
   "frames": [
    {
     "img": "1.webp",
@@ -2096,7 +2096,7 @@
    "zh": "在方格网格上画一套八个天气图标。"
   },
   "commands": 99,
-  "commit": "04a23c4c8f",
+  "commit": "84ff3b3a6c",
   "frames": [
    {
     "img": "1.webp",
@@ -2176,7 +2176,7 @@
    "zh": "用路径查找器做出四个标志图形，排在一张展示页上。"
   },
   "commands": 79,
-  "commit": "04a23c4c8f",
+  "commit": "84ff3b3a6c",
   "frames": [
    {
     "img": "1.webp",

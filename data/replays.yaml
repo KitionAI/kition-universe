@@ -12,7 +12,7 @@
 #   slide / training-deck    - no slide sample inserts audio or video.
 #   pdf / searchable-scans   - no pdf sample runs OCR or converts to PDF/A.
 #   vector / recolor         - no vector sample opens an .ai file or recolours a whole illustration.
-#   html / responsive-page   - no html sample changes the viewport size or colour scheme.
+#   html / page-check        - no html sample has been matched to the page check yet.
 #
 # Loose matches (kept; the goal says what the sample really does):
 #   note / design-doc        - a formula sheet with LaTeX math, not a design doc; no Mermaid sample exists.

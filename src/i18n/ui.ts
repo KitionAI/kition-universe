@@ -115,7 +115,7 @@ const en = {
   'faq.files.a': '{kit} saves {native}. {opens}',
   'faq.files.opens': 'It also opens {list}.',
   'faq.version.q': 'Which version of {kit} is this?',
-  'faq.version.a': 'The {kit} kit version shipped with Kition Desktop right now is {v}.',
+  'faq.version.a': 'Kition Desktop {desktop} ships version {v} of the {kit} kit.',
   'notfound.title': 'Lost in space',
   'notfound.body': 'This page drifted out of orbit. Head back to the star map or the catalog.',
 };
@@ -229,7 +229,7 @@ const zh: Record<Key, string> = {
   'faq.files.a': '{kit} 的原生格式是 {native}。{opens}',
   'faq.files.opens': '还能打开 {list}。',
   'faq.version.q': '{kit} 是哪个版本？',
-  'faq.version.a': '随 Kition Desktop 发布的 {kit} kit 版本是 {v}。',
+  'faq.version.a': 'Kition Desktop {desktop} 随附的 {kit} kit 版本是 {v}。',
   'notfound.title': '迷失在太空',
   'notfound.body': '这个页面飘出了轨道。回到星图或星表吧。',
 };

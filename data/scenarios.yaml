@@ -15,11 +15,11 @@ html:
     uses: [source, render]
     title: { en: Landing page preview, zh: 落地页预览 }
     body: { en: Edit HTML and CSS and inspect a PNG rendered by the kit engine., zh: 编辑 HTML 与 CSS，检查 kit 引擎渲染的 PNG。 }
-  - id: responsive-page
+  - id: page-check
     art: image-social
-    uses: [source, viewport]
-    title: { en: Responsive layout study, zh: 响应式布局检查 }
-    body: { en: Compare the same page at different viewport sizes and color schemes., zh: 在不同视口尺寸和配色模式下比较同一个页面。 }
+    uses: [source, resources]
+    title: { en: Page check, zh: 页面检查 }
+    body: { en: Edit the page and let the check name each linked file that cannot load and each script error., zh: 编辑页面，由检查列出加载不了的链接文件和每个脚本错误。 }
   - id: report-page
     art: page-report
     uses: [source, resources, render]
@@ -66,15 +66,15 @@ note:
     uses: [links, search]
     title: { en: Research wiki, zh: 研究知识库 }
     body:
-      en: Notes linked with backlinks and tags grow into a map of what you have read, searchable across the whole workspace.
-      zh: 用双向链接和标签把笔记连起来，读过的东西变成一张能在整个工作区搜索的地图。
+      en: Notes linked with wikilinks and tags grow into a map of what you have read.
+      zh: 用双链和标签把笔记连起来，读过的东西连成一张地图。
   - id: design-doc
     art: page-diagram
     uses: [diagrams]
     title: { en: Design doc with diagrams, zh: 带图的设计文档 }
     body:
-      en: Mermaid flowcharts and KaTeX formulas render right inside the Markdown, so the doc and its diagrams stay in one file.
-      zh: Mermaid 流程图和 KaTeX 公式直接在 Markdown 里渲染，文档和图放在同一个文件里。
+      en: Mermaid flowcharts and LaTeX formulas are drawn right inside the Markdown, so the doc and its diagrams stay in one file.
+      zh: Mermaid 流程图和 LaTeX 公式直接在 Markdown 里显示，文档和图放在同一个文件里。
   - id: meeting-notes
     art: page-review
     uses: [review, comments]
@@ -94,12 +94,12 @@ table:
       zh: 在一张表里跟踪交付工作：负责人、进度、日期、优先级、状态更新和备注。
   - id: client-crm
     art: grid-crm
-    uses: [fields, views, workflows]
+    uses: [fields, views, lookups]
     template: https://kition.ai/templates/tables/simple-client-crm
     title: { en: Simple client CRM, zh: 简易客户 CRM }
     body:
-      en: Prospects, active clients, deal value, relationship health and follow-up dates, with a workflow that keeps contact details clean.
-      zh: 潜在客户、在合作客户、成交金额、关系健康度和跟进日期，再配一个保持联系方式整洁的工作流。
+      en: Prospects, active clients, deal value, relationship health and follow-up dates.
+      zh: 潜在客户、在合作客户、成交金额、关系健康度和跟进日期。
   - id: receipt-ocr
     art: grid-receipts
     uses: [ai-fields, import]

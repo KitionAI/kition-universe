@@ -1,6 +1,6 @@
 ---
 // Planet hero: static SVG skyline (fallback + LCP), then the 3D city island.
-import { type Lang, type Planet, t, href } from '../lib/universe';
+import { type Lang, type Planet, t, href, universe } from '../lib/universe';
 import { ui } from '../i18n/ui';
 import { replayFor, replayId, replayThumb } from '../lib/replays';
 import type { PlanetSceneData } from '../scripts/scene/types';
@@ -134,7 +134,7 @@ const win = (x: number, y: number, w: number, h: number) => {
       <span class="badge"><code>{p.ext}</code></span>
     </p>
     <p class="cta">
-      <a class="btn primary" href="https://kition.ai">{s('planet.open')}</a>
+      <a class="btn primary" href={universe().site.links.download}>{s('planet.open')}</a>
       {firstReplay && <button class="btn replay-cta" type="button" data-replay={firstReplay}>▶ {lang === 'zh' ? '看 AI 怎么用它' : 'Watch an agent use it'}</button>}
       <a class="btn" href="#use-with-ai">{s('planet.useAi')}</a>
       <button class="btn load3d" type="button" hidden>{s('planet.try3d')}</button>

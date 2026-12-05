@@ -26,7 +26,7 @@ const faqs = [
   { q: s('faq.free.q', { kit: kitName }), a: s('faq.free.a') },
   { q: s('faq.ai.q', { kit: kitName }), a: s('faq.ai.a', { cmds: p.commands.slice(0, 2).map((x) => x.name).join(', ') }) },
   { q: s('faq.files.q', { kit: kitName }), a: s('faq.files.a', { kit: kitName, native: p.formats.native.join(', '), opens }) },
-  p.version ? { q: s('faq.version.q', { kit: kitName }), a: s('faq.version.a', { kit: kitName, v: p.version }) } : null,
+  p.version ? { q: s('faq.version.q', { kit: kitName }), a: s('faq.version.a', { kit: kitName, v: p.version, desktop: u.site.facts.desktop }) } : null,
 ].filter(Boolean) as { q: string; a: string }[];
 
 const url = new URL(`${prefix(lang)}/planet/${p.id}/`, site).href;

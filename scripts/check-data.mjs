@@ -25,10 +25,13 @@ for (const [line, kits] of Object.entries(LINES)) {
   const got = u.planets.filter((p) => p.cluster === line).map((p) => p.id);
   if (got.sort().join() !== [...kits].sort().join()) errors.push(`cluster ${line} must hold ${kits.join(', ')}; got ${got.join(', ')}`);
 }
+if (!/^\d+\.\d+\.\d+$/.test(String(u.site?.facts?.desktop ?? ''))) errors.push('site.facts.desktop must name the Kition Desktop release the kit versions come from');
 for (const p of u.planets) {
   // every kit is presented the same way: no maturity label (Preview, Beta, ...) and no scaffolding
   if (p.status !== undefined) errors.push(`${p.id}: a kit has no status (no maturity label)`);
   if (p.surface?.scaffold !== undefined) errors.push(`${p.id}: surface.scaffold is gone (no kit is drawn under construction)`);
+  // a kit's version is the one the Kition Desktop release in site.facts.desktop ships
+  if (!/^\d+\.\d+\.\d+$/.test(String(p.version ?? ''))) errors.push(`${p.id}: version must be the kit version Kition Desktop ${u.site?.facts?.desktop} ships`);
   for (const k of ['planet', 'world', 'tagline', 'summary', 'ship']) if (!p[k]?.en || !p[k]?.zh) errors.push(`${p.id}: missing ${k} en/zh`);
   // the description of the globe must not promise what `surface` does not draw
   const s = p.surface ?? {};

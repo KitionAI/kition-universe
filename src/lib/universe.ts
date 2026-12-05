@@ -97,7 +97,8 @@ export interface Universe {
   site: {
     name: string;
     links: Record<string, string>;
-    facts: { license: string };
+    /** desktop: the Kition Desktop release whose kit pins the planets' `version` fields come from */
+    facts: { license: string; desktop: string };
   };
   star: { name: string; short: string; tagline: L; body: L; lines: L[]; href: string };
   clusters: Cluster[];

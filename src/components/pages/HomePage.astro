@@ -88,8 +88,8 @@ const jsonLd = [
         <div class="card way">
           <p class="eyebrow">{lang === 'zh' ? '自己用' : 'USE IT'}</p>
           <h3>{lang === 'zh' ? '下载 Kition Desktop，打开你的文件' : 'Download Kition Desktop and open your files'}</h3>
-          <p>{lang === 'zh' ? `一个桌面应用里装着这 ${u.planets.length} 个 kit。文件留在你的电脑上，AI 改动由你审阅。` : `One desktop app holds these ${u.planets.length} kits. Files stay on your computer, and you review what the AI changes.`}</p>
-          <p class="row"><a class="btn primary" href={u.site.links.download}>{s('planet.open')}</a></p>
+          <p>{lang === 'zh' ? `一个桌面应用里装着这 ${u.planets.length} 个 kit。文件留在你的电脑上，AI 改动由你审阅。免费，支持 macOS（Apple 芯片和 Intel）、Windows 和 Linux。` : `One desktop app holds these ${u.planets.length} kits. Files stay on your computer, and you review what the AI changes. Free, for macOS (Apple silicon and Intel), Windows and Linux.`}</p>
+          <p class="row"><a class="btn primary" href={u.site.links.download}>{lang === 'zh' ? '下载 Kition Desktop' : 'Download Kition Desktop'}</a></p>
         </div>
         <div class="card way ai">
           <p class="eyebrow">{lang === 'zh' ? '交给 AI' : 'HAND IT TO YOUR AI'}</p>
