@@ -95,7 +95,7 @@ A small dock circles every product planet, lit in the colours of the kits the pr
     planet: { look: city, color: '#2fa8e0', ring: true, moons: 1 }
     badge_verified: false   # set by a maintainer after looking at the badge
     editors_pick: false     # set by a maintainer only
-    status: live            # live | paused (a first-party prototype may be preview)
+    status: live            # live | paused (a first-party product not released yet is early-access)
     added: 2026-11-15
 ```
 

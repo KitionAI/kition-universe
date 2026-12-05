@@ -176,7 +176,8 @@ if (process.argv.includes('--links')) {
 const DELIVERY = ['embed', 'script', 'headless', 'mcp'];
 const CATEGORY = ['office', 'design', 'video', 'engineering', 'education', 'developer-tools', 'ai-agent', 'other'];
 const COLLAB = ['none', 'cloud', 'server'];
-const STATUS = ['live', 'preview', 'paused'];
+// early-access: a first-party product that is not released yet; its url is where to request access
+const STATUS = ['live', 'early-access', 'paused'];
 // ids that would clash with the static pages under /built-with/
 const RESERVED = ['badge', 'submit'];
 // paid placement of any kind is against the listing rules
@@ -203,9 +204,9 @@ for (const [i, p] of (Array.isArray(list) ? list : []).entries()) {
     seen.add(p.id);
   }
   if (p.url !== undefined && !isUrl(p.url)) e('url must be an https URL');
-  if (p.status !== 'preview' && !p.url) e('url is required for live and paused products');
-  if (p.status === 'preview' && !p.by_kition) e('preview listings are for first-party products');
-  if (p.status === 'preview' && !p.sources?.length) e('preview listings need sources');
+  if (!p.url) e(p.status === 'early-access' ? 'url is required: where to request early access' : 'url is required');
+  if (p.status === 'early-access' && !p.by_kition) e('early-access listings are for first-party products');
+  if (p.status === 'early-access' && !p.sources?.length) e('early-access listings need sources');
   if (typeof p.name === 'string' && MARKS.test(p.name)) e('trademark in product planet name');
   if (typeof p.name === 'string' && PAID.test(p.name)) e('paid-placement wording in name');
   for (const k of ['tagline', 'tagline_zh', 'description', 'description_zh']) {
@@ -265,6 +266,7 @@ for (const f of ['public/badge/built-with-kition-dark.svg', 'public/badge/built-
 }
 
 if (process.argv.includes('--dist')) {
+  const MATURITY = /\((?:Preview|Beta|Alpha)\)|class="badge[^"]*"[^>]*>\s*(?:Preview|Beta|Alpha|产品预览|预览版|测试版)\s*</;
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   for(const lang of ['', 'zh/']) for(const g of scenarioGalaxies) {
     const file=`dist/${lang}scenarios/${g.id}/index.html`;
@@ -279,6 +281,8 @@ if (process.argv.includes('--dist')) {
   for (const f of walk('dist').filter((f) => /\.(html|txt|xml)$/.test(f))) {
     const html = fs.readFileSync(f, 'utf8');
     for (const re of BANNED) if (re.test(html)) errors.push(`${f}: banned wording ${re}`);
+    // no maturity label on a kit or a product: a status says what it is (early access, paused), not how good it is
+    if (MATURITY.test(html)) errors.push(`${f}: a maturity label (${html.match(MATURITY)[0]}); a product that is not released yet is early-access`);
   }
 }
 

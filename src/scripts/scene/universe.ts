@@ -785,7 +785,7 @@ export async function mountUniverse(root: HTMLElement, data: UniverseSceneData) 
             return `<a href="${pl.href}" style="--kit:${pl.color.dark}">${pl.name}</a>`;
           })
           .join('')}</p><p class="muted">${esc(S['galaxy.delivery'])}: ${p.delivery.map(esc).join(' · ')}</p>`;
-      actions = `<a class="btn primary" href="${p.href}">${esc(S['galaxy.details'])}</a>` + (p.url ? `<a class="btn" href="${p.url}" rel="${p.rel}">${esc(S['galaxy.visit'])}</a>` : '');
+      actions = `<a class="btn primary" href="${p.href}">${esc(S['galaxy.details'])}</a>` + (p.url ? `<a class="btn" href="${p.url}" rel="${p.rel}">${esc(p.visitLabel ?? S['galaxy.visit'])}</a>` : '');
     } else if (kind === 'scenario' || kind === 'scenekit') {
       const [sceneId,kitId] = id.split(':');
       const g = data.scenarioGalaxies.find(g=>g.id===sceneId)!;

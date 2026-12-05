@@ -1,7 +1,7 @@
 // llms.txt: the whole universe in plain text for AI readers.
 import type { APIRoute } from 'astro';
 import { universe, planetsIn, worldFacts } from '../lib/universe';
-import { listedProducts } from '../lib/products';
+import { listedProducts, urlHost } from '../lib/products';
 import { scenarioGalaxies } from '../lib/scenarioGalaxies';
 import { withBase } from '../lib/base';
 import { replays } from '../lib/replays';
@@ -64,8 +64,8 @@ export const GET: APIRoute = ({ site }) => {
   out.push(`Product planets (products built on the kits; free listing, no paid ranking, every one the same size): [all product planets](${url('/built-with/')}), [add yours](${url('/built-with/submit/')}).`);
   out.push('');
   for (const p of listedProducts()) {
-    out.push(`- [${p.name}](${url(`/built-with/${p.id}/`)})${p.by_kition ? ' (by Kition)' : ''}${p.status === 'preview' ? ' (Preview)' : ''}: ${p.tagline.replace(/\.?$/, '.')} Kits: ${p.kits.join(', ')}. Delivery: ${p.delivery.join(', ')}.`);
-    if (p.status === 'preview') out.push(`  ${p.description.replace(/\s+/g, ' ')}`);
+    out.push(`- [${p.name}](${url(`/built-with/${p.id}/`)})${p.by_kition ? ' (by Kition)' : ''}${p.status === 'early-access' ? ` (early access: not released yet; request early access at [${urlHost(p)}](${p.url}))` : ''}: ${p.tagline.replace(/\.?$/, '.')} Kits: ${p.kits.join(', ')}. Delivery: ${p.delivery.join(', ')}.`);
+    if (p.status === 'early-access') out.push(`  ${p.description.replace(/\s+/g, ' ')}`);
   }
   out.push('');
   out.push(`To add a planet instead, build a kit on KHP: ${u.newKit.body.en.replace(/\s+/g, ' ')}`);

@@ -75,7 +75,8 @@ const data: UniverseSceneData = {
     listHref: href(lang, '/built-with/'),
     products: listedProducts().map((p) => ({
       id: p.id, name: p.name, tagline: tagline(p, lang), kits: p.kits, delivery: p.delivery, byKition: !!p.by_kition, pick: p.editors_pick,
-      href: productHref(lang, p.id), url: p.url, rel: outboundRel(p), statusLabel: p.status === 'preview' ? bw(lang)('bw.preview') : undefined,
+      href: productHref(lang, p.id), url: p.url, rel: outboundRel(p), statusLabel: p.status === 'early-access' ? bw(lang)('bw.earlyAccess') : undefined,
+      visitLabel: p.status === 'early-access' ? bw(lang)('bw.d.requestAccess') : undefined,
       planet: productPlanet(p, (kit) => u.planets.find((x) => x.id === kit)?.color.dark ?? '#8b7cf0'),
     })),
   },

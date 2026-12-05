@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import ProductPlanetCard from '../ProductPlanetCard.astro';
 import { type Lang, universe, t, href, planet, planetHref } from '../../lib/universe';
-import { type Product, productHref, tagline, description, outboundRel, neighbourProducts } from '../../lib/products';
+import { type Product, productHref, tagline, description, outboundRel, neighbourProducts, urlHost } from '../../lib/products';
 import { bw, categoryName, collabName } from '../../i18n/builtWith';
 import { withBase } from '../../lib/base';
 
@@ -75,16 +75,16 @@ const jsonLd = [
             <p class="tags">
               {p.by_kition && <span class="badge kition">{b('bw.byKition')}</span>}
               {p.editors_pick && <span class="badge">{b('bw.pick')}</span>}
-              {p.status === 'paused' && <span class="badge preview">{b('bw.paused')}</span>}
-              {p.status === 'preview' && <span class="badge preview">{b('bw.preview')}</span>}
+              {p.status === 'paused' && <span class="badge status">{b('bw.paused')}</span>}
+              {p.status === 'early-access' && <span class="badge status">{b('bw.earlyAccess')}</span>}
             </p>
           )
         }
         <p class="lede">{tag}</p>
         {p.status === 'paused' && <p class="paused">{b('bw.pausedBody')}</p>}
-        {p.status === 'preview' && <p class="paused">{b('bw.previewBody')}</p>}
+        {p.status === 'early-access' && <p class="paused">{b('bw.earlyAccessBody', { name: p.name, host: urlHost(p) })}</p>}
         <p class="actions">
-          {p.url ? <a class="btn primary" href={p.url} rel={rel}>{b('bw.d.visit', { name: p.name })} <span aria-hidden="true">↗</span></a> : <a class="btn primary" href="#product-kits">{b('bw.d.exploreKits')}</a>}
+          {p.url ? <a class="btn primary" href={p.url} rel={rel}>{p.status === 'early-access' ? b('bw.d.requestAccess') : b('bw.d.visit', { name: p.name })} <span aria-hidden="true">↗</span></a> : <a class="btn primary" href="#product-kits">{b('bw.d.exploreKits')}</a>}
           {p.open_source && <a class="btn" href={p.open_source} rel={rel}>{b('bw.d.source')}</a>}
         </p>
       </div>

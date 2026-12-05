@@ -222,7 +222,7 @@ pre {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.badge.preview {
+.badge.status {
   border-style: dashed;
   border-color: color-mix(in srgb, var(--star) 70%, transparent);
   color: color-mix(in srgb, var(--star) 75%, var(--text));

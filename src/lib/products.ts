@@ -29,7 +29,8 @@ export interface Product {
   screenshot?: string;
   badge_verified: boolean;
   editors_pick: boolean;
-  status: 'live' | 'preview' | 'paused';
+  /** live; early-access: a first-party product that is not released yet (its url is where to request access); paused */
+  status: 'live' | 'early-access' | 'paused';
   added: string;
   last_checked?: string;
   sources?: string[];
@@ -81,7 +82,7 @@ export function products(): Product[] {
   return list;
 }
 
-/** Live products and labeled previews; paused products keep their page only. */
+/** Live and early-access products; paused products keep their page only. */
 export const listedProducts = () => products().filter((p) => p.status !== 'paused');
 
 /** Listed products that use a given kit. */
@@ -91,6 +92,9 @@ export const productHref = (lang: Lang, id: string) => href(lang, `/built-with/$
 
 export const tagline = (p: Product, lang: Lang) => (lang === 'zh' && p.tagline_zh) || p.tagline;
 export const description = (p: Product, lang: Lang) => (lang === 'zh' && p.description_zh) || p.description;
+
+/** The host a product's url points at, for sentences such as "request early access at one.kition.ai". */
+export const urlHost = (p: Product) => (p.url ? new URL(p.url).host : '');
 
 /** rel for links to the product's own site: nofollow until the badge is checked (Kition's own products excepted). */
 export const outboundRel = (p: Product) => (p.badge_verified || p.by_kition ? 'noopener' : 'nofollow ugc noopener');

@@ -96,7 +96,7 @@ export const GET: APIRoute = ({ props }) => {
     footer = 'Built with Kition · Kition Universe';
     if (product) {
       eyebrow = `Built with Kition · ${product.by_kition ? b('bw.byKition') : b('bw.productPlanet')}`;
-      if (product.status === 'preview') eyebrow += ` · ${b('bw.preview')}`;
+      if (product.status === 'early-access') eyebrow += ` · ${b('bw.earlyAccess')}`;
       title = product.name;
       sub = tagline(product, lang);
       art = productPlanetArt(product.kits.map((k) => u.planets.find((x) => x.id === k)!.color.dark), 930, 330);

@@ -226,11 +226,12 @@ are product planets (产品星球): in the Product Galaxy on the star map, on
   else's site carry `rel="nofollow ugc"` until `badge_verified` is true. A
   listing is not an endorsement; paused products keep their page but leave the
   star map and lists.
-- **First-party previews.** A sourced `by_kition` prototype can use
-  `status: preview` and omit `url` until a public destination is confirmed.
-  Preview badges appear on cards, detail pages, the 3D product planet and OG images;
-  no external launch button is shown without a URL. Kition One is such a
-  preview; its entry lists all 16 kits. The home page, product galaxy,
+- **First-party products not released yet.** A sourced `by_kition` product that
+  is not released yet uses `status: early-access`, and its `url` is the page where
+  people request access. Cards, detail pages, the 3D product planet, OG images and
+  `llms.txt` show an "Early access" label (抢先体验) and say it is not released yet,
+  with a "Request early access" link to that page; nothing suggests it can be
+  downloaded. Kition One is such a product; its entry lists all 16 kits. The home page, product galaxy,
   kit pages and `llms.txt` all use the same product data.
 - **Pages.** `/built-with/` (cards, filters `?kit=&delivery=&category=`),
   `/built-with/{id}/`, `/built-with/badge/` (badge SVGs in `public/badge/`,

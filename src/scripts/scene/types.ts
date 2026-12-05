@@ -82,6 +82,8 @@ export interface SceneProduct {
   href: string; // detail page
   url?: string; // the product itself, when publicly available
   statusLabel?: string;
+  /** the label of the button to the product's own site, when it is not "Visit the product" */
+  visitLabel?: string;
   rel: string;
   /** its planet in the Product Galaxy */
   planet: { look: 'terra' | 'gas' | 'rock' | 'storm' | 'city' | 'lava' | 'ice' | 'dunes'; color: string; ring: boolean; moons: number };

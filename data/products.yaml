@@ -6,7 +6,8 @@
 # - Order: editors_pick first, then newest `added` first. Every product planet is the same size.
 # - Listing needs a public, working product with the "Built with Kition" badge linking back.
 #   Products made by Kition itself are marked `by_kition` and do not need the badge.
-#   First-party prototypes can be listed as preview without a public URL.
+#   A first-party product that is not released yet is listed as early-access; its url is the page
+#   where people request access, and nothing may suggest it can be downloaded today.
 # - Never invent a product, a number, a review or a user count. Leave out fields you cannot source.
 # - Links to someone else's site carry rel="nofollow ugc" until `badge_verified` is true.
 # - Only the maintainer sets `editors_pick`.
@@ -15,7 +16,10 @@
 # delivery: embed | script | headless | mcp
 # collab:   none | cloud | server (leave out when unknown)
 # category: office | design | video | engineering | education | developer-tools | ai-agent | other
-# status:   live | preview | paused (paused stays online but leaves the star map)
+# status:   live | early-access | paused
+#           early-access: first-party, not released yet; shown as "Early access" (抢先体验) with
+#           "not released yet; request early access at <url host>" (url and sources required)
+#           paused: stays online but leaves the star map
 # planet:   how the product's planet looks: { look, color, ring, moons } (CONTRIBUTING.md, "Your planet");
 #           every product planet is the same size
 
@@ -54,6 +58,7 @@ products:
   - id: kition-one
     name: Kition One
     planet: { look: city, color: '#4fd8c8', ring: true }
+    url: https://one.kition.ai
     by_kition: true
     tagline: A browser workspace built on the Kition SDK, bringing professional editors, personal and team spaces, and content permissions together.
     tagline_zh: 基于 Kition SDK 的浏览器工作空间，把专业编辑器、个人与团队空间、文件权限连接在一起。
@@ -62,23 +67,24 @@ products:
       released yet. It embeds 16 kit editors for documents, spreadsheets, slides, PDFs, tables, whiteboards,
       design, media, CAD, HTML and 3D scenes, and creates files through the same kits' headless engines.
       Organizations get accounts with SSO, personal and team spaces, folders, content permissions, share
-      links, version history, trash, a wiki, full-text search, comments and an inbox. Its built-in sync
-      server gives real-time co-editing for 15 of the 16 kinds, and AI agents, the built-in one or any MCP
-      agent, edit a draft that a person compares and merges.
+      links, version history, trash, a wiki, full-text search, comments and an inbox. Several people edit
+      the same note or spreadsheet at once, every kind of file can be followed live as one person edits it,
+      and AI agents, the built-in one or your own, edit a draft that a person compares and merges.
     description_zh: >-
       Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入 16 个 kit 的编辑器，
       覆盖文档、表格、幻灯片、PDF、多维表、白板、设计、影像、CAD、HTML 和三维场景，并通过同一套 kit 的无界面引擎创建文件。
       组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
-      全文搜索、评论和信箱。内置的同步服务器为 16 类文件中的 15 类提供实时协同；AI Agent（内置的或任意 MCP Agent）
-      在草稿中修改，由人比较和合并。
+      全文搜索、评论和信箱。多人可以同时编辑同一篇笔记或同一张表格，每一类文件都能在一人编辑时被其他人实时跟随；
+      AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
     kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
     badge_verified: false
     editors_pick: false
-    status: preview
+    status: early-access
     added: 2026-10-31
-    last_checked: 2026-11-20
+    last_checked: 2026-12-05
     sources:
       - Kition, first party (not released yet)
+      - https://one.kition.ai (Request early access and Book a demo; the Docker image is available at launch; 2026-12-05)

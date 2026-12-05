@@ -2,7 +2,7 @@
 // One product planet (a product built with Kition). Every card has the same size:
 // the grid gives all rows the same height and long taglines are clamped.
 import { type Lang, planet } from '../lib/universe';
-import { type Product, productHref, tagline } from '../lib/products';
+import { type Product, productHref, tagline, outboundRel, urlHost } from '../lib/products';
 import { bw } from '../i18n/builtWith';
 import { withBase } from '../lib/base';
 
@@ -34,12 +34,20 @@ const first = kits[0];
         <p class="tags">
           {p.by_kition && <span class="badge kition">{b('bw.byKition')}</span>}
           {p.editors_pick && <span class="badge">{b('bw.pick')}</span>}
-          {p.status === 'paused' && <span class="badge preview">{b('bw.paused')}</span>}
-          {p.status === 'preview' && <span class="badge preview">{b('bw.preview')}</span>}
+          {p.status === 'paused' && <span class="badge status">{b('bw.paused')}</span>}
+          {p.status === 'early-access' && <span class="badge status">{b('bw.earlyAccess')}</span>}
         </p>
       )
     }
     <p class="tagline">{tagline(p, lang)}</p>
+    {
+      p.status === 'early-access' && p.url && (
+        <p class="access">
+          {b('bw.earlyAccessBody', { name: p.name, host: urlHost(p) })}{' '}
+          <a href={p.url} rel={outboundRel(p)}>{b('bw.d.requestAccess')} <span aria-hidden="true">↗</span></a>
+        </p>
+      )
+    }
     {
       !compact && (
         <>
@@ -150,6 +158,21 @@ const first = kits[0];
     line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .access {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  /* above the card-wide link, so it opens the product's own site */
+  .access a {
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .compact .access {
+    font-size: 0.8rem;
   }
   ul {
     list-style: none;
