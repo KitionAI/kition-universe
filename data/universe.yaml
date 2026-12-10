@@ -30,7 +30,7 @@ site:
     license: Apache-2.0
     # Each planet's `version` is the kit version this Kition Desktop release ships: the pins in
     # KitionAI/kition kits/kits.lock.json at the release's tag. Update both together.
-    desktop: 0.1.3
+    desktop: 0.2.1
 
 star:
   name: Kit Harness Protocol
@@ -124,7 +124,7 @@ planets:
     kitId: kit.note
     planet: { en: Library Planet, zh: 图书馆星 }
     ext: .md
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#5645d4", dark: "#8b7cf0" }
     surface: { style: bands, look: gas, size: 1.18, moons: 1, tilt: 0.2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -196,7 +196,7 @@ planets:
     kitId: kit.table
     planet: { en: Warehouse Planet, zh: 仓库星 }
     ext: .ktable
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#0c8375", dark: "#3fd1bf" }
     surface: { style: grid, look: city, size: 0.95 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -249,7 +249,7 @@ planets:
           zh: 表间关联和查找引用、汇总，按钮单元格可以打开链接或运行宿主的工作流。
     formats:
       native: [".ktable"]
-      opens: [".csv", ".tsv", ".xlsx"]
+      opens: [".csv", ".tsv", ".xlsx", ".xls", ".xlsm", ".ods"]
     commands:
       - { name: record.add, what: { en: Add records, zh: 新增记录 } }
       - { name: record.set, what: { en: Update records, zh: 更新记录 } }
@@ -269,7 +269,7 @@ planets:
     kitId: kit.board
     planet: { en: Doodle Planet, zh: 涂鸦星 }
     ext: .kboard
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#966e00", dark: "#ffd04d" }
     surface: { style: patches, look: terra, size: 1.0, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -342,7 +342,7 @@ planets:
     kitId: kit.photo
     planet: { en: Darkroom Planet, zh: 暗房星 }
     ext: .psd
-    version: 0.1.2
+    version: 0.2.0
     color: { light: "#087fa1", dark: "#4ccbf0" }
     surface: { style: swirl, look: storm, size: 1.1, tilt: 0.5 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -417,7 +417,7 @@ planets:
     kitId: kit.film
     planet: { en: Cinema Planet, zh: 电影星 }
     ext: .kfilm
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#2d2f3a", dark: "#a3a7b8" }
     surface: { style: bands, look: gas, size: 1.12, ring: true, tilt: 0.12 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -476,8 +476,8 @@ planets:
       - { name: file.import, what: { en: Import media, zh: 导入素材 } }
       - { name: timeline.place, what: { en: Place a clip on a track, zh: 把片段放到轨道上 } }
       - { name: edit.rippleDelete, what: { en: Ripple-delete a gap, zh: 波纹删除 } }
-      - { name: caption.export, what: { en: Export captions, zh: 导出字幕 } }
-      - { name: file.export, what: { en: Render the video, zh: 渲染输出视频 } }
+      - { name: caption.add, what: { en: Add a caption, zh: 添加字幕 } }
+      - { name: export.queue.start, what: { en: Render the video, zh: 渲染输出视频 } }
     ship:
       en: Agent ship landing on film to trim clips and render an MP4
       zh: Agent 飞船降落 film，修剪片段并渲染 MP4
@@ -490,7 +490,7 @@ planets:
     kitId: kit.doc
     planet: { en: Press Planet, zh: 印刷星 }
     ext: .docx
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#2b5cd9", dark: "#6b9bff" }
     surface: { style: grid, look: terra, size: 1.05, tilt: 0.41 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -562,7 +562,7 @@ planets:
     kitId: kit.sheet
     planet: { en: Finance Planet, zh: 金融星 }
     ext: .xlsx
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#1a8641", dark: "#4fd17b" }
     surface: { style: grid, look: city, size: 1.08, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -634,7 +634,7 @@ planets:
     kitId: kit.slide
     planet: { en: Theater Planet, zh: 剧场星 }
     ext: .kslide
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#c0550d", dark: "#ff9a55" }
     surface: { style: swirl, look: gas, size: 1.3, moons: 2, tilt: 0.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -707,7 +707,7 @@ planets:
     kitId: kit.pdf
     planet: { en: Archive Planet, zh: 档案星 }
     ext: .pdf
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#db3527", dark: "#ff7a6b" }
     surface: { style: craters, look: rock, size: 0.86 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -781,7 +781,7 @@ planets:
     kitId: kit.vector
     planet: { en: Neon Planet, zh: 霓虹星 }
     ext: .kvector
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#58810f", dark: "#a6d64a" }
     surface: { style: grid, look: ice, size: 0.95, tilt: 0.6 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -789,14 +789,15 @@ planets:
       en: "A crystal world of flat facets. Its seams glow like neon outlines and stay sharp from any distance."
       zh: "一颗由平整切面组成的晶体星球。接缝像霓虹描边一样发光，离多远看都是锐利的。"
     tagline:
-      en: Vector drawing that exports SVG, PDF and PNG, and opens .ai, .eps and .svg files for viewing.
-      zh: 能导出 SVG、PDF、PNG 的矢量绘图，也能打开 .ai、.eps 和 .svg 文件查看。
+      en: Vector drawing that edits .svg and .kvector files, exports PDF and PNG, and opens .ai and .eps files for viewing.
+      zh: 能编辑 .svg 和 .kvector 文件的矢量绘图，导出 PDF、PNG，也能打开 .ai 和 .eps 文件查看。
     summary:
       en: >-
-        vector is a vector drawing kit on its own .kvector format: open, save, save a copy and revert
-        drawings, export them as SVG, PDF or PNG, and open .svg, .ai and .eps files for viewing. An agent
-        reads the drawing, fixes what the check reports and works in a draft.
-      zh: vector 是基于自有 .kvector 格式的矢量绘图 kit：打开、保存、另存副本和还原绘图，导出 SVG、PDF 或 PNG，还能打开 .svg、.ai 和 .eps 文件查看。Agent 读取绘图，修复检查报告的问题，并在草稿里工作。
+        vector is a vector drawing kit for .svg files, which keep their editing data, and its own
+        .kvector format: open, save, save a copy and revert drawings, export them as PDF or PNG, and open
+        .ai and .eps files for viewing. An agent reads the drawing, fixes what the check reports and
+        works in a draft.
+      zh: vector 是矢量绘图 kit，编辑保留编辑数据的 .svg 文件和自有的 .kvector 格式：打开、保存、另存副本和还原绘图，导出 PDF 或 PNG，还能打开 .ai 和 .eps 文件查看。Agent 读取绘图，修复检查报告的问题，并在草稿里工作。
     capabilities:
       - id: paths
         building: { en: Bezier Boulevard, zh: 贝塞尔大道 }
@@ -834,8 +835,8 @@ planets:
           en: Export a drawing as SVG, PDF or PNG.
           zh: 把绘图导出成 SVG、PDF 或 PNG。
     formats:
-      native: [".kvector"]
-      opens: [".svg", ".ai", ".eps"]
+      native: [".svg", ".kvector"]
+      opens: [".ai", ".eps"]
     commands:
       - { name: shape.rectangle, what: { en: Draw a rectangle, zh: 画矩形 } }
       - { name: shape.star, what: { en: Draw a star, zh: 画星形 } }
@@ -855,7 +856,7 @@ planets:
     kitId: kit.layout
     planet: { en: Publishing Planet, zh: 出版星 }
     ext: .klayout
-    version: 0.1.2
+    version: 0.2.0
     color: { light: "#d32f8d", dark: "#f57bbd" }
     surface: { style: patches, look: dunes, size: 1.0 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -918,7 +919,7 @@ planets:
     kitId: kit.motion
     planet: { en: Fireworks Planet, zh: 烟花星 }
     ext: .kmotion
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#b03fd6", dark: "#d27cf0" }
     surface: { style: swirl, look: lava, size: 1.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -978,7 +979,7 @@ planets:
       - { name: layer.newText, what: { en: Add a text layer, zh: 新建文字图层 } }
       - { name: layer.addMask, what: { en: Add a mask, zh: 添加蒙版 } }
       - { name: layer.precompose, what: { en: Precompose layers, zh: 预合成 } }
-      - { name: file.importTimeline, what: { en: Import a timeline, zh: 导入时间线 } }
+      - { name: renderQueue.render, what: { en: Render to video, zh: 渲染输出视频 } }
     ship:
       en: Agent ship landing on motion to keyframe a title animation
       zh: Agent 飞船降落 motion，给标题动画打关键帧
@@ -991,7 +992,7 @@ planets:
     kitId: kit.cad
     planet: { en: Construction Planet, zh: 工地星 }
     ext: .dxf
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#4f6d8a", dark: "#8eabc8" }
     surface: { style: craters, look: rock, size: 1.05, ring: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1065,7 +1066,7 @@ planets:
     kitId: kit.html
     planet: { en: Web Planet, zh: 网页星 }
     ext: .html
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#b64b22", dark: "#ff986b" }
     surface: { style: grid, look: storm, size: 0.92, clouds: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1109,7 +1110,7 @@ planets:
     kitId: kit.scene
     planet: { en: Worldbuilding Planet, zh: 造物星 }
     ext: .kscene
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#9a5a22", dark: "#e3a46b" }
     surface: { style: craters, look: terra, size: 1.2, ring: true, moons: 2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1160,7 +1161,7 @@ planets:
     kitId: kit.design
     planet: { en: Interface Planet, zh: 界面星 }
     ext: .kdesign
-    version: 0.1.1
+    version: 0.2.0
     color: { light: "#00875f", dark: "#02da96" }
     surface: { style: patches, look: ice, size: 0.9, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
