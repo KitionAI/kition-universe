@@ -159,11 +159,16 @@ the hands and the moments in between, `text.ts` has every word.
 - **Fifteen kinds** (`KINDS`), each with its colours, its sizes and how `often` it comes; the numbers add
   up to 100. Five have a `law`, something the whole picture obeys: light and dark swapped, a mirror, a
   drawing, big squares, no colour. Laws are in `glsl/post.frag`.
-- **One odd thing in each** (`FINDS`), twelve in all, kept in the collection. Each is a shape in
-  `glsl/odd.frag`, found by walking along the line of sight. To add one: its name in `FINDS`, `obj` and
-  `skin` in the shader under the next number, how it stands in `POSE` (`trip.ts`), and its two lines in
-  both languages. Nothing else is ever in its way: `cell()` drops a world whose orbit comes near it.
-- **Nobody has to steer.** Left alone, it flies to the odd thing and then to the hole. Mouse, finger,
+- **Every kit has its planet in every universe** (`kits` in `cosmos.ts`), round the way to the hole, each
+  time in another order. Nothing else is ever in their way: `cell()` drops a world whose orbit comes near one.
+- **Where each kit comes from** (`origins.ts`): beside its planet hangs a loose handful of stars. Where you
+  stop, they become a figure of the oldest thing people made for the same wish: a handprint for Board, a
+  clay tablet for Doc, an abacus for Sheet. A figure is a few lines on a field of 21 by 21, drawn by
+  `fig.vert`; what it says is in `origins` in `text.ts`, and has to be true. The star chart keeps those you
+  have seen, and each leads to the page of its kit. A new kit needs a figure and its two lines in both
+  languages: `pnpm check:data` fails without them.
+- **Nobody has to steer.** Left alone, it stops at three planets, first of all at kits you have not met, and then
+  flies to the hole. Mouse, finger,
   arrows or WASD turn; holding a button, a finger or the space bar goes faster; a tap on something flies there.
 - **Clouds and galaxies** (`glsl/gas.frag`) are solid: you fly through them. They are painted with fewer
   pixels than the rest, four at most, the nearest first.
@@ -204,19 +209,19 @@ the hands and the moments in between, `text.ts` has every word.
 - **Nothing is borrowed without saying so.** Planets, sky, black hole and sounds are made by our own
   code; the two public domain formulas name their authors where they are used.
 - **What the browser keeps** is in localStorage under `kition.merge.*`: the best score, the kits made,
-  the number of games, today's score, how far the first journey got, the odd things found, and the kinds
+  the number of games, today's score, how far the first journey got, the figures seen, and the kinds
   and the number of universes seen.
-- **The music** (`music.ts`) is our own piece for an organ, played by the browser's own sound engine, no
-  recording: bars of five beats over eight chords, in another key in every universe. `sfx.swell()` says
-  how full it is, from how near the hole is, or from the largest world on the board. It grows through the
-  fall, stops at the edge, and the clock in it runs slower the deeper you are. A universe with a law plays
-  by it: backwards, folded, unfinished. Bells and pops take their notes from the chord that sounds
-  (`note()`). Do not put a recording of somebody else's music here: it needs a licence, for the
-  tune as well as for the recording, and videos of the page would be blocked.
-- **To hear a recording in the flight** instead of the organ: `EXPLORE_SONG=<file> pnpm build`, then
-  `EXPLORE_SONG=<file> pnpm preview`. That build goes to `dist-song/`, which is never deployed; git ignores
-  it and every sound file, and `pnpm check:data --dist` fails when there is one in `dist/`. `song.ts` plays
-  it by the flight: its moments (`FROM`, `DROP`, `LAST`) are seconds of one recording, so set them for yours.
+- **The music of the game** (`music.ts`) is our own piece for an organ, played by the browser's own sound
+  engine: bars of five beats over eight chords, in another key in every universe. `sfx.swell()` says how
+  full it is, from the largest world on the board. Bells and pops take their notes from the chord that
+  sounds (`note()`).
+- **The music of the journey** (`song.ts`) is a recording, `data/universe.mp3`. The site may play it, but
+  nobody may hand the file on by itself, so git ignores it: `public/assets/merge/music-license.txt` says
+  what it is, where to get it, and its checksum. It opens up on the way to the hole, jumps to where its
+  lowest notes come in when you fall, stops at the edge and begins again in the next universe; `FROM`,
+  `DROP` and `LAST` are those moments, in seconds of this recording. Without the file the organ plays there
+  too, by the flight and by the law of the universe: backwards, folded, unfinished.
+  `pnpm check:data --dist` fails for any other recording, and `pnpm deploy` for our site when it is missing.
 - `public/assets/merge/og.jpg` and `og-explore.jpg` are the pictures for links, screenshots at 1200 by 630.
 
 `pnpm test:merge` checks the rules, then plays the built page with a mouse, a finger and the keyboard,

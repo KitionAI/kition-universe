@@ -1,0 +1,11 @@
+The music of Explore Universes (/explore/).
+
+Title:    Interstellar
+Author:   QuentinGaming
+Source:   https://pixabay.com/music/ambient-interstellar-580133/
+Licence:  Pixabay Content License, https://pixabay.com/service/license-summary/
+SHA-256:  df9f956f362f221c7b66041c289832012da302cb74a7baf69a5df955c6b168a6
+
+The recording is played as part of this site. It is not covered by the licence of this site's code, and it
+must not be sold or handed on by itself: get it from the source above. To build the site with it, save it
+as data/universe.mp3.

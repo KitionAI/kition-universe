@@ -1,13 +1,13 @@
-// A recording in the organ's place, on /explore/ only, for a build that is given one (EXPLORE_SONG). It follows
-// the flight like the organ does: it opens up on the way to the hole, jumps to its strongest moment when you
+// The music of /explore/: a recording (scripts/explore-song.mjs), in the organ's place. It follows the flight
+// like the organ does: it opens up on the way to the hole, jumps to its strongest moment when you
 // fall, stops at the edge, and begins again in the next universe.
 
 /** Moments of the recording, in seconds: where a universe begins, by turns; the fall; the empty universe. */
-const FROM = [0, 19.3], DROP = 76.85, LAST = 106.4, SCALE = [0, 4, 7, 9, 12], clamp = (x: number) => Math.min(1, Math.max(0, x));
+const FROM = [0, 8], DROP = 76.85, LAST = 106.4, SCALE = [0, 4, 7, 9, 12], clamp = (x: number) => Math.min(1, Math.max(0, x));
 export class Song {
   private tape: AudioBuffer | null = null; private now: { s: AudioBufferSourceNode; g: GainNode; f: BiquadFilterNode } | null = null; private late: (() => void) | null = null;
   private want = 0.3; private x = 0.3; private last = 0; private falling = false; private turn = 0;
-  constructor(private ac: BaseAudioContext, private out: AudioNode, private wet: AudioNode, url: string) { void fetch(url).then((r) => r.arrayBuffer()).then((b) => ac.decodeAudioData(b)).then((b) => { this.tape = b; this.late?.(); this.late = null; }).catch(() => {}); }
+  constructor(private ac: BaseAudioContext, private out: AudioNode, private wet: AudioNode, file: Promise<ArrayBuffer>) { void file.then((b) => ac.decodeAudioData(b)).then((b) => { this.tape = b; this.late?.(); this.late = null; }).catch(() => {}); }
   private play(t: number, from: number, fade: number) {
     const { ac, tape } = this; if (!tape) { this.late = () => this.play(ac.currentTime + 0.02, from, fade); return; }
     const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = tape; s.loop = true; f.type = 'lowpass'; f.Q.value = 0.3; g.gain.setValueAtTime(0, t); s.connect(f); f.connect(g); g.connect(this.out); g.connect(this.wet); s.start(t, from % tape.duration); this.now = { s, g, f }; this.last = t; this.level(t, fade / 3);

@@ -2,9 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { FINDS, KINDS } from '../src/merge/cosmos.ts';
+import { KINDS } from '../src/merge/cosmos.ts';
 import { ALL } from '../src/merge/kits.ts';
+import { ORIGINS, figure } from '../src/merge/origins.ts';
 import { TEXT } from '../src/merge/text.ts';
+import { hasSong, licensed } from './explore-song.mjs';
 
 export function checkMerge({ errors, order, marks, banned }) {
   const bad = (m) => errors.push(`src/merge/text.ts: ${m}`), holes = (s) => [...String(s).matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join(), { en, zh } = TEXT;
@@ -13,7 +15,8 @@ export function checkMerge({ errors, order, marks, banned }) {
   for (const k of new Set([...Object.keys(en), ...Object.keys(zh)])) { if (!en[k] || !zh[k]) bad(`${k}: missing en/zh`); else if (typeof en[k] === 'string' && holes(en[k]) !== holes(zh[k])) bad(`${k}: the {holes} differ between en and zh`); }
   // the picture of a result is written in a font cut down to these characters
   const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'explore', 'scan', 'scan2', 'daily', 'names', 'kinds']) for (const c of (typeof TEXT[l][k] === 'object' ? Object.values(TEXT[l][k]) : [TEXT[l][k]]).flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
-  for (const l of ['en', 'zh']) for (const [k, ids] of [['kinds', KINDS.map((q) => q.id)], ['finds', [...FINDS]]]) if (Object.keys(TEXT[l][k]).sort().join() !== ids.sort().join()) bad(`${l}.${k}: must name exactly ${ids.join(', ')}`);
+  for (const l of ['en', 'zh']) for (const [k, ids] of [['kinds', KINDS.map((q) => q.id)], ['origins', [...ALL]]]) if (Object.keys(TEXT[l][k]).sort().join() !== ids.sort().join()) bad(`${l}.${k}: must name exactly ${ids.join(', ')}`);
+  if (Object.keys(ORIGINS).sort().join() !== [...ALL].sort().join()) errors.push('src/merge/origins.ts: every kit needs its figure'); else for (const id of ALL) if (figure(id).P.some((p) => p.some((q) => !(q >= 0 && q <= 20)))) errors.push(`src/merge/origins.ts: ${id} leaves its field of 21 by 21`);
   for (const l of ['en', 'zh']) { for (const id of order) if (!TEXT[l].kits[id]) bad(`${l}: ${id} has no line`); const all = JSON.stringify(TEXT[l]); if (marks.test(all)) bad(`${l}: trademark ${all.match(marks)[0]}`); for (const re of banned) if (re.test(all)) bad(`${l}: banned wording ${re}`); }
 }
 
@@ -25,6 +28,7 @@ export function checkMergeDist({ errors }) {
   if (/\/(merge|explore)\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
   for (const f of ['og', 'og-explore']) if (!fs.existsSync(`dist/assets/merge/${f}.jpg`)) bad(`dist/assets/merge/${f}.jpg`, 'the picture for links is missing');
   if (!fs.existsSync('dist/assets/merge/fonts-license.txt')) bad('dist/assets/merge/fonts-license.txt', 'the licences of the fonts are missing');
-  for (const f of fs.readdirSync('dist', { recursive: true })) if (/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(String(f))) bad(`dist/${f}`, 'a recording must not be published without its licence');
+  let sounds = 0; for (const f of fs.readdirSync('dist', { recursive: true })) if (/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(String(f))) { sounds++; if (!licensed(`dist/${f}`)) bad(`dist/${f}`, 'a recording must not be published without its licence (public/assets/merge/music-license.txt)'); }
+  if (sounds !== Number(hasSong())) bad('dist/', `has ${sounds} recordings; /explore/ plays one when there is data/universe.mp3, else none`); if (!fs.existsSync('dist/assets/merge/music-license.txt')) bad('dist/assets/merge/music-license.txt', 'the licence of the music is missing');
   if (!seen.size) bad('dist/merge/index.html', 'loads no script'); const n = [...seen].reduce((s, f) => s + gzipSync(read(f)).length, 0); if (n > MOST) bad('dist/merge/', `${Math.round(n / 1024)} KB of scripts; at most ${MOST / 1024}`); return `${Math.ceil(n / 1024)} KB`;
 }

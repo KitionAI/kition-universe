@@ -2,6 +2,8 @@
 import { Organ } from './music';
 import { Song } from './song';
 import tape from 'virtual:song';
+/** the recording is on its way before anybody asks for sound, so that it is there for the first fall */
+const song = __SONG__ && document.body.dataset.page === 'explore' ? fetch(tape, { priority: 'low' }).then((r) => r.arrayBuffer()) : null; song?.catch(() => {});
 let ac: AudioContext | null = null, out: GainNode, wet: GainNode, noise: AudioBuffer, on = false, beat = 0, organ: Pick<Organ, 'begin' | 'stop' | 'fall' | 'to' | 'note' | 'pump'> | null = null, wind: { f: BiquadFilterNode; g: GainNode; o: GainNode } | null = null;
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
 /** what the organ plays, known also before there is any sound */
@@ -11,7 +13,7 @@ function start() {
   const n = Math.floor(ac.sampleRate * 4.6), ir = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let s = 0; for (let i = 0; i < n; i++) { const k = i / n; s += (Math.random() * 2 - 1 - s) * (0.75 - 0.68 * k ** 0.6); d[i] = s * (1 - k) ** 2 * Math.exp(-3.2 * k) * Math.min(1, i / 700); } } // a hall: the high notes die first
   const rv = ac.createConvolver(); rv.buffer = ir; wet = ac.createGain(); wet.gain.value = 0.32; wet.connect(rv); rv.connect(out);
   noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-  organ = __SONG__ && document.body.dataset.page === 'explore' ? new Song(ac, out, wet, tape) : new Organ(ac, out, wet, noise); setInterval(() => { if (on && ac!.state === 'running') { organ!.to(full); organ!.pump(ac!.currentTime); } }, 70); return ac;
+  organ = __SONG__ && song ? new Song(ac, out, wet, song) : new Organ(ac, out, wet, noise); setInterval(() => { if (on && ac!.state === 'running') { organ!.to(full); organ!.pump(ac!.currentTime); } }, 70); return ac;
 }
 const env = (t: number, a: number, peak: number, d: number, send = 1) => { const g = ac!.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(out); if (send) g.connect(wet); return g; };
 const tone = (type: OscillatorType, f0: number, f1: number, t: number, a: number, peak: number, d: number, glide = d, send = 1) => { const o = ac!.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + a + glide); o.connect(env(t, a, peak, d, send)); o.start(t); o.stop(t + a + d + 0.05); };

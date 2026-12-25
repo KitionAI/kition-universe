@@ -14,19 +14,18 @@ import grain from './glsl/grain.frag?raw';
 import gasF from './glsl/gas.frag?raw';
 import tubeF from './glsl/tube.frag?raw';
 import flowV from './glsl/flow.vert?raw';
-import oddV from './glsl/odd.vert?raw';
-import oddF from './glsl/odd.frag?raw';
+import figV from './glsl/fig.vert?raw';
 import { ALL, icons, light as light_, type KitWorld } from './kits';
-import { FINDS, LAWS, type Find, type Gas, type Kind } from './cosmos';
+import { LAWS, type Gas, type Kind } from './cosmos';
 
 /** x, y, r in the world; tier (+100 not met yet, +300 a shock wave); angle, own turn, glow (below 0: danger), how solid */
 export interface Item { x: number; y: number; z?: number; r: number; t: number; a?: number; spin?: number; glow?: number; alpha?: number; kit?: KitWorld; /** colour, and how much of it, of a world that is no kit */ hue?: string; dye?: number; near?: { x: number; y: number; r: number }[]; /** where its light comes from */ light?: V3; /** x, y and r are pixels of the window */ flat?: boolean; /** behind the hole: drawn with it, along bent light */ far?: boolean }
 export interface Trail { a: number; ph: number; span: number; k: number; hue: number[]; wide: number; lean: [number, number] }
 export interface View { eye: V3; turn: number[]; /** middle of the picture and focal length, in pixels of the window */ cx: number; cy: number; f: number }
-/** What only the flight has: gas, stars that pass, its law, the odd thing, and the way between two universes. */
-export interface Deep { gas: Gas[]; /** all of the gas is behind the hole */ shut?: boolean; go: V3; flow: number; star: number[]; law: Kind['law']; n: V3; odd: { id: Find; p: V3; r: number; M: number[]; light: V3; amb: number[]; seen: number } | null; tube: { p: number; k: number; from: string; to: string; end: string } | null }
+/** What only the flight has: gas, stars that pass, its law, the figures of stars, and the way between two universes. */
+export interface Deep { gas: Gas[]; /** all of the gas is behind the hole */ shut?: boolean; go: V3; flow: number; star: number[]; law: Kind['law']; n: V3; /** twelve numbers for a star or a line, see fig.vert */ figs: number[]; tube: { p: number; k: number; from: string; to: string; end: string } | null }
 export interface Scene { deep?: Deep; items: Item[]; trails: Trail[]; suns: { x: number; y: number; r: number; k: number }[]; view: View; T: number; danger: number; ring: number; hole: { x: number; y: number; z?: number; r: number }; /** what is in the middle hides what is behind it */ core: number; belt: [number, number, number, number]; sun: number[]; /** light on the dark side */ fill: number; dim: number; stars: number; warp: number; fade: number; white: number; rewind: number; bloom: number }
-const MAX = 110, DOTS = 1600, F = 28, STARS = 9000, DUST = 7000, SEG = 96, FARS = 12, FLOW = 5200, GRAIN = 64, WHITE = [1, 1, 1];
+const MAX = 110, DOTS = 1600, F = 28, STARS = 9000, DUST = 7000, SEG = 96, FARS = 12, FLOW = 5200, FIGS = 1400, GRAIN = 64, WHITE = [1, 1, 1];
 /** The sky at home. */
 export const HOME = { seed: 0, clouds: 4, pal: [0.045, 0.085, 0.25, 0.24, 0.13, 0.27, 1, 0.6, 0.3, 0.95, 0.22, 0.3, 0.16, 0.07, 0.42, 0.1, 0.62, 0.66, 0.07, 0.12, 0.46, 1, 0.5, 0.16, 0.42, 0.07, 0.22, 0.42, 0.3, 1, 0.05, 0.2, 0.46] };
 export type Sky = typeof HOME;
@@ -36,7 +35,7 @@ const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return s / 2147
 
 export class Draw {
   g: Gl; dpr: number; private body: Prog; private back: Prog; private dot: Prog; private star: Prog; private trail: Prog; private dust: Prog; private maps: WebGLTexture; private sky!: WebGLTexture; private marks: WebGLTexture; private va; private da; private sa; private ta; private ua;
-  private data = new Float32Array(MAX * F); private dots = new Float32Array(DOTS * 9); private live = 0; private at = 0; private todo: (() => void)[] = []; private gas: Prog; private tube: Prog; private flow: Prog; private odds = new Map<Find, Prog>(); private lumps: WebGLTexture; private paper: WebGLFramebuffer; private wide_: number; private fa;
+  private data = new Float32Array(MAX * F); private dots = new Float32Array(DOTS * 9); private live = 0; private at = 0; private todo: (() => void)[] = []; private gas: Prog; private tube: Prog; private flow: Prog; private fig: Prog; private ga; private lumps: WebGLTexture; private paper: WebGLFramebuffer; private wide_: number; private fa;
   constructor(public canvas: HTMLCanvasElement) {
     this.g = new Gl(canvas); this.g.samples = 0; this.dpr = Math.min(devicePixelRatio || 1, 2); const { gl } = this.g, glow = 'in vec4 k; out vec4 o; void main() { float d = length(gl_PointCoord - .5) * 2.; o = vec4(k.rgb * (smoothstep(1., .0, d) * .5 + smoothstep(.4, .1, d)), 0.); }';
     this.body = this.g.program(cam + bodyV, cam + worldG + bodyF); this.back = this.g.program(TRI, cam + worldG + back);
@@ -44,9 +43,10 @@ export class Draw {
     this.star = this.g.program(cam + starV, 'in vec2 q; flat in vec4 k; out vec4 o; void main() { float d = k.a > .5 ? abs(q.y) : length(q), e = k.a > .5 ? smoothstep(1., .55, abs(q.x)) * (.5 + .5 * q.x) : 1.; o = vec4(k.rgb * (exp(-d * d * 5.) - .0067) * e, 0.); }');
     this.trail = this.g.program(cam + trailV, 'in float f, e; flat in vec3 col; out vec4 o; void main() { o = vec4(col * f * (exp(-e * e * 14.) + .25 * exp(-e * e * 3.)), 0.); }'); this.dust = this.g.program(cam + dustV, glow);
     this.gas = this.g.program(TRI, cam + gasF); this.tube = this.g.program(TRI, cam + tubeF); this.flow = this.g.program(cam + flowV, 'in vec2 q; flat in vec4 k; out vec4 o; void main() { float d = k.a > .5 ? abs(q.y) : length(q), e = k.a > .5 ? smoothstep(1., .0, abs(q.x)) : 1.; o = vec4(k.rgb * (exp(-d * d * 5.) - .0067) * e, 0.); }');
+    this.fig = this.g.program(cam + figV, 'in vec2 q; flat in vec4 k; out vec4 o; void main() { float d = length(vec2(q.x - clamp(q.x, 0., k.a), q.y)); o = vec4(k.rgb * max(exp(-d * d * 26.) * 1.3 + exp(-d * d * 4.) * .26 - .006, 0.), 0.); }');
     /** a buffer of numbers, cut into attributes; each instance takes one step when `one` is 1 */
     const array = (sizes: number[], n: number, one: number, fill?: Float32Array) => { const b = gl.createBuffer()!, v = gl.createVertexArray()!, w = sizes.reduce((s, k) => s + k, 0); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); if (fill) gl.bufferData(gl.ARRAY_BUFFER, fill, gl.STATIC_DRAW); else gl.bufferData(gl.ARRAY_BUFFER, n * w * 4, gl.DYNAMIC_DRAW); let o = 0; sizes.forEach((k, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, k, gl.FLOAT, false, w * 4, o); gl.vertexAttribDivisor(i, one); o += k * 4; }); gl.bindVertexArray(null); return { v, b }; };
-    this.va = array([4, 4, 4, 4, 4, 4, 4], MAX, 1); this.da = array([4, 4], DOTS, 0); this.ta = array([4, 4, 4], 24, 1);
+    this.va = array([4, 4, 4, 4, 4, 4, 4], MAX, 1); this.da = array([4, 4], DOTS, 0); this.ta = array([4, 4, 4], 24, 1); this.ga = array([4, 4, 4], FIGS, 1);
     { // stars: everywhere, and more of them along the galaxy
       const r = rnd(7), d = new Float32Array(STARS * 6), G = [0.34, 0.8, -0.5].map((x) => x / Math.hypot(0.34, 0.8, 0.5)); for (let i = 0; i < STARS; i++) { const z = r() * 2 - 1, a = r() * 6.2832, s = Math.sqrt(1 - z * z); let v = [s * Math.cos(a), s * Math.sin(a), z]; if (i % 5 < 3) { const b = v[0] * G[0] + v[1] * G[1] + v[2] * G[2], k = b * (1 - 0.22 * r()); v = v.map((x, j) => x - G[j] * k); const l = Math.hypot(...v); v = v.map((x) => x / l); } d.set([v[0], v[1], v[2], r() ** 12, r() ** 1.6, r()], i * 6); } this.sa = array([4, 2], STARS, 1, d); const fl = new Float32Array(FLOW * 6); for (let i = 0; i < FLOW; i++) fl.set([r(), r(), r(), r() ** 9, r(), r()], i * 6); this.fa = array([4, 2], FLOW, 1, fl);
       const u = new Float32Array(DUST * 8); for (let i = 0; i < DUST; i++) { const g = Math.sqrt(-2 * Math.log(r() + 1e-6)) * Math.cos(r() * 6.2832); u.set([r(), r(), i < DUST - 500 ? g : r(), r() ** 3, 0, 0, r(), i < DUST - 500 ? 0 : 1], i * 8); } this.ua = array([4, 4], DUST, 0, u);
@@ -105,11 +105,9 @@ export class Draw {
     if (s.trails.length) { const u = eye(this.trail), L = s.trails.slice(0, 24), d = new Float32Array(L.length * 12); L.forEach((q, i) => d.set([q.a, q.ph, q.span, q.k, q.hue[0], q.hue[1], q.hue[2], q.wide * D, q.lean[0], q.lean[1], 0, 0], i * 12)); gl.uniform3fv(u.N, N); gl.uniform4fv(u.core, core); gl.bindVertexArray(this.ta.v); gl.bindBuffer(gl.ARRAY_BUFFER, this.ta.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, SEG * 2 + 2, L.length); }
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     if (front.length) { const d = this.data; front.forEach((q, i) => this.pack(q, h, D, d, i * F)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.marks); worlds(eye(this.body)); gl.bindVertexArray(this.va.v); gl.bindBuffer(gl.ARRAY_BUFFER, this.va.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d, 0, front.length * F); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, front.length); }
-    if (deep?.odd) { const { id, p, r, M, light: L, amb, seen } = deep.odd, u = eye(this.odd(id)); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.uniform4f(u.at, p[0], p[1], p[2], r); gl.uniformMatrix3fv(u.M, false, M); gl.uniform1f(u.wide, id === 'lighthouse' ? 2.6 : 1.55); gl.uniform1f(u.seen, seen); gl.uniform3fv(u.L0, L); gl.uniform3fv(u.K, s.sun); gl.uniform3fv(u.amb, amb); this.g.quad(); }
+    if (deep?.figs.length) { const n = Math.min(FIGS, deep.figs.length / 12); gl.uniform1f(eye(this.fig).D, own ? 1.5 : D); gl.bindVertexArray(this.ga.v); gl.bindBuffer(gl.ARRAY_BUFFER, this.ga.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(deep.figs), 0, n * 12); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); }
     const q = this.sparks(dt, { x: s.hole.x, y: s.hole.y, k: s.hole.r > 0.001 ? 3 : 0, r: s.hole.r * 2.6 });
     if (q.n && !own) { eye(this.dot); gl.bindVertexArray(this.da.v); gl.bindBuffer(gl.ARRAY_BUFFER, this.da.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, q.out, 0, q.n * 8); gl.drawArrays(gl.POINTS, 0, q.n); }
     gl.disable(gl.BLEND); gl.bindVertexArray(null); this.g.end({ ...s, law: LAWS.indexOf(deep?.law ?? '') });
   }
-  /** The program of an odd thing: made when its universe comes near, because it takes a moment. */
-  odd(id: Find): Prog { let p = this.odds.get(id); if (!p) this.odds.set(id, (p = this.g.program(cam + oddV, `#define FIND ${FINDS.indexOf(id)}\n${cam}${oddF}`))); return p; }
 }

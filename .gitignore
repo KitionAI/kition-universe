@@ -1,7 +1,6 @@
 node_modules/
 dist/
-dist-song/
-# recordings to listen to while working; only one with a licence in hand may be added
+# the music of /explore/ may be played by the site, not handed on: public/assets/merge/music-license.txt
 *.mp3
 *.m4a
 *.wav

@@ -50,7 +50,7 @@ const [title, line, first, second] = far ? [t.explore, t.exploreLine, t.pitch, t
     <button id="out" class="pill" type="button">{t.words}</button>
     <button id="words" class="pill" type="button">{t.words}</button>
     <dialog id="card" aria-label={t.picture}><img alt="" /><p>{t.hold}</p><div><a id="save" class="pill hot">{t.save}</a><button id="give" class="pill" type="button" hidden>{t.share}</button><button id="link" class="pill" type="button">{t.link}</button><button id="shut" class="pill" type="button">{t.close}</button></div></dialog>
-    <dialog id="log" tabindex="-1" autofocus aria-label={t.oddities}><p id="been"></p><h3>{t.oddities}</h3><ul id="odds"></ul><h3>{t.places}</h3><ul id="kinds"></ul><button id="done" class="pill" type="button">{t.close}</button></dialog>
+    <dialog id="log" tabindex="-1" autofocus aria-label={t.roots}><p id="been"></p><h3>{t.roots}</h3><ul id="roots"></ul><h3>{t.places}</h3><ul id="kinds"></ul><button id="done" class="pill" type="button">{t.close}</button></dialog>
     <p id="nogl" hidden>{t.nogl}</p>
     <script type="application/json" id="data" set:html={JSON.stringify(t).replace(/</g, '\\u003c')} />
     <script>
