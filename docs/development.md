@@ -145,13 +145,28 @@ the physics are in `src/merge/world.ts`, without any drawing, so the same seed a
 always give the same game; `draw.ts` and its shaders paint it with our own WebGL 2 code (`gl/core.ts`),
 `main.ts` is the hands and the moments between games, `text.ts` has every word.
 
+- **It is one place, seen by one eye** (`camera.ts`). In a game the eye is straight above the board, far
+  enough away that the board looks flat. Before and after a game it goes round a universe
+  (`universe.ts`): on the title page every released kit in orbit round a black hole, or, for a dare,
+  the universe of whoever sent it; after a game, the worlds that were left on the board, each flying
+  from its place to an orbit. In the middle is a black hole for those who made one, else the Sun, else
+  an ember. Drag to turn, pinch or scroll to come closer, tap a world to go there.
+- **Light bends round the hole** on its real path (`glsl/back.frag`), so the sky and the worlds behind it
+  show as arcs. The worlds in front are drawn by `body.frag`; both share `glsl/world.glsl`. A name has to
+  stand where the light of its world arrives: `bent()` in `main.ts` walks the same path as the shader, so
+  change the two together.
+- **The sky** is painted once, on the six sides of a cube, and so are the planets: that keeps a phone fast.
+  When frames still take too long, the picture gets fewer pixels.
+- **Less motion.** With the system setting for reduced motion there is no dive, no rush of stars, no
+  shaking, and the sky turns only by hand.
+
 - **The worlds are the kits.** `kits.ts` has two sets of ten, each kit with its place, its colour and
   how much of the ground takes that colour, and `src/merge/icons/` has the kits' own icons. The sets
   take turns from game to game and from universe to universe, so two games show every released kit;
   the Sun is Kition. When a kit is released, add it to a set, with its icon and its line in both
   languages: `pnpm check:data` fails until the worlds are exactly the kits in `data/universe.yaml`.
-- **A dare** is a link, `?g=<seed>-<set>-<score>-<best>` in base 36 (`share.ts`): the same game, with
-  a score to beat. There is no server, so nobody checks that score.
+- **A dare** is a link, `?g=<seed>-<set>-<score>-<best>-<worlds>` in base 36 (`share.ts`): the same game,
+  with a score to beat, and the worlds that were left, one character each (30 at most). There is no server, so nobody checks that score.
 - **Today's game** comes from the date on the player's own clock, one go a day.
 - **The picture** of a result (`card.ts`) is drawn in the browser, 1080 by 1440, with a QR code that
   opens the same game. Nothing is uploaded.
@@ -167,7 +182,7 @@ always give the same game; `draw.ts` and its shaders paint it with our own WebGL
 - `public/assets/merge/og.jpg` is the picture for links, a screenshot of the game at 1200 by 630.
 
 `pnpm test:merge` checks the rules, then plays the built page with a mouse, a finger and the keyboard,
-sends a dare and beats it, reads the code in the picture, and plays today's game. It needs Chromium
+sends a dare and beats it, reads the code in the picture, plays today's game, and flies through the sky. It needs Chromium
 once (`pnpm exec playwright install chromium`).
 
 ## Agent replays

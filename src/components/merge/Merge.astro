@@ -40,7 +40,10 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
     <div id="news" role="status"><b></b><span></span></div>
     <button id="undo" type="button">{t.undo}</button>
     <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><p id="next"></p><button id="again" class="big" type="button">{t.again}</button>
-      <div id="more"><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+      <div id="more"><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="only" class="pill" type="button">{t.only}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+    <div id="about" role="status" data-planet={href(lang, '/planet/')}><b></b><span></span><a hidden></a></div>
+    <button id="out" class="pill" type="button">{t.words}</button>
+    <button id="words" class="pill" type="button">{t.words}</button>
     <dialog id="card" aria-label={t.picture}><img alt="" /><p>{t.hold}</p><div><a id="save" class="pill hot">{t.save}</a><button id="give" class="pill" type="button" hidden>{t.share}</button><button id="shut" class="pill" type="button">{t.close}</button></div></dialog>
     <p id="nogl" hidden>{t.nogl}</p>
     <script type="application/json" id="data" set:html={JSON.stringify(t).replace(/</g, '\\u003c')} />

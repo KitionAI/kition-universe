@@ -30,6 +30,7 @@ export const sfx = {
   back() { play((t) => { hiss('bandpass', 3200, 300, 2, t, 0.3, 0.2, 0.15); tone('sawtooth', 160, 760, t, 0.25, 0.05, 0.14, 0.12); }); },
   hole() { play((t) => { tone('sine', 70, 24, t, 0.02, 0.9, 5, 4.4); tone('sawtooth', 42, 90, t, 3.6, 0.12, 0.8, 0.6); hiss('lowpass', 140, 1700, 1.2, t, 3.9, 0.34, 0.35); }); },
   eat(n: number) { play((t) => tone('sine', hz(step(n % 14)), hz(step(n % 14)) * 0.5, t, 0.002, 0.12, 0.35)); },
+  warp() { play((t) => { hiss('bandpass', 220, 4200, 0.8, t, 0.45, 0.42, 0.7); tone('sawtooth', 48, 190, t, 0.4, 0.10, 0.6, 0.55); tone('sine', 40, 30, t + 0.42, 0.01, 0.5, 1.1, 0.9); }); },
   bang() { play((t) => { tone('sine', 130, 22, t, 0.003, 1, 3.2, 1.3); hiss('lowpass', 5200, 60, 0.7, t, 0.004, 0.75, 3); [0, 2, 4, 5, 7, 9].forEach((n, i) => tone('triangle', hz(step(n)), hz(step(n)), t + 0.25 + i * 0.09, 0.01, 0.10, 2.4)); }); },
   over() { play((t) => { [7, 4, 2, 0].forEach((n, i) => tone('triangle', hz(step(n) - 12), hz(step(n) - 12.3), t + i * 0.17, 0.01, 0.16, 1.4)); tone('sine', 90, 30, t, 0.01, 0.6, 1.8, 1.4); }); },
 };

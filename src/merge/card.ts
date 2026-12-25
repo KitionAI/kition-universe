@@ -1,7 +1,7 @@
 // The picture of a result: the last moment of the game, how far it got, and a code that opens the same game.
 import { encode } from 'uqr';
 
-export const CARD = { w: 1080, h: 1440, cx: 540, cy: 548, s: 452 }, HOT = '#ff7a33';
+export const CARD = { w: 1080, h: 1440, cx: 540, cy: 540, f: 1010 }, HOT = '#ff7a33';
 export interface Words { made: string; score: string; hook: string; title: string; site: string; scan: string; day: string; num: string }
 /** Writes the words and the code over a finished picture of the sky. */
 export function letter(g: CanvasRenderingContext2D, url: string, t: Words) {
