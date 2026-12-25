@@ -24,7 +24,7 @@ const s = ui(lang);
 const u = universe();
 
 const keys = [
-  'scene.land', 'scene.landing', 'scene.ship', 'scene.blackhole', 'scene.blackholeBody', 'home.starTitle',
+  'scene.land', 'scene.landing', 'scene.ship', 'scene.blackhole', 'home.starTitle',
   'home.beyondTitle', 'home.shipsBody', 'home.badge', 'nav.protocol',
   'galaxy.khp', 'galaxy.goto', 'galaxy.sdkDocs', 'galaxy.allProductPlanets', 'galaxy.delivery', 'galaxy.usedBy', 'galaxy.productPlanet',
   'galaxy.details', 'galaxy.visit', 'galaxy.badge',
@@ -60,6 +60,7 @@ const data: UniverseSceneData = {
     href: u.star.href, page: href(lang, '/protocol/'),
   },
   agentDocs: u.mcp.docs,
+  explore: { name: s('nav.explore'), href: `${href(lang, '/explore/')}#in` },
   newKit: {
     name: t(u.newKit.name, lang), title: t(u.newKit.title, lang), body: t(u.newKit.body, lang), cta: t(u.newKit.cta, lang), href: u.newKit.href,
     protocolPage: href(lang, '/protocol/'), angle: u.newKit.angle, distance: u.newKit.distance, height: u.newKit.height,

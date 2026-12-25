@@ -40,6 +40,8 @@ export interface UniverseSceneData {
   star: { name: string; short: string; tagline: string; lines: string[]; body: string; href: string; page: string };
   /** the agent tools reference (how an AI calls a kit) */
   agentDocs: string;
+  /** where the black hole leads */
+  explore: { name: string; href: string };
   /** the empty next orbit: contribute a kit */
   newKit: { name: string; title: string; body: string; cta: string; href: string; protocolPage: string; angle: number; distance: number; height: number };
   productGalaxy: ProductGalaxyData;

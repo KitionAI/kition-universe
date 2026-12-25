@@ -43,8 +43,6 @@ const en = {
   'scene.landing': 'Landing on {name}…',
   'scene.skip': 'Skip',
   'scene.blackhole': 'Black hole',
-  'scene.blackholeBody':
-    'You found every planet. The black hole is where finished files go to become the next project. Thanks for flying.',
   'scene.ship': 'Agent ship',
   'galaxy.khp': 'KHP Galaxy',
   'planet.scenario': 'What you can make',
@@ -162,7 +160,6 @@ const zh: Record<Key, string> = {
   'scene.landing': '正在降落到 {name}…',
   'scene.skip': '跳过',
   'scene.blackhole': '黑洞',
-  'scene.blackholeBody': '你找到了所有星球。做完的文件会落进黑洞，变成下一个项目。谢谢你的飞行。',
   'scene.ship': 'Agent 飞船',
   'galaxy.khp': 'KHP 星系',
   'planet.scenario': '能做什么',

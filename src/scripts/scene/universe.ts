@@ -748,10 +748,6 @@ export async function mountUniverse(root: HTMLElement, data: UniverseSceneData) 
       title = p.ship;
       body = `<p>${esc(S['home.shipsBody'])}</p>`;
       actions = `<a class="btn primary" href="${p.href}" data-land="${p.id}">${esc(fmt('scene.land', { name: p.name }))}</a>`;
-    } else if (kind === 'blackhole') {
-      k = S['scene.blackhole'];
-      title = '🕳️';
-      body = `<p>${esc(S['scene.blackholeBody'])}</p>`;
     } else if (kind === 'newkit') {
       const nk = data.newKit;
       k = nk.name;
@@ -895,6 +891,27 @@ export async function mountUniverse(root: HTMLElement, data: UniverseSceneData) 
     root.classList.add('warping');
     warp.querySelector<HTMLButtonElement>('.w-skip')!.focus({ preventScroll: true });
   }
+  /** The black hole at the edge of the map is a way out: into it, and on to the journey. */
+  function fallIn() {
+    if (landing) return;
+    if (reduced) {
+      location.assign(data.explore.href);
+      return;
+    }
+    closePanel();
+    const at = hole.getWorldPosition(new THREE.Vector3());
+    landing = {
+      id: 'blackhole', t: 0, from: camera.position.clone(), to: at.clone().add(camera.position.clone().sub(at).setLength(2.5)),
+      fromTarget: controls.target.clone(), toTarget: at, href: data.explore.href,
+    };
+    controls.enabled = false;
+    controls.autoRotate = false;
+    warpText.textContent = data.explore.name;
+    warp.style.setProperty('--kit', '#ffb347');
+    warp.hidden = false;
+    root.classList.add('warping');
+    warp.querySelector<HTMLButtonElement>('.w-skip')!.focus({ preventScroll: true });
+  }
   const finishLanding = () => landing && location.assign(landing.href);
   warp.querySelector('.w-skip')!.addEventListener('click', finishLanding);
   warp.addEventListener('pointerdown', finishLanding);
@@ -911,6 +928,7 @@ export async function mountUniverse(root: HTMLElement, data: UniverseSceneData) 
 
   // ── interaction: labels, raycast, keyboard ────────────────────────
   function activate(t: Target, from?: HTMLElement | null) {
+    if (t.kind === 'blackhole') return fallIn();
     const destination=t.kind==='scenario'?t.id:t.kind==='star'?'khp':t.kind==='sdk'?'products':null;
     if(destination){
       const center=galaxyTags.find(g=>g.id===destination)!.center;

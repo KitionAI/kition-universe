@@ -9,6 +9,8 @@ import { TEXT } from '../../merge/text';
 
 const { lang, page = 'merge' } = Astro.props as { lang: Lang; page?: 'merge' | 'explore' };
 const t = TEXT[lang], far = page === 'explore', canonical = new URL(href(lang, `/${page}/`), Astro.site!).href;
+/** a round-cornered bar of the Kition icon */
+const bar = (x: number, y: number, h = 44) => `M${x + 9} ${y}h26a9 9 0 0 1 9 9v${h - 18}a9 9 0 0 1-9 9h-26a9 9 0 0 1-9-9v${18 - h}a9 9 0 0 1 9-9z`;
 const [title, line, first, second] = far ? [t.explore, t.exploreLine, t.pitch, t.pitch2] : [t.title, t.description, t.sub, t.hook];
 ---
 
@@ -35,8 +37,8 @@ const [title, line, first, second] = far ? [t.explore, t.exploreLine, t.pitch, t
   <body class="title" data-page={page} data-merge={href(lang, '/merge/')}>
     <canvas id="sky" aria-hidden="true"></canvas>
     <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
-    <header><div id="score" aria-live="off"><b>0</b><small></small></div>
-      <nav>{far && <a id="site" href={href(lang, '/')}>← Kition Universe</a>}<button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', `/${page}/`)} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
+    <header>{far && <a id="site" href={href(lang, '/')} aria-label="Kition Universe"><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#17142e" /><rect x="1.5" y="1.5" width="253" height="253" rx="56.5" fill="none" stroke="#8b7cf0" stroke-opacity=".28" stroke-width="3" /><path fill="#8b7cf0" d={bar(58, 52, 152)} /><path fill="#f57bbd" d={bar(166, 52)} /><path fill="#4ccbf0" d={bar(112, 106)} /><path fill="#ff9a55" d={bar(166, 160)} /><path fill="#8b7cf0" fill-opacity=".22" d={bar(112, 52) + bar(166, 106) + bar(112, 160)} /></svg>Kition</a>}<div id="score" aria-live="off"><b>0</b><small></small></div>
+      <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', `/${page}/`)} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
     <section id="start"><h1>{title}</h1><p>{first}</p><p class="hook">{second}</p><div id="doors"><button id="fly" class="big" type="button" hidden={!far}>{t.fly}</button><button id="go" class="big" type="button" hidden={far}>{t.go}</button><button id="today" class="pill" type="button" hidden={far}>{t.daily}</button></div></section>
     <p id="hint" role="status"></p>
     <div id="news" role="status"><b></b><span></span></div>

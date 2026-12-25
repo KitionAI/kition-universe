@@ -144,8 +144,8 @@ shoot small worlds at the middle, two of a kind become the next, up to the Sun, 
 black hole. **`/explore/`** is a journey: fly through a universe, fall into its black hole, come out in
 another one. The first journey ends in universe 0, where there is nothing yet, and there the game begins.
 Both are in English and Chinese (`/zh/`), `noindex` and in no list. **Explore** in the navigation and the footer
-of every page leads to the journey, on a phone too, and the start page of the journey leads back; the first
-journey ends in the game.
+of every page leads to the journey, on a phone too, and so does the black hole of the map, which opens once every
+planet has been visited. The Kition icon at the top of the journey leads back; the first journey ends in the game.
 
 The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
 and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
@@ -182,6 +182,12 @@ the hands and the moments in between, `text.ts` has every word.
   arrows or WASD turn; holding a button, a finger or the space bar goes faster; a tap on something flies there.
 - **Clouds and galaxies** (`glsl/gas.frag`) are solid: you fly through them. They are painted with fewer
   pixels than the rest, four at most, the nearest first.
+- **Nobody has to press anything.** When the picture is ready, 3, 2, 1 stand in the black hole, and the journey
+  begins (`count` in `main.ts`). The button and a click on the hole go in at once. Who comes back to the start page
+  is not counted down again, and `/explore/#in` (from the black hole of the map) has no countdown.
+- **Sound begins with the page.** Many browsers allow none before the first touch: then the sound button says so, any
+  touch or key starts it, and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
+  Who switched it off finds it off the next time.
 - **The first journey** goes through `PATH`, then to universe 0. After that every hole leads anywhere.
 
 ### Both

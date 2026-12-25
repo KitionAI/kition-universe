@@ -18,14 +18,18 @@ function start() {
 const env = (t: number, a: number, peak: number, d: number, send = 1) => { const g = ac!.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(out); if (send) g.connect(wet); return g; };
 const tone = (type: OscillatorType, f0: number, f1: number, t: number, a: number, peak: number, d: number, glide = d, send = 1) => { const o = ac!.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + a + glide); o.connect(env(t, a, peak, d, send)); o.start(t); o.stop(t + a + d + 0.05); };
 const hiss = (type: BiquadFilterType, f0: number, f1: number, q: number, t: number, a: number, peak: number, d: number) => { const s = ac!.createBufferSource(); s.buffer = noise; s.loop = true; const f = ac!.createBiquadFilter(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + a + d); s.connect(f); f.connect(env(t, a, peak, d)); s.start(t, Math.random()); s.stop(t + a + d + 0.05); };
-const play = (f: (t: number) => void) => { if (on && ac) f(ac.currentTime + 0.004); };
+/** the page began before anybody touched it, and the browser gives no sound until somebody does: nothing is sent to a clock that stands still */
+let asleep = false;
+const play = (f: (t: number) => void) => { if (on && ac && !asleep) f(ac.currentTime + 0.004); };
 /** the n-th note up in the chord that is sounding */
 const step = (n: number) => organ!.note(n);
 /** the organ begins what is to be played now */
 const music = (push = 0, fade = 1.2) => { if (on && ac && organ) { if (piece) organ.begin(ac.currentTime + 0.01, piece.key, piece.law, push, piece.alone, fade); else organ.stop(ac.currentTime, fade); } };
 export const sfx = {
-  get on() { return on; },
-  set(v: boolean) { const a = start(); void a.resume(); const first = !on && v; on = v; out.gain.cancelScheduledValues(a.currentTime); out.gain.setTargetAtTime(v ? 0.8 : 0, a.currentTime, 0.1); if (first) music(); },
+  get on() { return on; }, get asleep() { return on && asleep; },
+  /** the first touch, wherever it is */
+  wake() { if (asleep && (navigator.userActivation?.hasBeenActive ?? true)) { asleep = false; void ac!.resume(); } },
+  set(v: boolean, told?: () => void) { const a = start(); if (told) { asleep = a.state !== 'running'; a.onstatechange = () => { if (a.state === 'running') asleep = false; told(); }; } void a.resume(); const first = !on && v; on = v; out.gain.cancelScheduledValues(a.currentTime); out.gain.setTargetAtTime(v ? 0.8 : 0, a.currentTime, 0.1); if (first) music(); },
   hush(v: boolean) { if (ac && on) void (v ? ac.suspend() : ac.resume()); },
   fire() { play((t) => { tone('sine', 420, 180, t, 0.002, 0.16, 0.12, 0.12, 0); hiss('bandpass', 900, 2600, 1.4, t, 0.01, 0.05, 0.12); }); },
   thud(v: number, k: number) { play((t) => tone('sine', 150 - k * 8, 60, t, 0.002, Math.min(0.26, 0.07 + v * 0.07), 0.12, 0.1, 0)); },
