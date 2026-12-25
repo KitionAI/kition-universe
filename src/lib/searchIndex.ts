@@ -62,7 +62,7 @@ export function searchIndex(lang: Lang): SearchItem[] {
     items.push({ t: 'product', n: p.name, d: tagline(p, lang), k: `${p.kits.join(' ')} ${p.delivery.join(' ')} built with product 产品`.toLowerCase(), href: productHref(lang, p.id) });
   }
   const page = (n: string, d: string, k: string, path: string) => items.push({ t: 'page', n, d, k: k.toLowerCase(), href: href(lang, path) });
-  page(u.star.name, t(u.star.tagline, lang), `khp protocol 协议 mcp agent inspect run check query batch ${both(u.star.body)}`, '/protocol/');
+  page(u.star.name, t(u.star.tagline, lang), `khp protocol 协议 mcp agent inspect run check query create export ${both(u.star.body)}`, '/protocol/');
   page(lang === 'zh' ? '接入你的 AI（MCP 配置）' : 'Connect your AI (MCP setup)', t(u.mcp.intro, lang), 'mcp claude cursor codex agent server 配置 接入 kition mcp cli', '/protocol/#mcp');
   page(lang === 'zh' ? '星表：全部 Kit' : 'Star catalog: every kit', lang === 'zh' ? '把整个宇宙列成一张表' : 'The whole universe as a list', 'catalog list all kits 星表 列表', '/catalog/');
   page('Built with Kition', lang === 'zh' ? '用 Kition SDK 搭建的产品' : 'Products built on the Kition SDK', 'sdk embed script headless products 产品 产品星球 product planet', '/built-with/');

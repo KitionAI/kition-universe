@@ -144,13 +144,13 @@
     - upto: 10
       say: { en: Add the Menu branch with three ideas, zh: 加上“菜单”分支和三个想法 }
       lights: [diagrams]
-    - upto: 24
+    - upto: 31
       say: { en: Add Marketing and Suppliers on the right, zh: 在右侧加上“营销”和“供应商” }
       lights: [diagrams]
-    - upto: 48
+    - upto: 67
       say: { en: 'Add Space, Team and Budget on the left', zh: 在左侧加上“空间”“团队”和“预算” }
       lights: [diagrams]
-    - upto: 49
+    - upto: 72
       say: { en: Run the mind map layout, zh: 执行思维导图自动布局 }
       lights: [diagrams, canvas]
 

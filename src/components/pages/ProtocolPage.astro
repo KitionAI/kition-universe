@@ -14,12 +14,13 @@ const zh = lang === 'zh';
 
 // The agent-facing calls every kit answers (contracts/kit/mcp-tools.schema.json in KitionAI/kition).
 const calls = [
-  ['inspect', zh ? '查看文件，带回渲染好的预览图' : 'Look at the file, with a rendered preview image'],
+  ['inspect', zh ? '查看文件，需要时带回渲染好的预览图' : 'Look at the file, with a rendered preview image on request'],
   ['commands', zh ? '列出这个 kit 的全部命令' : 'List every command the kit has'],
-  ['run', zh ? '执行一条命令，带回预览图' : 'Run one command, with a preview image back'],
+  ['run', zh ? '执行一条或多条命令，需要时带回预览图' : 'Run one or several commands, with a preview image on request'],
   ['query', zh ? '查询文件里的对象' : 'Query objects in the file'],
-  ['batch', zh ? '一次执行多条命令' : 'Run several commands in one go'],
   ['check', zh ? '检查文件是否有问题' : 'Check the file for problems'],
+  ['create', zh ? '新建文件' : 'Create a file'],
+  ['export', zh ? '把文件导出成其他格式' : 'Export the file to another format'],
   ['draft_ready / draft_reopen', zh ? '把草稿交给人审阅，或重新打开' : 'Hand a draft over for review, or reopen it'],
 ];
 const levels = ['basic', 'agent-ready', 'agent-ready-complete'];

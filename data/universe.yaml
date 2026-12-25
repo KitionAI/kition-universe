@@ -14,7 +14,7 @@ site:
   name: Kition Universe
   links:
     main: https://kition.ai
-    skills: https://kition.ai
+    skills: https://developer.kition.ai/skills
     protocol: https://kitharness.org
     tessera: https://github.com/KitionAI/kition-tessera
     github: https://github.com/KitionAI/kition
@@ -30,7 +30,7 @@ site:
     license: Apache-2.0
     # Each planet's `version` is the kit version this Kition Desktop release ships: the pins in
     # KitionAI/kition kits/kits.lock.json at the release's tag. Update both together.
-    desktop: 0.2.1
+    desktop: 0.2.2026122418
 
 star:
   name: Kit Harness Protocol
@@ -49,11 +49,12 @@ star:
   body:
     en: >-
       KHP is the contract between an AI agent and a kit. Every kit answers the same small set of
-      calls: inspect a file, list its commands, run one, query, batch, check. Each inspect and run
-      comes back with a rendered preview image, and errors are structured (not-found, read-only,
-      unknown-command), so an agent can see what it changed and recover when it is wrong. Kits
+      calls: inspect a file, list its commands, run one or several, query, check, create, export.
+      Inspect and run bring back a rendered preview image when the agent asks for one, and errors are
+      structured (not-found, read-only, unknown-command), so an agent can see what it changed and
+      recover when it is wrong. Kits
       declare how far they go, from basic to agent-ready to agent-ready-complete.
-    zh: KHP 是 AI Agent 和 kit 之间的约定。每个 kit 都回应同一小组调用：查看文件、列出命令、执行、查询、批量、检查。每次查看和执行都会带回一张渲染好的预览图，错误也是结构化的（not-found、read-only、unknown-command），所以 Agent 能看见自己改了什么，出错时也能自己纠正。每个 kit 会声明自己做到哪一级：basic、agent-ready或 agent-ready-complete。
+    zh: KHP 是 AI Agent 和 kit 之间的约定。每个 kit 都回应同一小组调用：查看文件、列出命令、执行一条或多条命令、查询、检查、新建、导出。Agent 需要时，查看和执行会带回一张渲染好的预览图，错误也是结构化的（not-found、read-only、unknown-command），所以 Agent 能看见自己改了什么，出错时也能自己纠正。每个 kit 会声明自己做到哪一级：basic、agent-ready或 agent-ready-complete。
 
 mcp:
   # the agent tools reference (<kit>_inspect, _run, _check, errors): every "how the AI calls it" link goes here
@@ -124,7 +125,7 @@ planets:
     kitId: kit.note
     planet: { en: Library Planet, zh: 图书馆星 }
     ext: .md
-    version: 0.2.0
+    version: 0.2.9
     color: { light: "#5645d4", dark: "#8b7cf0" }
     surface: { style: bands, look: gas, size: 1.18, moons: 1, tilt: 0.2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -180,7 +181,7 @@ planets:
       opens: []
     commands:
       - { name: text.read, what: { en: Read the document text, zh: 读取文档文本 } }
-      - { name: text.insert, what: { en: Insert text at a position, zh: 在指定位置插入文本 } }
+      - { name: section.insert, what: { en: Add to a section, zh: 在一节里添加内容 } }
       - { name: text.replace, what: { en: Replace a span of text, zh: 替换一段文本 } }
       - { name: note.write, what: { en: Rewrite the whole note, zh: 重写整篇笔记 } }
       - { name: comment.add, what: { en: Start a comment thread, zh: 发起批注 } }
@@ -196,7 +197,7 @@ planets:
     kitId: kit.table
     planet: { en: Warehouse Planet, zh: 仓库星 }
     ext: .ktable
-    version: 0.2.0
+    version: 0.2.6
     color: { light: "#0c8375", dark: "#3fd1bf" }
     surface: { style: grid, look: city, size: 0.95 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -255,8 +256,8 @@ planets:
       - { name: record.set, what: { en: Update records, zh: 更新记录 } }
       - { name: field.add, what: { en: Add a field, zh: 新增字段 } }
       - { name: tableView.add, what: { en: Create a view, zh: 新建视图 } }
-      - { name: file.runImport, what: { en: Import a file, zh: 导入文件 } }
-      - { name: file.export, what: { en: Export CSV or Markdown, zh: 导出 CSV 或 Markdown } }
+      - { name: file.import, what: { en: 'Import a CSV, TSV or workbook file', zh: 导入 CSV、TSV 或工作簿文件 } }
+      - { name: file.read, what: { en: 'Read a table''s or a view''s records', zh: 读取一张表或一个视图的记录 } }
       - { name: dashboard.set, what: { en: Build a dashboard, zh: 搭建仪表盘 } }
     ship:
       en: Agent ship landing on table to read receipt photos into records
@@ -269,7 +270,7 @@ planets:
     kitId: kit.board
     planet: { en: Doodle Planet, zh: 涂鸦星 }
     ext: .kboard
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#966e00", dark: "#ffd04d" }
     surface: { style: patches, look: terra, size: 1.0, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -329,7 +330,7 @@ planets:
       - { name: connector.add, what: { en: Connect two elements, zh: 连接两个元素 } }
       - { name: arrange.group, what: { en: Group elements, zh: 编组 } }
       - { name: page.add, what: { en: Add a page, zh: 新增页面 } }
-      - { name: element.reorder, what: { en: Change stacking order, zh: 调整层级 } }
+      - { name: arrange.bringToFront, what: { en: Bring elements to the front, zh: 把元素移到最前面 } }
     ship:
       en: Agent ship landing on board to turn a brainstorm into a mind map
       zh: Agent 飞船降落 board，把头脑风暴整理成思维导图
@@ -342,7 +343,7 @@ planets:
     kitId: kit.photo
     planet: { en: Darkroom Planet, zh: 暗房星 }
     ext: .psd
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#087fa1", dark: "#4ccbf0" }
     surface: { style: swirl, look: storm, size: 1.1, tilt: 0.5 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -398,13 +399,13 @@ planets:
       native: [".psd", ".psb", ".kphoto"]
       opens: []
     commands:
-      - { name: layer.new.layer, what: { en: Add a layer, zh: 新建图层 } }
-      - { name: layer.newAdjustmentLayer.curves, what: { en: Add a curves layer, zh: 新建曲线调整图层 } }
-      - { name: image.adjustments.brightnessContrast, what: { en: Adjust brightness and contrast, zh: 调亮度和对比度 } }
-      - { name: select.rect, what: { en: Make a rectangular selection, zh: 矩形选区 } }
-      - { name: paint.stroke, what: { en: Paint a stroke, zh: 画一笔 } }
-      - { name: layer.addClippingMask, what: { en: Create a clipping mask, zh: 创建剪贴蒙版 } }
-      - { name: layer.flattenImage, what: { en: Flatten the image, zh: 合并图像 } }
+      - { name: layer.add, what: { en: 'Add a pixel, type or adjustment layer', zh: 新建像素、文字或调整图层 } }
+      - { name: image.applyLook, what: { en: Apply a photo look as editable layers, zh: 用可编辑的图层套用照片风格 } }
+      - { name: filter.apply, what: { en: Apply a filter or an adjustment, zh: 应用滤镜或调整 } }
+      - { name: image.crop, what: { en: Crop the image, zh: 裁剪图像 } }
+      - { name: layer.removeBackground, what: { en: Remove the background, zh: 去除背景 } }
+      - { name: layer.setMask, what: { en: Set a layer mask, zh: 设置图层蒙版 } }
+      - { name: layer.merge, what: { en: Merge layers, zh: 合并图层 } }
     ship:
       en: Agent ship landing on photo to add a curves layer to a PSD
       zh: Agent 飞船降落 photo，给 PSD 加一个曲线调整图层
@@ -417,7 +418,7 @@ planets:
     kitId: kit.film
     planet: { en: Cinema Planet, zh: 电影星 }
     ext: .kfilm
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#2d2f3a", dark: "#a3a7b8" }
     surface: { style: bands, look: gas, size: 1.12, ring: true, tilt: 0.12 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -475,9 +476,9 @@ planets:
       - { name: sequence.new, what: { en: Start a sequence, zh: 新建序列 } }
       - { name: file.import, what: { en: Import media, zh: 导入素材 } }
       - { name: timeline.place, what: { en: Place a clip on a track, zh: 把片段放到轨道上 } }
-      - { name: edit.rippleDelete, what: { en: Ripple-delete a gap, zh: 波纹删除 } }
+      - { name: timeline.trim, what: { en: Trim a clip, zh: 修剪片段 } }
       - { name: caption.add, what: { en: Add a caption, zh: 添加字幕 } }
-      - { name: export.queue.start, what: { en: Render the video, zh: 渲染输出视频 } }
+      - { name: transition.add, what: { en: Add a transition, zh: 添加转场 } }
     ship:
       en: Agent ship landing on film to trim clips and render an MP4
       zh: Agent 飞船降落 film，修剪片段并渲染 MP4
@@ -490,7 +491,7 @@ planets:
     kitId: kit.doc
     planet: { en: Press Planet, zh: 印刷星 }
     ext: .docx
-    version: 0.2.0
+    version: 0.2.7
     color: { light: "#2b5cd9", dark: "#6b9bff" }
     surface: { style: grid, look: terra, size: 1.05, tilt: 0.41 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -542,15 +543,15 @@ planets:
           en: Review tools for editing passes, plus PDF and PNG export.
           zh: 用于修订的审阅工具，以及 PDF、PNG 导出。
     formats:
-      native: [".docx", ".kdoc"]
+      native: [".docx", ".dotx", ".dotm", ".kdoc"]
       opens: [".html", ".htm"]
     commands:
       - { name: text.insert, what: { en: Type text, zh: 输入文字 } }
-      - { name: format.bold, what: { en: Make text bold, zh: 加粗 } }
+      - { name: style.set, what: { en: Change a style everywhere it is used, zh: 修改样式，用到它的地方一起变 } }
       - { name: format.set, what: { en: Apply formatting, zh: 设置格式 } }
       - { name: edit.replace, what: { en: Find and replace, one match or all, zh: 查找替换，单处或全部 } }
-      - { name: page.pageNumberFormat, what: { en: Set page number format, zh: 设置页码格式 } }
-      - { name: file.export, what: { en: Export PDF or PNG, zh: 导出 PDF 或 PNG } }
+      - { name: pageNumber.insert, what: { en: Insert page numbers, zh: 插入页码 } }
+      - { name: header.insert, what: { en: Insert a header, zh: 插入页眉 } }
     ship:
       en: Agent ship landing on doc to tidy the styles in a DOCX report
       zh: Agent 飞船降落 doc，整理一份 DOCX 报告的样式
@@ -562,7 +563,7 @@ planets:
     kitId: kit.sheet
     planet: { en: Finance Planet, zh: 金融星 }
     ext: .xlsx
-    version: 0.2.0
+    version: 0.2.7
     color: { light: "#1a8641", dark: "#4fd17b" }
     surface: { style: grid, look: city, size: 1.08, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -611,18 +612,18 @@ planets:
         shape: crane
         title: { en: Files in and out, zh: 文件进出 }
         body:
-          en: Open and save XLSX and XLSM; open XLS, XLSB, ODS, CSV and templates to read them.
-          zh: 打开并保存 XLSX、XLSM；打开 XLS、XLSB、ODS、CSV 和模板来读取。
+          en: Open and save XLSX, XLSM and XLTX templates; open XLS, XLSB, ODS and CSV to read them.
+          zh: 打开并保存 XLSX、XLSM 和 XLTX 模板；打开 XLS、XLSB、ODS、CSV 来读取。
     formats:
-      native: [".xlsx", ".xlsm", ".ksheet"]
-      opens: [".xltx", ".xltm", ".xls", ".xlt", ".et", ".ett", ".xlsb", ".ods", ".csv"]
+      native: [".xlsx", ".xlsm", ".xltx", ".ksheet"]
+      opens: [".xltm", ".xls", ".xlt", ".et", ".ett", ".xlsb", ".ods", ".csv"]
     commands:
-      - { name: cell.set, what: { en: Set a cell, zh: 写入单元格 } }
+      - { name: formula.evaluate, what: { en: Try a formula without writing it, zh: 试算公式，不写入表格 } }
       - { name: range.setValues, what: { en: Fill a range, zh: 批量写入区域 } }
       - { name: table.formatAs, what: { en: Format as a table, zh: 套用表格格式 } }
       - { name: conditionalFormat.apply, what: { en: Add conditional formatting, zh: 添加条件格式 } }
       - { name: edit.smartFill, what: { en: Fill a column from the pattern beside it, zh: 按旁边数据的规律填充一列 } }
-      - { name: file.export, what: { en: Export PDF, CSV or HTML, zh: 导出 PDF、CSV 或 HTML } }
+      - { name: chart.insert, what: { en: Insert a chart, zh: 插入图表 } }
     ship:
       en: Agent ship landing on sheet to fix formulas
       zh: Agent 飞船降落 sheet，修公式
@@ -634,7 +635,7 @@ planets:
     kitId: kit.slide
     planet: { en: Theater Planet, zh: 剧场星 }
     ext: .kslide
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#c0550d", dark: "#ff9a55" }
     surface: { style: swirl, look: gas, size: 1.3, moons: 2, tilt: 0.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -686,16 +687,16 @@ planets:
           en: Open and save .pptx, or keep the slides in .kslide.
           zh: 打开和保存 .pptx，也可以存成 .kslide。
     formats:
-      native: [".kslide", ".pptx"]
-      opens: []
+      native: [".kslide", ".pptx", ".potx"]
+      opens: [".potm"]
     commands:
       - { name: slide.new, what: { en: Add a slide, zh: 新增幻灯片 } }
       - { name: slide.layout, what: { en: Apply a layout, zh: 套用版式 } }
-      - { name: shape.insert, what: { en: Insert a shape, zh: 插入形状 } }
-      - { name: chart.insert, what: { en: Insert a chart, zh: 插入图表 } }
-      - { name: table.insert, what: { en: Insert a table, zh: 插入表格 } }
+      - { name: drawing.insert, what: { en: 'Insert a shape, text box, chart, table or picture', zh: 插入形状、文本框、图表、表格或图片 } }
+      - { name: drawing.text, what: { en: Set the text of an object, zh: 设置对象里的文字 } }
+      - { name: drawing.format, what: { en: Format objects, zh: 设置对象格式 } }
       - { name: smartGraphic.insert, what: { en: Insert a smart graphic, zh: 插入智能图形 } }
-      - { name: file.export, what: { en: Export the slides, zh: 导出幻灯片 } }
+      - { name: slide.notes, what: { en: Write speaker notes, zh: 写演讲者备注 } }
     ship:
       en: Agent ship landing on slide to build slides from an outline
       zh: Agent 飞船降落 slide，按大纲搭一组幻灯片
@@ -707,7 +708,7 @@ planets:
     kitId: kit.pdf
     planet: { en: Archive Planet, zh: 档案星 }
     ext: .pdf
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#db3527", dark: "#ff7a6b" }
     surface: { style: craters, look: rock, size: 0.86 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -781,7 +782,7 @@ planets:
     kitId: kit.vector
     planet: { en: Neon Planet, zh: 霓虹星 }
     ext: .kvector
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#58810f", dark: "#a6d64a" }
     surface: { style: grid, look: ice, size: 0.95, tilt: 0.6 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -843,8 +844,8 @@ planets:
       - { name: path.add, what: { en: Draw a path, zh: 画路径 } }
       - { name: text.add, what: { en: Add type, zh: 添加文字 } }
       - { name: arrange.group, what: { en: Group objects, zh: 编组 } }
-      - { name: recolor.apply, what: { en: Recolour artwork, zh: 重新着色 } }
-      - { name: file.export, what: { en: Export the drawing, zh: 导出绘图 } }
+      - { name: swatch.edit, what: { en: Change a colour swatch, zh: 修改色板颜色 } }
+      - { name: object.setProps, what: { en: 'Set fills, strokes and opacity', zh: 设置填充、描边和不透明度 } }
     ship:
       en: Agent ship landing on vector to recolour a logo
       zh: Agent 飞船降落 vector，给 logo 换配色
@@ -856,7 +857,7 @@ planets:
     kitId: kit.layout
     planet: { en: Publishing Planet, zh: 出版星 }
     ext: .klayout
-    version: 0.2.0
+    version: 0.2.10
     color: { light: "#d32f8d", dark: "#f57bbd" }
     surface: { style: patches, look: dunes, size: 1.0 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -906,7 +907,7 @@ planets:
       opens: [".idml"]
     commands:
       - { name: frame.add, what: { en: Create a frame, zh: 创建框架 } }
-      - { name: object.fill, what: { en: Fill an object, zh: 填充对象 } }
+      - { name: object.set, what: { en: 'Set fill, stroke and text wrap', zh: 设置填充、描边和文本绕排 } }
     ship:
       en: Agent ship landing on layout to flow a story through its frames
       zh: Agent 飞船降落 layout，让文字在框架间排开
@@ -919,7 +920,7 @@ planets:
     kitId: kit.motion
     planet: { en: Fireworks Planet, zh: 烟花星 }
     ext: .kmotion
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#b03fd6", dark: "#d27cf0" }
     surface: { style: swirl, look: lava, size: 1.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -975,11 +976,11 @@ planets:
       opens: []
     commands:
       - { name: comp.new, what: { en: Start a composition, zh: 新建合成 } }
-      - { name: layer.newSolid, what: { en: Add a solid layer, zh: 新建纯色图层 } }
-      - { name: layer.newText, what: { en: Add a text layer, zh: 新建文字图层 } }
-      - { name: layer.addMask, what: { en: Add a mask, zh: 添加蒙版 } }
+      - { name: layer.add, what: { en: 'Add a solid, text or shape layer', zh: 新建纯色、文字或形状图层 } }
+      - { name: layer.setText, what: { en: Edit the text of a layer, zh: 修改图层的文字 } }
+      - { name: mask.add, what: { en: Add a mask, zh: 添加蒙版 } }
       - { name: layer.precompose, what: { en: Precompose layers, zh: 预合成 } }
-      - { name: renderQueue.render, what: { en: Render to video, zh: 渲染输出视频 } }
+      - { name: effect.apply, what: { en: Apply an effect, zh: 应用效果 } }
     ship:
       en: Agent ship landing on motion to keyframe a title animation
       zh: Agent 飞船降落 motion，给标题动画打关键帧
@@ -992,7 +993,7 @@ planets:
     kitId: kit.cad
     planet: { en: Construction Planet, zh: 工地星 }
     ext: .dxf
-    version: 0.2.0
+    version: 0.2.7
     color: { light: "#4f6d8a", dark: "#8eabc8" }
     surface: { style: craters, look: rock, size: 1.05, ring: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1052,9 +1053,9 @@ planets:
       - { name: circle.add, what: { en: Draw a circle, zh: 画圆 } }
       - { name: polyline.add, what: { en: Draw a polyline, zh: 画多段线 } }
       - { name: hatch.add, what: { en: Hatch an area, zh: 填充区域 } }
-      - { name: dimension.addLinear, what: { en: Add a linear dimension, zh: 线性标注 } }
+      - { name: dimension.add, what: { en: Add a dimension, zh: 添加标注 } }
       - { name: object.trim, what: { en: Trim to an edge, zh: 修剪 } }
-      - { name: command.runLine, what: { en: Run any command-line entry, zh: 执行任意命令行 } }
+      - { name: layer.add, what: { en: Add a layer, zh: 新建图层 } }
     ship:
       en: Agent ship landing on cad to dimension a floor plan
       zh: Agent 飞船降落 cad，给平面图加标注
@@ -1066,7 +1067,7 @@ planets:
     kitId: kit.html
     planet: { en: Web Planet, zh: 网页星 }
     ext: .html
-    version: 0.2.0
+    version: 0.2.7
     color: { light: "#b64b22", dark: "#ff986b" }
     surface: { style: grid, look: storm, size: 0.92, clouds: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1110,7 +1111,7 @@ planets:
     kitId: kit.scene
     planet: { en: Worldbuilding Planet, zh: 造物星 }
     ext: .kscene
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#9a5a22", dark: "#e3a46b" }
     surface: { style: craters, look: terra, size: 1.2, ring: true, moons: 2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1149,8 +1150,8 @@ planets:
         body: { en: Import and export glTF, FBX, USD, OBJ and STL; import existing blend scenes., zh: 导入导出 glTF、FBX、USD、OBJ 和 STL，也能导入已有的 blend 场景。 }
     formats: { native: [".kscene"], opens: [] }
     commands:
-      - { name: object.addCube, what: { en: Add a cube to the scene, zh: 在场景中添加立方体 } }
-      - { name: object.addUvSphere, what: { en: Add a UV sphere, zh: 添加 UV 球体 } }
+      - { name: mesh.add, what: { en: 'Add a cube, a sphere or another mesh', zh: 添加立方体、球体或其他网格 } }
+      - { name: light.add, what: { en: Add a light, zh: 添加灯光 } }
       - { name: object.transform, what: { en: Set an object's transform, zh: 设置物体变换 } }
     ship: { en: Agent ship landing on scene to model a scene and render a camera view, zh: Agent 飞船降落 scene，搭建场景并渲染相机画面 }
 
@@ -1161,7 +1162,7 @@ planets:
     kitId: kit.design
     planet: { en: Interface Planet, zh: 界面星 }
     ext: .kdesign
-    version: 0.2.0
+    version: 0.2.8
     color: { light: "#00875f", dark: "#02da96" }
     surface: { style: patches, look: ice, size: 0.9, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1195,9 +1196,9 @@ planets:
         body: { en: Connect interface screens into a prototype and inspect the design through the same engine., zh: 将界面连接成交互原型，并通过同一个引擎检查设计。 }
     formats: { native: [".kdesign"], opens: [".fig", ".sketch"] }
     commands:
-      - { name: frame.add, what: { en: Create an interface frame, zh: 创建界面画框 } }
-      - { name: shape.rectangle, what: { en: Draw a rectangle, zh: 绘制矩形 } }
-      - { name: file.render, what: { en: Render the design, zh: 渲染设计 } }
+      - { name: node.add, what: { en: 'Add a frame, a shape or text', zh: 新建画框、形状或文字 } }
+      - { name: component.add, what: { en: Make a component, zh: 创建组件 } }
+      - { name: text.style, what: { en: Style text, zh: 设置文字样式 } }
     ship: { en: Agent ship landing on design to assemble an interface and inspect its render, zh: Agent 飞船降落 design，搭建界面并检查渲染结果 }
 
 stations:
@@ -1212,11 +1213,11 @@ stations:
       zh: 每个 kit 的官方 Skill
     body:
       en: >-
-        The goal is a deep library of official Skills for every kit, each one run for real and shipped with a
-        preview image.
-      zh: 目标是给每个 kit 做一套丰富的官方 Skill，每一个都真实跑过、带预览图。
-    cta: { en: Browse Skills on kition.ai, zh: 去 kition.ai 浏览 Skill }
-    href: https://kition.ai
+        Every kit has a Skill that teaches an AI agent how to edit its files. Read each one, or download
+        it for the agent you already use.
+      zh: 每个 kit 都有一个 Skill，教 AI Agent 怎么编辑它的文件。可以在线阅读，也可以下载给你已经在用的 Agent。
+    cta: { en: Browse the Skills, zh: 浏览 Skill }
+    href: https://developer.kition.ai/skills
   - id: ai
     kind: ai
     name: { en: AI Agent Relay, zh: AI Agent 中继站 }
@@ -1237,8 +1238,8 @@ stations:
     height: 8
     title: { en: The interface of a whole universe., zh: 整个宇宙，共享界面语言。 }
     body:
-      en: Kition Tessera supplies the tokens, icons and professional editor components behind the kits. Ribbons, dock panels, color controls and timelines follow the KHP theme contract.
-      zh: Kition Tessera 为 kit 提供设计 Token、图标和专业编辑器组件。功能区、停靠面板、颜色控件和时间轴遵循 KHP 主题协议。
+      en: Kition Tessera supplies the tokens, icons and professional editor components behind the kits. Ribbons, dock panels, color controls and timelines follow the theme each host sends.
+      zh: Kition Tessera 为 kit 提供设计 Token、图标和专业编辑器组件。功能区、停靠面板、颜色控件和时间轴都跟随宿主应用的主题。
     cta: { en: Explore the UI system, zh: 查看 UI 系统 }
     href: "#interface"
 

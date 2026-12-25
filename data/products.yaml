@@ -71,13 +71,13 @@ products:
       design, media, CAD, HTML and 3D scenes, and creates files through the same kits' headless engines.
       Organizations get accounts with SSO, personal and team spaces, folders, content permissions, share
       links, version history, trash, a wiki, full-text search, comments and an inbox. Several people edit
-      the same note or spreadsheet at once, every kind of file can be followed live as one person edits it,
-      and AI agents, the built-in one or your own, edit a draft that a person compares and merges.
+      the same file at once, in all 16 kinds of file, each in their own colour;
+      AI agents, the built-in one or your own, edit a draft that a person compares and merges.
     description_zh: >-
       Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入 16 个 kit 的编辑器，
       覆盖文档、表格、幻灯片、PDF、多维表、白板、设计、影像、CAD、HTML 和三维场景，并通过同一套 kit 的无界面引擎创建文件。
       组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
-      全文搜索、评论和信箱。多人可以同时编辑同一篇笔记或同一张表格，每一类文件都能在一人编辑时被其他人实时跟随；
+      全文搜索、评论和信箱。16 种文件都可以多人同时编辑，每个人有自己的颜色；
       AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
     kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
     delivery: [embed, headless, mcp]

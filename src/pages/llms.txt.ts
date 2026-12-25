@@ -34,7 +34,7 @@ export const GET: APIRoute = ({ site }) => {
   out.push('');
   out.push(u.mcp.note.en);
   out.push('');
-  out.push(`Every kit answers the same calls, prefixed with the kit name: <kit>_inspect, <kit>_commands, <kit>_run, <kit>_query, <kit>_batch, <kit>_check, <kit>_draft_ready, <kit>_draft_reopen. inspect and run return a rendered preview image.`);
+  out.push(`Every kit answers the same calls, prefixed with the kit name: <kit>_inspect, <kit>_commands, <kit>_run, <kit>_query, <kit>_check, <kit>_create, <kit>_export, <kit>_draft_ready, <kit>_draft_reopen. run takes one or several steps; inspect and run return a rendered preview image when called with preview: true.`);
   out.push('');
   for (const c of u.clusters) {
     out.push(`## ${c.name} (${c.label.en})`);
@@ -93,7 +93,7 @@ export const GET: APIRoute = ({ site }) => {
   out.push('');
   out.push('## Skills');
   out.push('');
-  out.push(`The goal is a deep library of official Skills for every kit, each run for real with a preview image: [browse Skills](${u.site.links.skills})`);
+  out.push(`Every kit has a Skill that teaches an AI agent how to edit its files: [browse the Skills](${u.site.links.skills})`);
   out.push('');
   return new Response(out.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

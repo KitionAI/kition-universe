@@ -9,8 +9,8 @@
    "en": "Draw a mind map for opening a neighbourhood café.",
    "zh": "画一张社区咖啡馆开业筹备的思维导图。"
   },
-  "commands": 49,
-  "commit": "2d49665cb4",
+  "commands": 72,
+  "commit": "c7798479ca",
   "frames": [
    {
     "img": "1.webp",
@@ -49,7 +49,7 @@
     "lights": [
      "diagrams"
     ],
-    "steps": 14
+    "steps": 21
    },
    {
     "img": "4.webp",
@@ -62,7 +62,7 @@
     "lights": [
      "diagrams"
     ],
-    "steps": 24
+    "steps": 36
    },
    {
     "img": "5.webp",
@@ -76,7 +76,7 @@
      "diagrams",
      "canvas"
     ],
-    "steps": 1
+    "steps": 5
    }
   ]
  },

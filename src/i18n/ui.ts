@@ -78,8 +78,8 @@ const en = {
   'planet.formatsOpens': 'Opens and imports',
   'planet.skillsTitle': 'Skills',
   'planet.skillsBody':
-    'The goal is a deep library of official Skills for every kit, each one run for real with a preview image. Browse them on kition.ai.',
-  'planet.skillsCta': 'Browse Skills on kition.ai',
+    'Every kit has a Skill that teaches an AI agent how to edit its files. Read it, or download it for the agent you already use.',
+  'planet.skillsCta': 'Browse the Skills',
   'planet.neighboursTitle': 'Nearby planets',
   'planet.prev': 'Previous planet',
   'planet.next': 'Next planet',
@@ -107,7 +107,7 @@ const en = {
   'footer.community': 'Community',
   'faq.free.q': 'Is {kit} free?',
   'faq.free.a':
-    'Yes. Kition is open source under Apache-2.0 and the software is free. There are no personal subscriptions, memberships or ads; you only pay for AI compute if you choose hosted AI.',
+    'Yes. Kition is open source under Apache-2.0 and the software is free. The software has no subscription, no membership and no ads. Hosted AI is optional and paid.',
   'faq.ai.q': 'Can my AI agent use {kit}?',
   'faq.ai.a':
     'Yes. Every Kition kit speaks the Kit Harness Protocol (KHP), so an agent can open a file, run commands such as {cmds}, and save the result. MCP connects AI to tools; KHP lets AI operate professional software.',
@@ -193,8 +193,8 @@ const zh: Record<Key, string> = {
   'planet.formatsNative': '原生格式',
   'planet.formatsOpens': '可打开 / 导入',
   'planet.skillsTitle': 'Skill',
-  'planet.skillsBody': '目标是给每个 kit 做一套丰富的官方 Skill，每一个都真实跑过、带预览图。到 kition.ai 上浏览。',
-  'planet.skillsCta': '去 kition.ai 浏览 Skill',
+  'planet.skillsBody': '每个 kit 都有一个 Skill，教 AI Agent 怎么编辑它的文件。可以在线阅读，也可以下载给你已经在用的 Agent。',
+  'planet.skillsCta': '浏览 Skill',
   'planet.neighboursTitle': '附近的星球',
   'planet.prev': '上一颗星球',
   'planet.next': '下一颗星球',
@@ -221,7 +221,7 @@ const zh: Record<Key, string> = {
   'footer.sitemap': '站点地图',
   'footer.community': '社区',
   'faq.free.q': '{kit} 免费吗？',
-  'faq.free.a': '免费。Kition 以 Apache-2.0 开源，软件免费；没有个人订阅、会员和广告。只有选择托管 AI 时才按算力付费。',
+  'faq.free.a': '免费。Kition 以 Apache-2.0 开源，软件免费，没有订阅、会员和广告。托管 AI 是可选的，要付费。',
   'faq.ai.q': '我的 AI Agent 能用 {kit} 吗？',
   'faq.ai.a':
     '能。每个 Kition kit 都实现了 Kit Harness Protocol（KHP），Agent 可以打开文件、执行 {cmds} 等命令并保存结果。MCP 让 AI 连上工具，KHP 让 AI 操作专业软件。',
