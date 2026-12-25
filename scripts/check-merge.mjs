@@ -10,6 +10,8 @@ export function checkMerge({ errors, order, marks, banned }) {
   if ([...ALL].sort().join() !== [...order].sort().join()) errors.push(`src/merge/kits.ts: the worlds must be the released kits; got ${ALL.join(', ')}`);
   for (const id of ALL) if (!fs.existsSync(`src/merge/icons/${id}.svg`)) errors.push(`src/merge/icons/${id}.svg is missing`);
   for (const k of new Set([...Object.keys(en), ...Object.keys(zh)])) { if (!en[k] || !zh[k]) bad(`${k}: missing en/zh`); else if (typeof en[k] === 'string' && holes(en[k]) !== holes(zh[k])) bad(`${k}: the {holes} differ between en and zh`); }
+  // the picture of a result is written in a font cut down to these characters
+  const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'scan', 'daily', 'names']) for (const c of [TEXT[l][k]].flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
   for (const l of ['en', 'zh']) { for (const id of order) if (!TEXT[l].kits[id]) bad(`${l}: ${id} has no line`); const all = JSON.stringify(TEXT[l]); if (marks.test(all)) bad(`${l}: trademark ${all.match(marks)[0]}`); for (const re of banned) if (re.test(all)) bad(`${l}: banned wording ${re}`); }
 }
 
@@ -20,5 +22,6 @@ export function checkMergeDist({ errors }) {
   for (const f of ['dist/merge/index.html', 'dist/zh/merge/index.html']) { const html = read(f); if (!/<meta name="robots" content="noindex"/.test(html)) bad(f, 'the game is not listed yet, so it must be noindex'); for (const m of html.matchAll(/<script type="module" src="[^"]*?(\/_astro\/[^"]+\.js)"/g)) walk(`dist${m[1]}`); }
   if (/\/merge\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
   if (!fs.existsSync('dist/assets/merge/og.jpg')) bad('dist/assets/merge/og.jpg', 'the picture for links is missing');
+  if (!fs.existsSync('dist/assets/merge/fonts-license.txt')) bad('dist/assets/merge/fonts-license.txt', 'the licences of the fonts are missing');
   if (!seen.size) bad('dist/merge/index.html', 'loads no script'); const n = [...seen].reduce((s, f) => s + gzipSync(read(f)).length, 0); if (n > MOST) bad('dist/merge/', `${Math.round(n / 1024)} KB of scripts; at most ${MOST / 1024}`); return `${Math.ceil(n / 1024)} KB`;
 }

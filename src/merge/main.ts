@@ -16,7 +16,7 @@ const store = { get: () => { try { return Number(localStorage.getItem(KEY)) || 0
 /** the kits you have made so far, and how many games you have started, kept in this browser */
 const kept = <T>(k: string, or: T) => { try { return (JSON.parse(localStorage.getItem(`kition.merge.${k}`) ?? 'null') as T) ?? or; } catch { return or; } }, keep = (k: string, v: unknown) => { try { localStorage.setItem(`kition.merge.${k}`, JSON.stringify(v)); } catch { /* a private window */ } };
 
-const FONT = '"DIN Alternate", Bahnschrift, system-ui, sans-serif';
+const FONT = '"Barlow Semi Condensed", system-ui, sans-serif';
 function boot() {
   let d: Draw; try { d = new Draw($<HTMLCanvasElement>('#sky')); } catch (e) { console.warn(e); $('#nogl').hidden = false; return; }
   const over = $<HTMLCanvasElement>('#over'), g = over.getContext('2d')!;
@@ -102,7 +102,7 @@ function boot() {
     if (!v.tall && (mode === 'play' || mode === 'hole') && cx + v.s * 1.24 <= v.W - 100) for (let i = 0; i <= SUN; i++) if (met.has(i)) write(g, i === SUN ? 'Kition' : name(i), v.W - 58 - 40, v.H - 44 - (i * (v.H - 150)) / 11 + 5, 13.5, i === w.best ? '#fff' : '#b9b5ac', 'right');
     g.textAlign = 'center';
     for (const b of w.bodies) if (mode === 'play' && b.out > 0.25) { const [x, y] = px(b.x, b.y); g.strokeStyle = '#ff5a26'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, b.r * S + 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - b.out / 2.2)); g.stroke(); }
-    floats = floats.filter((f) => (f.age += dt) < 1.15); for (const f of floats) { if (f.age < 0) continue; const [x, y] = px(f.x, f.y), k = f.age / 1.15, pop = 1 + 0.35 * Math.exp(-f.age * 14) * Math.sin(f.age * 40 + 1); g.globalAlpha = clamp((1 - k) * 2.4); g.font = `600 ${(f.big ? 30 : 19) * pop}px "DIN Alternate", Bahnschrift, sans-serif`; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 8; g.fillStyle = f.big ? '#ffd9b8' : '#fff'; g.fillText(f.s, x, y - k * 42); g.shadowBlur = 0; } g.globalAlpha = 1;
+    floats = floats.filter((f) => (f.age += dt) < 1.15); for (const f of floats) { if (f.age < 0) continue; const [x, y] = px(f.x, f.y), k = f.age / 1.15, pop = 1 + 0.35 * Math.exp(-f.age * 14) * Math.sin(f.age * 40 + 1); g.globalAlpha = clamp((1 - k) * 2.4); g.font = `600 ${(f.big ? 30 : 19) * pop}px ${FONT}`; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 8; g.fillStyle = f.big ? '#ffd9b8' : '#fff'; g.fillText(f.s, x, y - k * 42); g.shadowBlur = 0; } g.globalAlpha = 1;
   }
   function loop(now: number) {
     requestAnimationFrame(loop); const ms = Math.min(now - last, 100); last = now; const real = ms / 1000; if (d.prepare()) return; // still painting the worlds
@@ -128,12 +128,14 @@ function boot() {
     const B = (dark ? SETS[game.set].map((_, i) => { const a = 0.5 + i * 2.4, q = 0.62 + i * 0.032; return { id: i, t: i, x: Math.cos(a) * q, y: Math.sin(a) * q, r: RADII[i] * 0.5, a: 0, out: 0 } as Body; }) : end.bodies).slice().sort((a, b) => b.r - a.r), k = dark ? game.set : end.set;
     if (!dark && B.length) { const side = (f: (b: Body, r: number) => number) => Math.max(...B.map((b) => f(b, b.r * (b.t === 8 ? 1.68 : 1.06)))), l = side((b, r) => r - b.x), e = side((b, r) => r + b.x), u = side((b, r) => r + b.y), o = side((b, r) => r - b.y); s = Math.min(560, 1010 / (l + e), 900 / (u + o)); cx -= ((e - l) / 2) * s; cy += ((u - o) / 2) * s; } // all of them, in the middle
     d.frame({ items: ground(B, (b) => (spin.get(b.id) ?? 0) + endAt * 0.12, () => 0, k), suns: B.filter((b) => b.t === SUN).map((b) => ({ x: b.x, y: b.y, r: b.r, k: 1 })), view: { cx, cy, s }, T: endAt, turn: endAt * 0.006, danger: 0, ring: 0, hole: dark ? { x: 0, y: 0, r: 0.13, k: 1 } : { x: 0, y: 0, r: 0, k: 1 }, fade: 1, white: 0, rewind: 0, bloom: dark ? 0.2 : 0.38 }, 0, { w: W, h: H }); g.drawImage(d.canvas, 0, 0, W, H);
-    names(g, B, s, at, k); letter(g, link(), { made: say(t.made, named(w.best, end.set)), score: num(w.score), hook: dark ? t.hole : t.hook, title: t.title, site: location.host, scan: t.scan, day: game.kind === 'daily' ? `${t.daily}  ${dayName(game.day)}` : '', font: getComputedStyle(document.body).fontFamily }); return c;
+    names(g, B, s, at, k); letter(g, link(), { made: say(t.made, named(w.best, end.set)), score: num(w.score), hook: dark ? t.hole : t.hook, title: t.title, site: location.host, scan: t.scan, day: game.kind === 'daily' ? `${t.daily}  ${dayName(game.day)}` : '', num: FONT }); return c;
   }
+  /** The picture leaves this computer, so it is written in fonts that may be used anywhere, and looks the same from every phone. */
+  const fonts = () => Promise.all([`600 40px ${FONT.split(',')[0]}`, '700 40px "Noto Sans SC Card"', '500 40px "Noto Sans SC Card"'].map((f) => document.fonts.load(f, t.lang === 'zh' ? '宇宙 0' : 'A 0'))).catch(() => {});
   const dayName = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString(t.lang === 'zh' ? 'zh-CN' : 'en-US', { month: 'long', day: 'numeric' });
   const card = $<HTMLDialogElement>('#card'); let file: File | null = null;
-  function photo() {
-    const url = picture().toDataURL('image/jpeg', 0.92), label = `make-a-universe-${w.score}.jpg`, raw = atob(url.slice(url.indexOf(',') + 1)), bytes = Uint8Array.from(raw, (c) => c.charCodeAt(0)); file = new File([bytes], label, { type: 'image/jpeg' });
+  async function photo() {
+    await fonts(); const url = picture().toDataURL('image/jpeg', 0.92), label = `make-a-universe-${w.score}.jpg`, raw = atob(url.slice(url.indexOf(',') + 1)), bytes = Uint8Array.from(raw, (c) => c.charCodeAt(0)); file = new File([bytes], label, { type: 'image/jpeg' });
     const img = card.querySelector('img')!; img.src = url; img.alt = message(); const a = $<HTMLAnchorElement>('#save'); a.href = url; a.download = label; $('#give').hidden = !(touch && navigator.canShare?.({ files: [file] })); card.showModal();
   }
   /** The title screen: a dare says what there is to beat, and today's game says whether it is played. */
@@ -150,8 +152,8 @@ function boot() {
   over.addEventListener('pointerup', (e) => { if (!down) return; down = false; if (e.pointerType !== 'mouse') { point(e); fire(); } }); over.addEventListener('pointercancel', () => { down = false; });
   addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const on = document.activeElement?.closest('button, a'); if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); aiming = true; const n = e.key === 'ArrowLeft' ? 1 : -1; if (turning !== n) held = 0; turning = n; } else if ((e.key === ' ' || e.key === 'Enter') && !on && !e.repeat) { e.preventDefault(); if (mode === 'title') start(); else fire(); } else if (e.key === 'z' || e.key === 'Z') undo(); });
   addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow')) turning = 0; });
-  greet(); $('#go').onclick = start; $('#again').onclick = () => begin(game.kind === 'dare' && game.goal && w.score <= game.goal.score ? game : free()); for (const k of ['#today', '#today2']) $(k).onclick = () => { if (!done()) begin(ofDay()); }; $('#send').onclick = () => void send(); $('#photo').onclick = photo; $('#shut').onclick = () => card.close(); card.onclick = (e) => { if (e.target === card) card.close(); }; $('#give').onclick = () => { if (file) navigator.share({ files: [file], text: message() }).catch(() => {}); }; $('#undo').onclick = () => { undo(); over.focus({ preventScroll: true }); }; $('#snd').onclick = () => { told = true; sfx.set(!sfx.on); label(); }; document.addEventListener('visibilitychange', () => sfx.hush(document.hidden));
+  greet(); $('#go').onclick = start; $('#again').onclick = () => begin(game.kind === 'dare' && game.goal && w.score <= game.goal.score ? game : free()); for (const k of ['#today', '#today2']) $(k).onclick = () => { if (!done()) begin(ofDay()); }; $('#send').onclick = () => void send(); $('#photo').onclick = () => void photo(); $('#shut').onclick = () => card.close(); card.onclick = (e) => { if (e.target === card) card.close(); }; $('#give').onclick = () => { if (file) navigator.share({ files: [file], text: message() }).catch(() => {}); }; $('#undo').onclick = () => { undo(); over.focus({ preventScroll: true }); }; $('#snd').onclick = () => { told = true; sfx.set(!sfx.on); label(); }; document.addEventListener('visibilitychange', () => sfx.hush(document.hidden));
   Object.assign(window, { merge: { get w() { return w; }, get mode() { return mode; }, get set() { return set; }, set set(k: number) { set = k; }, get game() { return game; }, begin, link, picture, fire: (a: number) => { want = a; cool = 0; fire(); }, think: () => think(w), px, /** for looking at one moment: put worlds on the board */ put: (l: [number, number, number][]) => { for (const [k, x, y] of l) w.bodies.push({ id: 9000 + w.bodies.length, t: k, x, y, vx: 0, vy: 0, r: RADII[k], a: 0, w: 0, age: 1, out: 0, fresh: false, dead: false }); l.forEach(([k]) => met.add(k)); w.best = Math.max(w.best, ...l.map(([k]) => k)); }, meet: () => { for (let i = 0; i < 12; i++) met.add(i); } } });
-  attract(); requestAnimationFrame((n) => { last = n; loop(n); });
+  void fonts(); attract(); requestAnimationFrame((n) => { last = n; loop(n); });
 }
 boot();

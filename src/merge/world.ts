@@ -13,6 +13,7 @@ export type Happening =
   | { k: 'hole'; x: number; y: number; points: number }
   | { k: 'over'; body: Body };
 
+// mulberry32 by Tommy Ettinger, in the public domain (CC0)
 const mulberry = (s: number) => { const f = () => { s = (s + 0x6d2b79f5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; return { f, get s() { return s; }, set s(v) { s = v; } }; };
 const H = 1 / 480, G = 2.6, OUT = 2.2, LINK = 0.85;
 

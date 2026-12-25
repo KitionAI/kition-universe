@@ -155,6 +155,13 @@ always give the same game; `draw.ts` and its shaders paint it with our own WebGL
 - **Today's game** comes from the date on the player's own clock, one go a day.
 - **The picture** of a result (`card.ts`) is drawn in the browser, 1080 by 1440, with a QR code that
   opens the same game. Nothing is uploaded.
+- **Fonts.** That picture leaves the player's computer, so it never uses a font of their system. Two
+  open fonts (SIL OFL) are in `src/merge/fonts/`, cut down to `chars.txt`; `pnpm check:data` fails when
+  a string of the picture needs a character that is not there. To add one, put it in `chars.txt` and
+  cut the font again: `pyftsubset NotoSansSC[wght].ttf --text-file=chars.txt --flavor=woff2
+  --name-IDs='*' --layout-features=kern`. Their licences ship as `/assets/merge/fonts-license.txt`.
+- **Nothing is borrowed without saying so.** Planets, sky, black hole and sounds are made by our own
+  code; the two public domain formulas name their authors where they are used.
 - **What the browser keeps** is in localStorage under `kition.merge.*`: the best score, the kits made,
   the number of games, and today's score.
 - `public/assets/merge/og.jpg` is the picture for links, a screenshot of the game at 1200 by 630.

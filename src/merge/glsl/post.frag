@@ -1,5 +1,6 @@
 // Bloom steps and the final picture. mode 0 copy, 1 down with a threshold, 2 down, 3 up, 4 final.
 in vec2 u; out vec4 o; uniform sampler2D A, B; uniform vec2 px; uniform int mode; uniform float fade, white, T, old, rewind, bloom;
+// the filmic curve of Krzysztof Narkowicz, in the public domain (CC0)
 vec3 aces(vec3 x) { return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
 void main() {
   if (mode == 0) { o = texture(A, u); return; }
