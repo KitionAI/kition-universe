@@ -1,0 +1,33 @@
+---
+// The star map, and nothing else: what the kits and the products are is told on kition.ai.
+import Base from '../../layouts/Base.astro';
+import UniverseStage from '../UniverseStage.astro';
+import { type Lang, universe, href } from '../../lib/universe';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = ui(lang);
+const u = universe();
+const site = Astro.site!;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: s('home.planetsTitle'),
+    itemListElement: u.planets.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(href(lang, `/planet/${p.id}/`), site).href,
+      name: `Kition ${p.name}`,
+    })),
+  },
+];
+---
+
+<Base lang={lang} title={s('home.title')} description={s('site.description')} path="/map/" og="home" jsonLd={jsonLd} bodyClass="home">
+  <UniverseStage lang={lang} initialGalaxy="overview" overviewTitle="Kition Universe" />
+</Base>

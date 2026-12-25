@@ -218,7 +218,7 @@ const jsonLd = [
       </ul>
       <nav class="pn" aria-label={s('planet.neighboursTitle')}>
         {nb.prev && <a class="btn" href={planetHref(lang, nb.prev.id)} rel="prev">← {s('planet.prev')}: {nb.prev.name}</a>}
-        <a class="btn" href={href(lang, '/')}>{s('planet.back')}</a>
+        <a class="btn" href={href(lang, '/map/')}>{s('planet.back')}</a>
         {nb.next && <a class="btn" href={planetHref(lang, nb.next.id)} rel="next">{s('planet.next')}: {nb.next.name} →</a>}
       </nav>
     </section>

@@ -7,6 +7,7 @@ import { products } from '../lib/products';
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     '/',
+    '/map/',
     '/catalog/',
     '/protocol/',
     '/scenarios/',

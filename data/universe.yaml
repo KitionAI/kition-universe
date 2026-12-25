@@ -1241,7 +1241,7 @@ stations:
       en: Kition Tessera supplies the tokens, icons and professional editor components behind the kits. Ribbons, dock panels, color controls and timelines follow the theme each host sends.
       zh: Kition Tessera 为 kit 提供设计 Token、图标和专业编辑器组件。功能区、停靠面板、颜色控件和时间轴都跟随宿主应用的主题。
     cta: { en: Explore the UI system, zh: 查看 UI 系统 }
-    href: "#interface"
+    href: https://github.com/KitionAI/kition-tessera
 
 galaxies:
   - id: unknown-1

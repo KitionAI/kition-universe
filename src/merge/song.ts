@@ -2,12 +2,12 @@
 // moment on: no hole stops it, no universe begins it again. It opens up on the way to the hole, is at its fullest in
 // the fall, a little softer in the tunnel, and goes on in the next universe. Its end runs into its beginning.
 
-/** The recording on its way: its first part, enough for twenty seconds, and then all of it. */
+/** The recording on its way: its first part, twenty seconds of it however fast the line is (a longer one would be taken for all of it), and then all of it. */
 export interface Tape { head: Promise<ArrayBuffer>; all: Promise<ArrayBuffer> }
 const HEAD = 640 * 1024;
 export function stream(url: string): Tape {
   let first!: (b: ArrayBuffer) => void; const head = new Promise<ArrayBuffer>((ok) => { first = ok; });
-  const load = async () => { const r = (await fetch(url, { priority: 'low' })).body!.getReader(), L: BlobPart[] = []; let n = 0; for (;;) { const { done, value } = await r.read(); if (done) return new Blob(L).arrayBuffer(); L.push(value); if (n < HEAD && (n += value.length) >= HEAD) void new Blob(L).arrayBuffer().then(first); } }; const all = load(); all.catch(() => {}); return { head, all };
+  const load = async () => { const r = (await fetch(url, { priority: 'low' })).body!.getReader(), L: BlobPart[] = []; let n = 0; for (;;) { const { done, value } = await r.read(); if (done) return new Blob(L).arrayBuffer(); L.push(value); if (n < HEAD && (n += value.length) >= HEAD) void new Blob(L).slice(0, HEAD).arrayBuffer().then(first); } }; const all = load(); all.catch(() => {}); return { head, all };
 }
 const LAP = 5, SCALE = [0, 4, 7, 9, 12], clamp = (x: number) => Math.min(1, Math.max(0, x));
 export class Song {

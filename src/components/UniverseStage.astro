@@ -60,7 +60,7 @@ const data: UniverseSceneData = {
     href: u.star.href, page: href(lang, '/protocol/'),
   },
   agentDocs: u.mcp.docs,
-  explore: { name: s('nav.explore'), href: `${href(lang, '/explore/')}#in` },
+  explore: { name: s('nav.explore'), href: `${href(lang, '/')}#in` },
   newKit: {
     name: t(u.newKit.name, lang), title: t(u.newKit.title, lang), body: t(u.newKit.body, lang), cta: t(u.newKit.cta, lang), href: u.newKit.href,
     protocolPage: href(lang, '/protocol/'), angle: u.newKit.angle, distance: u.newKit.distance, height: u.newKit.height,
@@ -117,7 +117,7 @@ const data: UniverseSceneData = {
     <p class="mission-label">{GALAXY_COUNT} GALAXIES / 16 KITS</p>
     <h1 id="hero-h1">{selected?.name[lang] || overviewTitle || (lang==='zh'?'场景星系':'Scenario Galaxies')}</h1>
     <p>{selected?.summary[lang] || (lang==='zh'?'不同的场景，让 Kit 组成不同的世界。':'Different scenarios. New worlds built from shared kits.')}</p>
-    <a href={selected ? '#scenario-details' : '#scenarios'}>{lang==='zh'?'探索场景组合':'Explore the combinations'} <span>↓</span></a>
+    {!overviewTitle && <a href={selected ? '#scenario-details' : '#scenarios'}>{lang==='zh'?'探索场景组合':'Explore the combinations'} <span>↓</span></a>}
   </div> : <div class="hero-copy">
     <p class="mission-label">{lang === 'zh' ? 'KITION 宇宙 · 探索星系' : 'KITION UNIVERSE · EXPLORE THE GALAXIES'}</p>
     <h1 id="hero-h1">{s('home.h1')} <span>{s('home.h1b')}</span></h1>

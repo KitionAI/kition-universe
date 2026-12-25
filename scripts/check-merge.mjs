@@ -21,10 +21,10 @@ export function checkMerge({ errors, order, marks, banned }) {
 }
 
 const MOST = 60 * 1024;
-/** The built page is in no list yet, has its picture for links, and its scripts stay small. */
+/** The journey is the front page and may be found, /explore/ says so too, the game is in no list yet; both have their picture for links, and their scripts stay small. */
 export function checkMergeDist({ errors }) {
   const read = (f) => fs.readFileSync(f, 'utf8'), bad = (f, m) => errors.push(`${f}: ${m}`), seen = new Set(), walk = (f) => { if (seen.has(f)) return; seen.add(f); for (const m of read(f).matchAll(/(?:from|import)\s*"(\.\/[^"]+\.js)"/g)) walk(path.join(path.dirname(f), m[1])); };
-  for (const f of ['dist/merge/index.html', 'dist/zh/merge/index.html', 'dist/explore/index.html', 'dist/zh/explore/index.html']) { const html = read(f); if (!/<meta name="robots" content="noindex"/.test(html)) bad(f, 'the game is not listed yet, so it must be noindex'); for (const m of html.matchAll(/<script type="module" src="[^"]*?(\/_astro\/[^"]+\.js)"/g)) walk(`dist${m[1]}`); }
+  for (const [f, home] of [['dist/merge/index.html'], ['dist/zh/merge/index.html'], ['dist/index.html', '/'], ['dist/zh/index.html', '/zh/'], ['dist/explore/index.html', '/'], ['dist/zh/explore/index.html', '/zh/']]) { const html = read(f), hides = /<meta name="robots" content="noindex"/.test(html), at = new URL(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? 'http://none/none').pathname; if (!home && !hides) bad(f, 'the game is not listed yet, so it must be noindex'); if (home && hides) bad(f, 'the front page must not be noindex'); if (home && at !== home) bad(f, `its canonical address must be ${home}, not ${at}`); for (const m of html.matchAll(/<script type="module" src="[^"]*?(\/_astro\/[^"]+\.js)"/g)) walk(`dist${m[1]}`); }
   if (/\/(merge|explore)\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
   for (const f of ['og', 'og-explore']) if (!fs.existsSync(`dist/assets/merge/${f}.jpg`)) bad(`dist/assets/merge/${f}.jpg`, 'the picture for links is missing');
   if (!fs.existsSync('dist/assets/merge/fonts-license.txt')) bad('dist/assets/merge/fonts-license.txt', 'the licences of the fonts are missing');

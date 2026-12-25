@@ -89,7 +89,7 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
   `KitionAI/kition-<kit>`, which its planet page links.
 - **Astro, static output.** Pages live in `src/components/pages/*` and are
   rendered for `en` (root) and `zh` (`/zh/`). UI strings are in `src/i18n/ui.ts`.
-- **Poster first, 3D second.** The home page and each planet page paint an SVG
+- **Poster first, 3D second.** The star map and each planet page paint an SVG
   poster first (the LCP element, and the no-WebGL fallback with real links).
   The three.js scene is imported when the browser is idle and fades in on top.
   `src/lib/layout.ts` projects the poster with the same camera the scene opens
@@ -99,7 +99,7 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
   a projector tower on film), built in `signature.ts`.
 - **AI and UI.** The Agent Relay connects the map to the KHP/MCP workflow;
   the Tessera station introduces the shared tokens, icons and editor components.
-  Both have localized sections on the home page. Deep space is the default
+  Deep space is the default
   theme; a visitor's explicit light-theme choice is remembered.
 - **Infinite sky.** `public/assets/space/infinite-sky.webp` is the sky (see
   [Infinite sky asset](#infinite-sky-asset)). `deepSpace.ts` renders it inside a
@@ -143,9 +143,14 @@ Two pages, one component (`src/components/merge/Merge.astro`) and one script. **
 shoot small worlds at the middle, two of a kind become the next, up to the Sun, and two suns become a
 black hole. **`/explore/`** is a journey: fly through a universe, fall into its black hole, come out in
 another one. The first journey ends in universe 0, where there is nothing yet, and there the game begins.
-Both are in English and Chinese (`/zh/`), `noindex` and in no list. **Explore** in the navigation and the footer
-of every page leads to the journey, on a phone too, and so does the black hole of the map, which opens once every
-planet has been visited. The Kition icon at the top of the journey leads back; the first journey ends in the game.
+Both are in English and Chinese (`/zh/`).
+
+**The journey is the front page of the site**, and the site is small on purpose: the navigation has the journey, the
+star map (`/map/`) and kition.ai, and nothing else, because what the kits and the products are is told on kition.ai.
+From the journey, **Star map** leads to the map and the Kition icon to kition.ai. The other pages (planets, catalog,
+protocol, scenarios, built with) are where the map leads and stay in the sitemap. Links into the old front page with
+`?galaxy=`, `?mission=`, `?replay=` or `?mode=` are sent on to the map. `/merge/` is `noindex` and in no list; the first
+journey ends there.
 
 The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
 and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
@@ -184,9 +189,9 @@ the hands and the moments in between, `text.ts` has every word.
   pixels than the rest, four at most, the nearest first.
 - **Nobody has to press anything.** When the picture is ready, 3, 2, 1 stand in the black hole, and the journey
   begins (`count` in `main.ts`). The button and a click on the hole go in at once. Who comes back to the start page
-  is not counted down again, and `/explore/#in` (from the black hole of the map) has no countdown.
-- **Sound begins with the page.** Many browsers allow none before the first touch: then the sound button says so, any
-  touch or key starts it, and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
+  is not counted down again, and `/#in` (from the black hole of the map, which opens once every planet has been visited) has no countdown.
+- **Sound begins with the page.** Browsers allow none before the first touch, and no page can change that: then a large
+  button asks for a tap (`#snd.ask`), any touch or key starts it, and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
   Who switched it off finds it off the next time.
 - **The first journey** goes through `PATH`, then to universe 0. After that every hole leads anywhere.
 
@@ -290,7 +295,8 @@ rendered after each group of commands. It is a recording, never a live model, an
 
 | Path | What |
 | --- | --- |
-| `/` | Universe overview (3D canvas): Kit, Product and 12 scenario galaxies |
+| `/` | Explore Universes, the journey; it also answers at `/explore/`, with `/` as its canonical address |
+| `/map/` | The star map (3D canvas): Kit, Product and 12 scenario galaxies |
 | `/scenarios/` | Scenario atlas, with 12 combinations of real kit capabilities |
 | `/scenarios/:id/` | A focused galaxy and its kit examples and capability links |
 | `/missions/` | Legacy alias for the scenario atlas |
@@ -371,7 +377,7 @@ references real entries in `data/scenarios.yaml`; all sixteen kits appear in at
 least one combination. Add another definition to create its bilingual detail
 pages, OG images, sitemap entries, cards and star-map destination automatically.
 
-The home page opens the fourteen-galaxy overview (Kit, Product and twelve scenes).
+`/map/` opens the fourteen-galaxy overview (Kit, Product and twelve scenes).
 The dock offers overview, Kits, Products and a scrollable scenario selector.
 `?galaxy=brand-studio` focuses a destination; `/scenarios/brand-studio/` provides a
 shareable page with the same galaxy and the underlying capabilities. The legacy

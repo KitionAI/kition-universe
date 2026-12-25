@@ -30,14 +30,9 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
       <span>Kition Universe</span>
     </a>
     <nav aria-label="Primary">
-      <a href={href(lang, '/')} aria-current={path === '/' ? 'page' : undefined}>{s('nav.map')}</a>
-      <a class="go" href={href(lang, '/explore/')}>{s('nav.explore')}</a>
-      <a href={href(lang, '/catalog/')} aria-current={path === '/catalog/' ? 'page' : undefined}>{s('nav.catalog')}</a>
-      <a href={href(lang, '/built-with/')} aria-current={path.startsWith('/built-with/') ? 'page' : undefined}>{s('nav.products')}</a>
-      <a href={href(lang, '/protocol/')} aria-current={path === '/protocol/' ? 'page' : undefined}>{s('nav.protocol')}</a>
-      <a href={href(lang, '/scenarios/')} aria-current={path.startsWith('/scenarios/') ? 'page' : undefined}>{s('nav.scenarios')}</a>
-      <a href={`${href(lang, '/')}#interface`}>UI</a>
-      <a class="ext" href={universe().site.links.main}>{s('nav.main')}</a>
+      <a class:list={{ go: path === '/map/' }} href={href(lang, '/')}>{s('nav.explore')}</a>
+      <a class:list={{ go: path !== '/map/' }} href={href(lang, '/map/')} aria-current={path === '/map/' ? 'page' : undefined}>{s('nav.map')}</a>
+      <a href={universe().site.links.main}>{s('nav.main')}</a>
     </nav>
     <div class="tools">
       <button class="icon search-open" type="button" data-search-open aria-label={lang === 'zh' ? '搜索（⌘K）' : 'Search (⌘K)'} title={lang === 'zh' ? '搜索（⌘K）' : 'Search (⌘K)'}>
@@ -46,7 +41,7 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
       <a
         class="progress"
         id="ku-progress"
-        href={href(lang, '/catalog/')}
+        href={href(lang, '/map/')}
         data-label={s('progress.label', { n: '{n}', total })}
         aria-label={s('progress.label', { n: 0, total })}
         title={s('progress.label', { n: 0, total })}
@@ -161,9 +156,6 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
     .top-in { gap: 12px; }
     nav { margin-left: 0; }
     nav a { padding-inline: 8px; }
-    nav .ext {
-      display: none;
-    }
   }
   @media (min-width: 861px) and (max-width: 1000px) {
     .top-in { gap: 8px; }
@@ -171,7 +163,7 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
     .progress { display: none; }
   }
   @media (max-width: 860px) {
-    /* a phone has room for one entry: the journey; the others are in the footer */
+    /* a phone has room for one entry: the map, and on the map the journey; kition.ai is in the footer */
     nav {
       flex: none;
       margin-left: auto;

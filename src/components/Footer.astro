@@ -2,14 +2,12 @@
 import { type Lang, href, universe, planetHref } from '../lib/universe';
 import { withBase } from '../lib/base';
 import { ui } from '../i18n/ui';
-import { bw } from '../i18n/builtWith';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const s = ui(lang);
-const b = bw(lang);
 const u = universe();
 
 // The "Kition" column, the same as on the other Kition sites: the three front doors and the ecosystem.
@@ -37,8 +35,8 @@ const community = [
       <p>{s('footer.tagline')}</p>
       <p class="muted">{s('footer.license')}</p>
     </div>
-    <nav aria-label={s('nav.catalog')}>
-      <p class="h">{s('nav.catalog')}</p>
+    <nav aria-label={s('nav.map')}>
+      <p class="h">{s('nav.map')}</p>
       <ul class="planets">
         {u.planets.map((p) => <li><a href={planetHref(lang, p.id)}>{p.name}</a></li>)}
       </ul>
@@ -52,11 +50,8 @@ const community = [
     <div>
       <p class="h">Kition Universe</p>
       <ul>
-        <li><a href={href(lang, '/explore/')}>{s('nav.explore')}</a></li>
-        <li><a href={href(lang, '/catalog/')}>{s('nav.catalog')}</a></li>
-        <li><a href={href(lang, '/protocol/')}>{s('nav.protocol')}</a></li>
-        <li><a href={href(lang, '/built-with/')}>{b('footer.builtWith')}</a></li>
-        <li><a href={href(lang, '/scenarios/')}>{s('nav.scenarios')}</a></li>
+        <li><a href={href(lang, '/')}>{s('nav.explore')}</a></li>
+        <li><a href={href(lang, '/map/')}>{s('nav.map')}</a></li>
         <li><a href={withBase('/llms.txt')}>{s('footer.llms')}</a></li>
         <li><a href={withBase('/sitemap.xml')}>{s('footer.sitemap')}</a></li>
       </ul>

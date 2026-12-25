@@ -18,7 +18,8 @@ export const GET: APIRoute = ({ site }) => {
   out.push('');
   out.push(u.star.lines.map((l) => l.en).join(' '));
   out.push('');
-  out.push(`- [Star map](${url('/')}): the site (Chinese: [${url('/zh/')}](${url('/zh/')}))`);
+  out.push(`- [Explore Universes](${url('/')}): a game for people, the front page (Chinese: [${url('/zh/')}](${url('/zh/')}))`);
+  out.push(`- [Star map](${url('/map/')}): the kits as planets (Chinese: [${url('/zh/map/')}](${url('/zh/map/')}))`);
   out.push(`- [Star catalog](${url('/catalog/')}): every planet as a plain list`);
   out.push(`- [Protocol overview](${url('/protocol/')}); spec at [kitharness.org](${u.star.href})`);
   out.push(`- [Kition](${u.site.links.main}); source at [GitHub](${u.site.links.github})`);

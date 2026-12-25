@@ -912,13 +912,20 @@ export async function mountUniverse(root: HTMLElement, data: UniverseSceneData) 
     root.classList.add('warping');
     warp.querySelector<HTMLButtonElement>('.w-skip')!.focus({ preventScroll: true });
   }
-  const finishLanding = () => landing && location.assign(landing.href);
+  // once: asking again would throw away the answer that is on its way, and this is called on every frame
+  let leaving = false;
+  const finishLanding = () => {
+    if (!landing || leaving) return;
+    leaving = true;
+    location.assign(landing.href);
+  };
   warp.querySelector('.w-skip')!.addEventListener('click', finishLanding);
   warp.addEventListener('pointerdown', finishLanding);
   // coming back with the browser's back button restores this page from bfcache
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     landing = null;
+    leaving = false;
     warp.hidden = true;
     root.classList.remove('warping');
     controls.enabled = true;
