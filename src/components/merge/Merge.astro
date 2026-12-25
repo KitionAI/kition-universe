@@ -36,7 +36,7 @@ const [title, line, first, second] = far ? [t.explore, t.exploreLine, t.pitch, t
     <canvas id="sky" aria-hidden="true"></canvas>
     <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
     <header><div id="score" aria-live="off"><b>0</b><small></small></div>
-      <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', `/${page}/`)} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
+      <nav>{far && <a id="site" href={href(lang, '/')}>← Kition Universe</a>}<button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', `/${page}/`)} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
     <section id="start"><h1>{title}</h1><p>{first}</p><p class="hook">{second}</p><div id="doors"><button id="fly" class="big" type="button" hidden={!far}>{t.fly}</button><button id="go" class="big" type="button" hidden={far}>{t.go}</button><button id="today" class="pill" type="button" hidden={far}>{t.daily}</button></div></section>
     <p id="hint" role="status"></p>
     <div id="news" role="status"><b></b><span></span></div>

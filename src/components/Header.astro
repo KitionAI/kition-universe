@@ -31,6 +31,7 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
     </a>
     <nav aria-label="Primary">
       <a href={href(lang, '/')} aria-current={path === '/' ? 'page' : undefined}>{s('nav.map')}</a>
+      <a class="go" href={href(lang, '/explore/')}>{s('nav.explore')}</a>
       <a href={href(lang, '/catalog/')} aria-current={path === '/catalog/' ? 'page' : undefined}>{s('nav.catalog')}</a>
       <a href={href(lang, '/built-with/')} aria-current={path.startsWith('/built-with/') ? 'page' : undefined}>{s('nav.products')}</a>
       <a href={href(lang, '/protocol/')} aria-current={path === '/protocol/' ? 'page' : undefined}>{s('nav.protocol')}</a>
@@ -164,8 +165,18 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
       display: none;
     }
   }
+  @media (min-width: 861px) and (max-width: 1000px) {
+    .top-in { gap: 8px; }
+    nav a { padding-inline: 5px; }
+    .progress { display: none; }
+  }
   @media (max-width: 860px) {
+    /* a phone has room for one entry: the journey; the others are in the footer */
     nav {
+      flex: none;
+      margin-left: auto;
+    }
+    nav a:not(.go) {
       display: none;
     }
     .logo span {
@@ -174,5 +185,19 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
     .top-in {
       justify-content: space-between;
     }
+  }
+  @media (max-width: 480px) {
+    .top-in { gap: 6px; width: calc(100% - 24px); }
+    .logo svg { flex: none; }
+    .logo { gap: 8px; }
+    nav a { padding-inline: 4px; }
+    .progress { display: none; }
+    .tools { gap: 6px; }
+    .lang { padding: 0 9px; white-space: nowrap; }
+  }
+  @media (max-width: 380px) {
+    .logo svg { width: 22px; }
+    .logo span { font-size: 0.86rem; }
+    .icon { width: 32px; }
   }
 </style>

@@ -143,7 +143,9 @@ Two pages, one component (`src/components/merge/Merge.astro`) and one script. **
 shoot small worlds at the middle, two of a kind become the next, up to the Sun, and two suns become a
 black hole. **`/explore/`** is a journey: fly through a universe, fall into its black hole, come out in
 another one. The first journey ends in universe 0, where there is nothing yet, and there the game begins.
-Both are in English and Chinese (`/zh/`), `noindex` and in no list; the home page does not change.
+Both are in English and Chinese (`/zh/`), `noindex` and in no list. **Explore** in the navigation and the footer
+of every page leads to the journey, on a phone too, and the start page of the journey leads back; the first
+journey ends in the game.
 
 The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
 and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
@@ -173,7 +175,7 @@ the hands and the moments in between, `text.ts` has every word.
 - **Where each kit comes from** (`origins.ts`): beside its planet hangs a loose handful of stars. When you
   have found it, they become a figure of the oldest thing people made for the same wish: a handprint for Board, a
   clay tablet for Doc, an abacus for Sheet. A figure is a few lines on a field of 21 by 21, drawn by
-  `fig.vert`; what it says is in `origins` in `text.ts`, and has to be true. The star chart keeps those you
+  `fig.vert`; what it says is in `origins` in `text.ts`, and has to be true. The list of finds keeps those you
   have found and the number of the universe, and each leads to the page of its kit. A new kit needs a figure and its two lines in both
   languages: `pnpm check:data` fails without them.
 - **Nobody has to steer.** Left alone, it looks at up to three worlds and then flies to the hole. Mouse, finger,

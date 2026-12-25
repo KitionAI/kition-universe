@@ -11,7 +11,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus { outline: none; } :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; } #over:focus-visible { outline: none; }
 #sky, #over { position: fixed; inset: 0; width: 100%; height: 100%; display: block; } #over { touch-action: none; cursor: crosshair; } .sky #over { cursor: grab; } .sky #over:active { cursor: grabbing; }
 header { position: fixed; inset: 0 0 auto; padding: 24px var(--x); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 3; }
-nav { display: flex; gap: 22px; font-size: 14px; color: #cfcbc2; } nav > * { pointer-events: auto; min-height: 32px; display: inline-flex; align-items: center; } nav > *:hover { color: #fff; }
+nav { display: flex; gap: 22px; font-size: 14px; color: #cfcbc2; } nav > * { pointer-events: auto; min-height: 32px; display: inline-flex; align-items: center; } nav > *:hover { color: #fff; } body:not(.title) #site { display: none; }
 #score b { display: block; font: 600 clamp(44px, 5.4vw, 76px)/1 var(--num); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } #score small { font-size: 15px; color: var(--mute); }
 .sky #score, .sky #undo, .sky #news, .title #score, .title #undo, .title #news, .ended #undo, .ended #news, .ended #score { visibility: hidden; }
 #start { position: fixed; left: var(--x); top: 50%; transform: translateY(-50%); max-width: 440px; z-index: 2; pointer-events: none; transition: opacity 0.35s; } #start > * { pointer-events: auto; } body:not(.title) #start { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
