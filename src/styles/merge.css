@@ -1,0 +1,26 @@
+/* The merge game. The picture is the page; words stay at the edges. */
+:root { --hot: #ff7a33; --ink: #f6f1e8; --mute: #aaa69d; --x: clamp(18px, 4.4vw, 72px); --num: 'DIN Alternate', 'Bahnschrift', 'Barlow', 'PingFang SC', sans-serif; --txt: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', system-ui, sans-serif; }
+:lang(en) { --txt: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; color: var(--ink); font: 16px/1.6 var(--txt); overflow: hidden; overscroll-behavior: none; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; color-scheme: dark; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } a { color: inherit; text-decoration: none; }
+:focus { outline: none; } :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; } #over:focus-visible { outline: none; }
+#sky, #over { position: fixed; inset: 0; width: 100%; height: 100%; display: block; } #over { touch-action: none; cursor: crosshair; } .title #over { cursor: default; }
+header { position: fixed; inset: 0 0 auto; padding: 24px var(--x); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 3; }
+nav { display: flex; gap: 22px; font-size: 14px; color: #cfcbc2; } nav > * { pointer-events: auto; min-height: 32px; display: inline-flex; align-items: center; } nav > *:hover { color: #fff; }
+#score b { display: block; font: 500 clamp(44px, 5.4vw, 76px)/1 var(--num); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } #score small { font-size: 15px; color: var(--mute); }
+.title #score, .title #undo, .title #hint, .title #news, .ended #hint, .ended #undo, .ended #news, .ended #score { visibility: hidden; }
+#start { position: fixed; left: var(--x); top: 50%; transform: translateY(-50%); max-width: 370px; z-index: 2; pointer-events: none; transition: opacity 0.35s; } #start > * { pointer-events: auto; } body:not(.title) #start { opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; }
+h1 { font-weight: 700; font-size: clamp(44px, 5vw, 72px); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; } #start p { margin-top: 18px; font-size: 18px; color: #dcd8cf; text-wrap: balance; } #start .hook { margin-top: 6px; }
+.big { margin-top: 30px; min-height: 58px; padding: 0 40px; border-radius: 30px; background: var(--hot); color: #180700; font-weight: 700; font-size: 19px; transition: transform 0.15s, background 0.15s; } .big:hover { background: #ff9457; transform: scale(1.04); } .big:active { transform: scale(0.97); }
+#hint { position: fixed; left: 0; right: 0; bottom: 26px; text-align: center; font-size: 17px; pointer-events: none; opacity: 0; transition: opacity 0.4s; text-shadow: 0 1px 10px #000; } #hint.on { opacity: 1; }
+#news { position: fixed; left: var(--x); top: 172px; width: 250px; pointer-events: none; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; } #news.on { opacity: 1; transform: none; } #news b { display: block; font-size: 30px; line-height: 1.2; } #news span { display: block; margin-top: 6px; font-size: 15.5px; color: #d2cec5; text-wrap: balance; }
+#undo { position: fixed; left: var(--x); bottom: 26px; z-index: 3; min-height: 44px; padding: 0 20px; border-radius: 22px; background: rgba(246, 241, 232, 0.13); font-size: 15px; transition: opacity 0.3s, background 0.2s; } #undo:hover { background: rgba(246, 241, 232, 0.24); } #undo:disabled { opacity: 0.3; cursor: default; }
+#end { position: fixed; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 4; text-align: center; width: min(520px, 92vw); animation: up 0.5s both; } @keyframes up { from { opacity: 0; transform: translate(-50%, -46%); } }
+#end h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; line-height: 1.2; } #sum { font: 500 clamp(72px, 9.5vw, 132px)/1.08 var(--num); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; } #rec { color: var(--hot); font-weight: 600; font-size: 18px; } #best { color: var(--mute); } #end .big { margin-top: 24px; } #next { margin-top: 14px; color: #dcd8cf; } #from { display: block; margin-top: 34px; font-size: 14px; color: var(--mute); } #from:hover { color: #fff; }
+#nogl { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; background: #000; z-index: 9; }
+@media (max-width: 819px), (max-aspect-ratio: 1/1) {
+  header { padding: 16px 18px; } nav { gap: 16px; } #start { left: 18px; right: 18px; top: auto; bottom: 30px; transform: none; max-width: none; text-align: center; } #start p { font-size: 16px; margin-top: 10px; } #start .hook { margin-top: 2px; } .big { margin-top: 18px; min-height: 54px; }
+  #news { left: 18px; right: 18px; width: auto; top: 96px; text-align: left; } #news b { font-size: 22px; } #news span { font-size: 14px; margin-top: 2px; } #hint { bottom: 118px; font-size: 16px; } #undo { bottom: 66px; left: 18px; min-height: 40px; padding: 0 16px; }
+}

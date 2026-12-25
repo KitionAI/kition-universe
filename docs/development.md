@@ -181,6 +181,15 @@ pnpm deploy:preview              # checks, builds, plays and uploads it (wrangle
 The preview is a Worker of its own on workers.dev, closed to search engines. It never touches
 universe.kition.ai.
 
+## Make a Universe
+
+`/merge/` (and `/zh/merge/`) is a second game, being tried out: shoot small worlds at the middle, two
+of a kind become the next, up to the Sun, and two suns become a black hole. It is `noindex` and in no
+list. The rules and the physics are in `src/merge/world.ts`, without any drawing, so the same seed and
+the same shots always give the same game; `draw.ts` and its shaders paint it, `main.ts` is the hands
+and the moments between games, `text.ts` has every word. `pnpm test:merge` checks the rules, then
+plays the built page with a mouse, a finger and the keyboard.
+
 ## Agent replays
 
 A replay shows how an agent uses a kit: the kit commands in order, written as the KHP calls

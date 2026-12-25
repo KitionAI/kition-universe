@@ -20,6 +20,7 @@
     "build:preview": "GAME_PREVIEW=1 SITE_URL=https://universe.kition.ai astro build --outDir dist-preview",
     "deploy:preview": "GAME_PREVIEW=1 pnpm check:data && pnpm build:preview && pnpm test:game --dir dist-preview && wrangler deploy --config wrangler.preview.jsonc",
     "test:game": "node scripts/play-game.mjs",
+    "test:merge": "node scripts/play-merge.mjs",
     "build:replays": "node scripts/build-replays.mjs",
     "intake": "node scripts/intake.mjs"
   },

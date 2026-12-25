@@ -1,0 +1,41 @@
+---
+// The merge game: one canvas for the picture, one for the aim line, and very few words.
+import '../../styles/merge.css';
+import type { Lang } from '../../lib/universe';
+import { href } from '../../lib/universe';
+import { withBase } from '../../lib/base';
+import { TEXT } from '../../merge/text';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).href;
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>{t.title} · Kition Universe</title>
+    <meta name="description" content={t.description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class="title">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
+    <header><div id="score" aria-live="off"><b>0</b><small></small></div>
+      <nav><button id="snd" type="button">{t.off}</button><a href={href(lang === 'zh' ? 'en' : 'zh', '/merge/')} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
+    <section id="start"><h1>{t.title}</h1><p>{t.sub}</p><p class="hook">{t.hook}</p><button id="go" class="big" type="button">{t.go}</button></section>
+    <p id="hint" role="status"></p>
+    <div id="news" role="status"><b></b><span></span></div>
+    <button id="undo" type="button">{t.undo}</button>
+    <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><button id="again" class="big" type="button">{t.again}</button><p id="next"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+    <p id="nogl" hidden>{t.nogl}</p>
+    <script type="application/json" id="data" set:html={JSON.stringify(t).replace(/</g, '\\u003c')} />
+    <script>
+      import '../../merge/main';
+    </script>
+  </body>
+</html>

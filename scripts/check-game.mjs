@@ -69,8 +69,8 @@ const KB = 1024, FIRST = 300 * KB, LEVEL = 150 * KB;
 /** The built site: /play/ is not listed anywhere, unreleased kits are not in it, and it loads fast. */
 export function checkGameDist({ errors, game, files, preview = process.env.GAME_PREVIEW === '1' }) {
   const read = (f) => fs.readFileSync(f, 'utf8'), bad = (f, m) => errors.push(`${f}: ${m}`);
-  for (const f of ['dist/play/index.html', 'dist/zh/play/index.html']) if (!/<meta name="robots" content="noindex"/.test(read(f))) bad(f, 'the game is not listed yet, so it must be noindex');
-  if (/\/play\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists /play/, which is noindex');
+  for (const f of ['dist/play/index.html', 'dist/zh/play/index.html', 'dist/merge/index.html', 'dist/zh/merge/index.html']) if (!/<meta name="robots" content="noindex"/.test(read(f))) bad(f, 'the game is not listed yet, so it must be noindex');
+  if (/\/(play|merge)\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
   if (!preview) for (const p of game.planets.filter((q) => q.unreleased)) {
     const name = `Kition ${p.id[0].toUpperCase()}${p.id.slice(1)}`, call = `${p.id}_run`;
     if (fs.existsSync(`dist/${picture(p.id)}`)) bad(`dist/${picture(p.id)}`, `${name} is not released yet`);
