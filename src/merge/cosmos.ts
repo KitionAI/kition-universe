@@ -30,23 +30,21 @@ export const KINDS: Kind[] = [
   { id: 'noir', often: 3, law: 'noir', band: ['#22242c', '#5a5c66', '#ffffff'], clouds: [['#d0d0d8', '#20222c'], ['#a0a0a8', '#14161c'], ['#ffffff', '#34343c']], day: '#ffffff', worlds: ['#a0a0a0', '#d0d0d0', '#606060'], gas: [['#e0e0e8', '#24262e']], many: 0.9, big: 1.4, stars: 1, maps: [1, 2, 8, 9, 5] },
   { id: 'last', often: 1, band: ['#020204', '#050508', '#0a0606'], clouds: [], day: '#ffb890', worlds: ['#4a3a34', '#3a3434'], gas: [], many: 0, big: 1.2, stars: 0.012, maps: [1, 2, 0] },
 ];
-/** Before anything: the one that is still to be made. */
-export const EMPTY: Kind = { id: 'empty', often: 0, band: ['#000000', '#000000', '#000000'], clouds: [], day: '#ffffff', worlds: ['#ffffff'], gas: [], many: 0, big: 1, stars: 0, maps: [0] };
 /** Numbers out of whole numbers: always the same ones. */
 const stir = (h: number) => { h = Math.imul(h ^ (h >>> 16), 0x7a35b2d9); h = Math.imul(h ^ (h >>> 13), 0x5d8f4e6b); return (h ^ (h >>> 15)) >>> 0; };
 const roll = (...of: number[]) => { let h = 0x3c91a7e5; for (const n of of) h = stir(h + (n | 0)); return () => { h = (h + 0x6d2b79f5) | 0; return stir(h) / 4294967296; }; };
-export const kindOf = (n: number): Kind => { if (n < 1) return EMPTY; let x = roll(n, 1)() * 100; return KINDS.find((k) => (x -= k.often) < 0) ?? KINDS[0]; };
+export const kindOf = (n: number): Kind => { let x = roll(n, 1)() * 100; return KINDS.find((k) => (x -= k.often) < 0) ?? KINDS[0]; };
 /** The kit whose planet is hidden in a universe: in most there is none. Not where half of the picture is missing, nor where all is dark. */
-export const homeOf = (n: number): string => { const r = roll(n, 4); return n < 1 || r() > 0.12 || ['fold', 'last'].includes(kindOf(n).id) ? '' : WORLDS[Math.floor(r() * WORLDS.length)].kit.id; };
+export const homeOf = (n: number): string => { const r = roll(n, 4); return r() > 0.12 || ['fold', 'last'].includes(kindOf(n).id) ? '' : WORLDS[Math.floor(r() * WORLDS.length)].kit.id; };
 /** Any universe, or, when asked, one of a kind, or one that will do. */
 export function some(rnd: () => number, kind?: string, ok?: (n: number) => boolean): number { let n = 2; for (let i = 0; i < 4000; i++) { n = 2 + Math.floor(rnd() * (LAST - 1)); if ((!kind || kindOf(n).id === kind) && (!ok || ok(n))) break; } return n; }
-/** The first journey goes through these, and ends where there is nothing yet. */
-export const PATH = ['sea', 'giant', 'draft', 'negative', 'fold', 'empty'];
-/** Where the next hole leads: first the story of PATH, then anywhere, first of all to kinds nobody has seen. Hidden planets are rare: one near
- *  the end of the story, then never within three universes, and at the latest in the tenth; none twice before all are found. `q` moves on. */
+/** A journey begins with these, so that the first holes show how different it can be. It never ends. */
+export const PATH = ['sea', 'giant', 'draft', 'negative', 'fold'];
+/** Where the next hole leads: first the way of PATH, then anywhere, for as long as somebody flies, first of all to kinds nobody has seen. Hidden planets are rare: one near
+ *  the end of PATH, then never within three universes, and at the latest in the tenth; none twice before all are found. `q` moves on. */
 export function onward(q: { path: number; dry: number }, found: Record<string, number>, seen: Set<string>, rnd = Math.random): number {
   const i = q.path, first = i < PATH.length, dry = ++q.dry, all = Object.keys(found).length >= WORLDS.length, hides = first ? i === 3 : dry > 3 && (dry > 9 || rnd() < 0.25), ok = (n: number) => { const id = homeOf(n); return hides ? !!id && (all || !found[id]) : !id; }, fresh = KINDS.filter((k) => !seen.has(k.id));
-  if (hides) q.dry = 0; if (first) { q.path++; return PATH[i] === 'empty' ? 0 : some(rnd, PATH[i], ok); } return some(rnd, !hides && fresh.length && rnd() < 0.6 ? fresh[Math.floor(rnd() * fresh.length)].id : undefined, ok);
+  if (hides) q.dry = 0; if (first) { q.path++; return some(rnd, PATH[i], ok); } return some(rnd, !hides && fresh.length && rnd() < 0.6 ? fresh[Math.floor(rnd() * fresh.length)].id : undefined, ok);
 }
 export const parse = (s: string | null) => (/^[1-9]\d{0,6}$/.test(s ?? '') ? Number(s) : 0);
 
@@ -70,7 +68,7 @@ export class Cosmos {
     this.n = n; const k = (this.kind = kindOf(n)), r = roll(n, 3), side = r() < 0.5 ? -1 : 1, up = r() < 0.5 ? -1 : 1; this.seed = stir(n) % 997;
     // you come out near something large with the light behind it; the hole is far ahead; if a kit has its planet here, it is far off the way
     this.day = unit([-side * 0.75, 0.28 * up, -0.62 + r() * 0.5]); this.hole = { p: [side * (18 + r() * 22), up * (6 + r() * 10), -150 - r() * 25], r: 1.15, n: unit([(r() - 0.5) * 0.7, 1, (r() - 0.2) * 0.5]) };
-    if (n < 1) return; const g = roll(n, 5), mixed = <X>(L: X[]) => L.map((x) => ({ x, o: g() })).sort((a, b) => a.o - b.o).map((q) => q.x), ways = mixed([...Array(WAYS).keys()]).sort((a, b) => ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(b) - ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(a)), inks = mixed(INKS);
+    const g = roll(n, 5), mixed = <X>(L: X[]) => L.map((x) => ({ x, o: g() })).sort((a, b) => a.o - b.o).map((q) => q.x), ways = mixed([...Array(WAYS).keys()]).sort((a, b) => ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(b) - ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(a)), inks = mixed(INKS);
     this.wilds = ways.slice(0, WILDS).map((way, i) => { const [a, b, c, d] = inks[i], ring = k.id === 'ring' || g() < 0.24; return { way, seed: 1 + g() * 60, ink: [...(g() < 0.3 ? [c, b, a] : g() < 0.4 ? [b, a, c] : [a, b, c]), d], air: g() < 0.35 ? 0 : 0.3 + g() * 1.1, shine: [3, 4, 9, 10].includes(way) ? 0.2 + g() * 0.7 : g() * 0.15, day: way === 0 || way === 11 ? 1 : 0.12, hollow: way === 11, lean: (g() - 0.5) * 2.4, ring: ring ? [1.25 + g() * 0.6, 0.06 + g() ** 2 * 1.3] : [0, 0] }; });
     const t = k.maps[Math.floor(r() * k.maps.length)], R = Math.min(k.big, 2.2) * (2.6 + r() * 1.1), at: V3 = [side * (R + 3.2), -up * (R * 0.35), -17 - R]; this.port.push(this.world(r, at, R, k.id === 'last' ? t || 2 : 12));
     for (let i = 0; i < 2; i++) this.port.push({ ...this.world(r, at, 0.24 + r() * 0.3, 1), a: R * (1.7 + i * 0.6), ph: 2.2 + i * 2.5, w: 0.05 / (i + 1), tilt: 0.3 });
@@ -97,7 +95,7 @@ export class Cosmos {
   }
   /** Everything around a place. */
   around(eye: V3): { things: Thing[]; gas: Gas[] } {
-    const q = eye.map((v) => Math.floor(v / CELL)), key = q.join(); if (key !== this.last) { this.last = key; this.seen = this.home ? [...this.port, this.home] : [...this.port]; this.fog = [...this.gases]; if (this.n > 0) for (let x = -SEEN; x <= SEEN; x++) for (let y = -SEEN; y <= SEEN; y++) for (let z = -SEEN; z <= SEEN; z++) { const { L, g } = this.cell(q[0] + x, q[1] + y, q[2] + z); this.seen.push(...L); if (g) this.fog.push(g); } } return { things: this.seen, gas: this.fog };
+    const q = eye.map((v) => Math.floor(v / CELL)), key = q.join(); if (key !== this.last) { this.last = key; this.seen = this.home ? [...this.port, this.home] : [...this.port]; this.fog = [...this.gases]; for (let x = -SEEN; x <= SEEN; x++) for (let y = -SEEN; y <= SEEN; y++) for (let z = -SEEN; z <= SEEN; z++) { const { L, g } = this.cell(q[0] + x, q[1] + y, q[2] + z); this.seen.push(...L); if (g) this.fog.push(g); } } return { things: this.seen, gas: this.fog };
   }
   static at(o: Thing, T: number): V3 { if (!o.a) return o.c; const p = o.ph + o.w * T, c = Math.cos(p) * o.a, s = Math.sin(p) * o.a; return [o.c[0] + c, o.c[1] + s * Math.sin(o.tilt), o.c[2] + s * Math.cos(o.tilt)]; }
 }

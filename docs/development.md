@@ -142,15 +142,14 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
 Two pages, one component (`src/components/merge/Merge.astro`) and one script. **`/merge/`** is a game:
 shoot small worlds at the middle, two of a kind become the next, up to the Sun, and two suns become a
 black hole. **`/explore/`** is a journey: fly through a universe, fall into its black hole, come out in
-another one. The first journey ends in universe 0, where there is nothing yet, and there the game begins.
-Both are in English and Chinese (`/zh/`).
+another one, for as long as you like: it has no end. Both are in English and Chinese (`/zh/`).
 
 **The journey is the front page of the site**, and the site is small on purpose: the navigation has the journey, the
 star map (`/map/`) and kition.ai, and nothing else, because what the kits and the products are is told on kition.ai.
 From the journey, **Star map** leads to the map and the Kition icon to kition.ai. The other pages (planets, catalog,
 protocol, scenarios, built with) are where the map leads and stay in the sitemap. Links into the old front page with
-`?galaxy=`, `?mission=`, `?replay=` or `?mode=` are sent on to the map. `/merge/` is `noindex` and in no list; the first
-journey ends there.
+`?galaxy=`, `?mission=`, `?replay=` or `?mode=` are sent on to the map. `/merge/` is `noindex` and in no list, and
+nothing on the journey leads to it.
 
 The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
 and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
@@ -172,8 +171,8 @@ the hands and the moments in between, `text.ts` has every word.
   the tunnel. Only now and then a world looks like one from home. Another way is one more branch there, and
   `WAYS` in `cosmos.ts`.
 - **A kit's planet is rare** (`homeOf()`): one universe in nine hides one, never two, far off the way to the hole,
-  and nothing on it says whose it is. `onward()` decides how often the holes lead to such a universe: once near the end of the
-  first journey, then after four to ten universes, and never to a kit you have before you have them all.
+  and nothing on it says whose it is. `onward()` decides how often the holes lead to such a universe: as the fourth of the
+  first universes, then after four to ten universes, and never to a kit you have before you have them all.
 - **The signal** (`signal` in `trip.ts`) is all that gives it away: five bars and a sound, stronger when you
   turn to it and come closer. It has to change in every direction you can look, or nobody can follow it.
   The ship never goes there by itself.
@@ -193,7 +192,8 @@ the hands and the moments in between, `text.ts` has every word.
 - **Sound begins with the page.** Browsers allow none before the first touch, and no page can change that: then a large
   button asks for a tap (`#snd.ask`), any touch or key starts it, and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
   Who switched it off finds it off the next time.
-- **The first journey** goes through `PATH`, then to universe 0. After that every hole leads anywhere.
+- **It never ends.** The first five holes lead to the kinds in `PATH`, one more different than the other; after that every
+  hole leads anywhere, first of all to kinds you have not seen.
 
 ### Both
 
