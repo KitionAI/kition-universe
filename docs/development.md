@@ -186,12 +186,12 @@ the hands and the moments in between, `text.ts` has every word.
   arrows or WASD turn; holding a button, a finger or the space bar goes faster; a tap on something flies there.
 - **Clouds and galaxies** (`glsl/gas.frag`) are solid: you fly through them. They are painted with fewer
   pixels than the rest, four at most, the nearest first.
-- **Nobody has to press anything.** When the picture is ready, 3, 2, 1 stand in the black hole, and the journey
-  begins (`count` in `main.ts`). The button and a click on the hole go in at once. Who comes back to the start page
-  is not counted down again, and `/#in` (from the black hole of the map, which opens once every planet has been visited) has no countdown.
-- **Sound begins with the page.** Browsers allow none before the first touch, and no page can change that: then a large
-  button asks for a tap (`#snd.ask`), any touch or key starts it, and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
-  Who switched it off finds it off the next time.
+- **One click, and the music is there.** Browsers give no sound before the first click, tap or key, and no page can change
+  that, so the journey begins with one: the button, a click on the hole itself or a key starts the music and falls in
+  (`depart()` and `hear()` in `main.ts`). Who switched the sound off finds it off the next time.
+- **From the black hole of the map** (`/#in`; it opens once every planet has been visited) the journey begins without the title
+  page. Where the browser gives no sound then, a large button asks for a tap (`#snd.ask`), any touch or key starts it,
+  and until then no sound is sent (`asleep` in `sfx.ts`), or all would come at once.
 - **It never ends.** The first five holes lead to the kinds in `PATH`, one more different than the other; after that every
   hole leads anywhere, first of all to kinds you have not seen.
 

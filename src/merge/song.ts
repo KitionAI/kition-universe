@@ -20,7 +20,7 @@ export class Song {
   private whole(b: AudioBuffer) { const { part: p, ac } = this; this.tape = b; if (!p) return; const t = ac.currentTime + 0.05, at = Math.min(t - p.t, p.sec), s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + 0.1); if (at < p.sec - 0.2) { p.g.gain.setValueAtTime(1, t); p.g.gain.linearRampToValueAtTime(0, t + 0.1); } const end = t + b.duration - at; g.gain.setValueAtTime(1, end - LAP); g.gain.linearRampToValueAtTime(0, end); s.connect(g); g.connect(this.f); s.start(t, at); this.part = null; this.next = end - LAP; }
   /** One round of the piece; the next one begins while it ends. */
   private round(t: number, tape: AudioBuffer) { const s = this.ac.createBufferSource(), g = this.ac.createGain(), end = t + tape.duration; s.buffer = tape; if (tape.duration < 60) { this.part = { g, t, sec: tape.duration }; this.next = Infinity; s.connect(g); g.connect(this.f); s.start(t); return; } g.gain.setValueAtTime(this.next ? 0 : 1, t); g.gain.linearRampToValueAtTime(1, t + LAP); g.gain.setValueAtTime(1, end - LAP); g.gain.linearRampToValueAtTime(0, end); s.connect(g); g.connect(this.f); s.start(t); this.next = end - LAP; }
-  begin(t: number, _key: number, _law = '', _push = 0, alone = false) { this.asked = true; this.last ||= t; this.at = alone ? 'still' : 'fly'; }
+  begin(t: number, _key: number, _law = '', _push = 0, alone = false) { this.asked = true; if (!this.last) { /* there from the first moment, not coming up slowly */ this.last = t; this.g.gain.setValueAtTime(0.55, t); this.f.frequency.setValueAtTime(12000, t); } this.at = alone ? 'still' : 'fly'; }
   /** Into the tunnel. */
   stop() { this.at = 'tube'; }
   fall() { this.at = 'fall'; }
