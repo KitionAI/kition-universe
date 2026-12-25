@@ -211,8 +211,12 @@ the hands and the moments in between, `text.ts` has every word.
   how full it is, from how near the hole is, or from the largest world on the board. It grows through the
   fall, stops at the edge, and the clock in it runs slower the deeper you are. A universe with a law plays
   by it: backwards, folded, unfinished. Bells and pops take their notes from the chord that sounds
-  (`note()`). Do not put a recording of somebody else's music here: it needs a licence, and videos of the
-  page would be blocked.
+  (`note()`). Do not put a recording of somebody else's music here: it needs a licence, for the
+  tune as well as for the recording, and videos of the page would be blocked.
+- **To hear a recording in the flight** instead of the organ: `EXPLORE_SONG=<file> pnpm build`, then
+  `EXPLORE_SONG=<file> pnpm preview`. That build goes to `dist-song/`, which is never deployed; git ignores
+  it and every sound file, and `pnpm check:data --dist` fails when there is one in `dist/`. `song.ts` plays
+  it by the flight: its moments (`FROM`, `DROP`, `LAST`) are seconds of one recording, so set them for yours.
 - `public/assets/merge/og.jpg` and `og-explore.jpg` are the pictures for links, screenshots at 1200 by 630.
 
 `pnpm test:merge` checks the rules, then plays the built page with a mouse, a finger and the keyboard,

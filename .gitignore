@@ -1,5 +1,11 @@
 node_modules/
 dist/
+dist-song/
+# recordings to listen to while working; only one with a licence in hand may be added
+*.mp3
+*.m4a
+*.wav
+*.ogg
 .astro/
 .wrangler/
 .env

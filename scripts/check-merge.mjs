@@ -25,5 +25,6 @@ export function checkMergeDist({ errors }) {
   if (/\/(merge|explore)\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
   for (const f of ['og', 'og-explore']) if (!fs.existsSync(`dist/assets/merge/${f}.jpg`)) bad(`dist/assets/merge/${f}.jpg`, 'the picture for links is missing');
   if (!fs.existsSync('dist/assets/merge/fonts-license.txt')) bad('dist/assets/merge/fonts-license.txt', 'the licences of the fonts are missing');
+  for (const f of fs.readdirSync('dist', { recursive: true })) if (/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(String(f))) bad(`dist/${f}`, 'a recording must not be published without its licence');
   if (!seen.size) bad('dist/merge/index.html', 'loads no script'); const n = [...seen].reduce((s, f) => s + gzipSync(read(f)).length, 0); if (n > MOST) bad('dist/merge/', `${Math.round(n / 1024)} KB of scripts; at most ${MOST / 1024}`); return `${Math.ceil(n / 1024)} KB`;
 }
