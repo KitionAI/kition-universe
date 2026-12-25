@@ -1,12 +1,14 @@
 // Checks the merge game at /merge/: its rules without a picture, then real games with a mouse, a finger
-// and a keyboard. Run: pnpm build && pnpm test:merge [--dir dist-preview | --url http://…]
+// and a keyboard. Run: pnpm build && pnpm test:merge [--dir <folder> | --url http://…]
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { load } from 'js-yaml';
+import jsqr from 'jsqr';
 import { ALL, SETS } from '../src/merge/kits.ts';
+import { daily, pack, today, unpack } from '../src/merge/share.ts';
 import { TEXT } from '../src/merge/text.ts';
 import { RADII, SUN, World, think } from '../src/merge/world.ts';
 
@@ -23,9 +25,13 @@ const rng = (s) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; 
   const o = new World(5); for (let i = 0; i < 9; i++) put(o, 8 + (i % 2), Math.cos(i * 0.7) * 0.75, Math.sin(i * 0.7) * 0.75); let sec = 0; while (!o.over && sec < 20) { o.step(1 / 60); sec += 1 / 60; if (sec < 2) assert(!o.over, 'over too early'); } assert(o.over); ok(`a crowded ring ends the game, after two seconds of warning (${sec.toFixed(1)} s)`);
 }
 { // the worlds are the kits
-  const here = path.join(import.meta.dirname, '..'), kits = load(fs.readFileSync(path.join(here, 'data/game.yaml'), 'utf8')).planets.filter((k) => !k.unreleased), names = Object.fromEntries(SETS.flat().map((k) => [k.id, k.name]));
+  const here = path.join(import.meta.dirname, '..'), kits = load(fs.readFileSync(path.join(here, 'data/universe.yaml'), 'utf8')).planets, names = Object.fromEntries(SETS.flat().map((k) => [k.id, k.name]));
   assert.deepEqual([...ALL].sort(), kits.map((k) => k.id).sort()); for (const s of SETS) { assert.equal(s.length, SUN); assert.equal(new Set(s.map((k) => k.id)).size, SUN); }
   for (const k of kits) { assert.equal(names[k.id].toLowerCase(), k.id); assert(fs.existsSync(path.join(here, `src/merge/icons/${k.id}.svg`)), `${k.id} has no icon`); } for (const l of ['en', 'zh']) assert.deepEqual(Object.keys(TEXT[l].kits).sort(), [...ALL].sort()); ok(`two games show all ${ALL.length} released kits, each with its name, its icon and its line`);
+}
+{ // a link and a day each stand for one game
+  for (const q of [{ seed: 0, set: 0, score: 0, best: 0 }, { seed: 999999999, set: 1, score: 2000000000, best: 11 }, { seed: 123456, set: 1, score: 62070, best: 9 }]) assert.deepEqual(unpack(pack(q)), q); for (const s of [null, '', 'x', '1-2-3-4', '1-0-3-c', 'zzzzzz-0-1-1', '1-0-1-1<b>', '1-0-1']) assert.equal(unpack(s), null);
+  const D = Array.from({ length: 400 }, (_, i) => daily(new Date(Date.UTC(2026, 11, 25 + i)).toISOString().slice(0, 10))); assert.equal(new Set(D.map((q) => q.seed)).size, 400); assert(D.every((q, i) => q.seed >= 0 && q.seed < 1e9 && Number.isInteger(q.seed) && q.set === (D[0].set + i) % 2)); assert.equal(today(new Date(2026, 0, 5, 23, 59)), '2026-01-05'); ok('a link keeps its game and its score, nonsense is no link, and every day has a game of its own');
 }
 const argv = process.argv.slice(2), opt = (k) => { const i = argv.indexOf(k); return i < 0 ? '' : argv[i + 1]; }, dir = opt('--dir') || 'dist'; let url = opt('--url'), server;
 if (!url) { const root = path.resolve(dir), type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' }; server = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith(path.sep)) f += 'index.html'; if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': type[path.extname(f)] ?? 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }); await new Promise((r) => server.listen(0, '127.0.0.1', r)); url = `http://127.0.0.1:${server.address().port}`; }
@@ -43,6 +49,20 @@ await Promise.all([
   (async () => { const p = await open('', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }); await p.tap('#go'); await p.waitForTimeout(700); for (let i = 0; i < 16; i++) { const [x, y] = await spot(p); await p.touchscreen.tap(x, y); await p.waitForTimeout(520); } const a = await board(p); assert.equal(a.shots, 16); assert(a.score > 50); assert.deepEqual(p.bad, []); ok('a finger on a phone'); })(),
   (async () => { const p = await open('', { viewport: { width: 1024, height: 640 } }); await p.keyboard.press('Space'); await p.waitForTimeout(700); for (let i = 0; i < 14; i++) { const k = i % 3 ? 'ArrowLeft' : 'ArrowRight'; await p.keyboard.down(k); await p.waitForTimeout(120); await p.keyboard.up(k); await p.keyboard.press('Space'); await p.waitForTimeout(480); } assert.equal((await board(p)).shots, 14); assert.deepEqual(p.bad, []); ok('only the keyboard'); })(),
   (async () => { const p = await open('/zh', { viewport: { width: 1440, height: 810 } }); await p.click('#go', T); const set = await p.evaluate(() => merge.set); await p.evaluate(() => merge.put([[10, -0.42, 0], [10, 0.44, 0], [5, 0, 0.7], [6, 0, -0.7]])); await p.waitForFunction(() => merge.mode === 'hole', null, T); await p.waitForFunction(() => merge.mode === 'play' && merge.w.universe === 2, null, T); assert.equal(await p.evaluate(() => merge.set), 1 - set); assert.deepEqual(p.bad, []); ok('two suns, a black hole, a second universe'); })(),
+  (async () => { // somebody finishes, sends the link, and somebody else has the same game with a score to beat
+    const fill = (p) => p.evaluate(() => merge.put([8, 9, 8, 9, 8, 9, 8, 9].map((t, i) => [t, Math.cos(i * 0.8) * 0.8, Math.sin(i * 0.8) * 0.8]))), over = (p) => p.locator('#again').waitFor({ timeout: 25000 }), ctx = { viewport: { width: 1280, height: 720 }, permissions: ['clipboard-read', 'clipboard-write'] };
+    const p = await open('/zh', ctx); await p.click('#go', T); await p.waitForTimeout(500); for (let i = 0; i < 4; i++) { await p.evaluate(() => merge.fire(merge.think())); await p.waitForTimeout(400); } const order = await p.evaluate(() => [merge.w.now, merge.w.next]); await fill(p); await over(p); await p.click('#send', T); await p.locator('#sent').filter({ hasText: TEXT.zh.sent }).waitFor(T);
+    const text = await p.evaluate(() => navigator.clipboard.readText()), link = text.match(/http\S+/)[0], sent = unpack(new URL(link).searchParams.get('g')), was = await p.evaluate(() => ({ seed: merge.game.seed, set: merge.game.set, score: merge.w.score, best: merge.w.best })); assert.deepEqual(sent, was);
+    const pic = await p.evaluate(() => { const c = merge.picture(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height); let s = ''; for (let i = 0; i < d.data.length; i += 32768) s += String.fromCharCode(...d.data.subarray(i, i + 32768)); return { w: c.width, h: c.height, s: btoa(s) }; }); assert.equal(jsqr(new Uint8ClampedArray(Buffer.from(pic.s, 'base64')), pic.w, pic.h)?.data, link, 'the code in the picture opens the same game');
+    await p.click('#photo', T); const [file] = await Promise.all([p.waitForEvent('download', T), p.click('#save', T)]); assert.match(file.suggestedFilename(), /^make-a-universe-\d+\.jpg$/); await p.click('#shut', T); assert.deepEqual(p.bad, []); ok('the end: a link for a friend, and a picture whose code opens the same game');
+    const f = await (await browser.newContext(ctx)).newPage(); await f.goto(link); await f.waitForTimeout(1200); assert.match(await f.locator('#start').innerText(), new RegExp(was.score.toLocaleString('en-US'))); await f.click('#go', T); await f.waitForTimeout(500); assert.deepEqual(await f.evaluate(() => [merge.game.kind, merge.game.seed, merge.set]), ['dare', was.seed, was.set]); for (let i = 0; i < 4; i++) { await f.evaluate(() => merge.fire(merge.think())); await f.waitForTimeout(400); } assert.deepEqual(await f.evaluate(() => [merge.w.now, merge.w.next]), order);
+    await fill(f); await f.evaluate(() => { merge.w.score = -1e6; }); await over(f); // worlds still meet while the ring fills, so far below
+    assert.equal(await f.locator('#again').textContent(), TEXT.zh.retry); await f.click('#again', T); await f.waitForTimeout(300); assert.equal(await f.evaluate(() => merge.game.seed), was.seed); await fill(f); await f.evaluate((n) => { merge.w.score = n + 500; }, was.score); await over(f); assert.equal(await f.locator('#next').textContent(), TEXT.zh.won.replace('{n}', ((await board(f)).score - was.score).toLocaleString('en-US'))); await f.click('#again', T); await f.waitForTimeout(300); assert.equal(await f.evaluate(() => merge.game.kind), 'free'); ok('a dare: the same worlds in the same order, again until it is beaten');
+  })(),
+  (async () => { // today's game
+    const p = await open('/zh', { viewport: { width: 1280, height: 720 } }); await p.click('#today', T); await p.waitForTimeout(400); const g = await p.evaluate(() => ({ kind: merge.game.kind, seed: merge.game.seed, set: merge.set, day: merge.game.day })); assert.deepEqual(g, { kind: 'daily', ...daily(g.day), day: g.day });
+    await p.evaluate(() => merge.put([8, 9, 8, 9, 8, 9, 8, 9].map((t, i) => [t, Math.cos(i * 0.8) * 0.8, Math.sin(i * 0.8) * 0.8]))); await p.locator('#again').waitFor({ timeout: 25000 }); assert(await p.locator('#today2').isHidden()); const n = (await board(p)).score; await p.reload(); await p.waitForTimeout(1200); assert(await p.locator('#today').isDisabled()); assert.match(await p.locator('#today').textContent(), new RegExp(n.toLocaleString('en-US'))); await p.click('#go', T); await p.waitForTimeout(300); assert.equal(await p.evaluate(() => merge.game.kind), 'free'); assert.deepEqual(p.bad, []); ok("today's game: the same for everyone, once a day");
+  })(),
   (async () => { const p = await open('', { viewport: { width: 800, height: 600 } }, () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; }); assert(await p.locator('#nogl').isVisible()); ok('without WebGL 2 it says so'); })(),
 ]).catch((e) => { console.error(`✗ ${e.stack.split('\n').slice(0, 6).join('\n')}`); process.exitCode = 1; });
 await browser.close(); server?.close();

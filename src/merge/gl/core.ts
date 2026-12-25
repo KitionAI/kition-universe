@@ -1,7 +1,7 @@
 // A small WebGL 2 pipeline: a background pass at its own resolution, meshes with antialiasing
 // on top, bloom, and one final picture. No library: the whole game is a handful of draw calls.
-import noise from './glsl/noise.glsl?raw';
-import post from './glsl/post.frag?raw';
+import noise from '../glsl/noise.glsl?raw';
+import post from '../glsl/post.frag?raw';
 
 export const TRI = 'out vec2 u; void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); u = p; gl_Position = vec4(p * 2. - 1., 1., 1.); }';
 export type Prog = { p: WebGLProgram; u: Record<string, WebGLUniformLocation | null> };

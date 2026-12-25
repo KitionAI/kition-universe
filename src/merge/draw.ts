@@ -1,5 +1,5 @@
 // Draws one moment of the game. Everything is a square or a dot; the shaders make worlds of them.
-import { Gl, TRI, type Prog } from '../game/gl/core';
+import { Gl, TRI, type Prog } from './gl/core';
 import bake from './glsl/bake.frag?raw';
 import back from './glsl/back.frag?raw';
 import bodyV from './glsl/body.vert?raw';
@@ -41,8 +41,9 @@ export class Draw {
     for (let i = 0; i < this.live; i++) { const k = i * 9; if (d[k + 5] <= 0) continue; d[k + 5] -= dt; if (pull.k) { const dx = pull.x - d[k], dy = pull.y - d[k + 1], q = Math.max(Math.hypot(dx, dy), 0.05); if (Math.hypot(dx, dy) < pull.r) { d[k + 5] = 0; continue; } d[k + 2] += (dx / q) * pull.k * dt; d[k + 3] += (dy / q) * pull.k * dt; } d[k + 2] *= drag; d[k + 3] *= drag; d[k] += d[k + 2] * dt; d[k + 1] += d[k + 3] * dt; out.set([d[k], d[k + 1], d[k + 4], Math.min(1, Math.max(0, d[k + 5]) * 1.8), d[k + 6], d[k + 7], d[k + 8], 1], n * 8); n++; }
     return { out, n };
   }
-  frame(s: Scene, dt: number) {
-    const { gl } = this.g, w = Math.round(innerWidth * this.dpr), h = Math.round(innerHeight * this.dpr), D = this.dpr, cam = [s.view.cx * D, h - s.view.cy * D, s.view.s * D, 0]; this.g.size(w, h);
+  /** One picture: of the window, or, for a result to keep, of a size of its own. */
+  frame(s: Scene, dt: number, own?: { w: number; h: number }) {
+    const { gl } = this.g, D = own ? 1 : this.dpr, w = own?.w ?? Math.round(innerWidth * D), h = own?.h ?? Math.round(innerHeight * D), cam = [s.view.cx * D, h - s.view.cy * D, s.view.s * D, 0]; this.g.size(w, h);
     this.g.background(() => { const { p, u } = this.back; gl.disable(gl.BLEND); gl.useProgram(p); gl.uniform1i(u.mode, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.sky); gl.uniform1i(u.S, 0); gl.uniform4fv(u.cam, cam); gl.uniform2f(u.R, w, h); gl.uniform1f(u.T, s.T); gl.uniform1f(u.turn, s.turn); gl.uniform1f(u.danger, s.danger); gl.uniform1f(u.ring, s.ring); gl.uniform4f(u.hole, s.hole.x, s.hole.y, s.hole.r, s.hole.k); this.g.tri(); });
     this.g.begin(true); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const n = Math.min(s.items.length, MAX), d = this.data; d.fill(0, 0, n * F);
@@ -52,7 +53,7 @@ export class Draw {
       const su = new Float32Array(16); s.suns.slice(0, 4).forEach((k, i) => su.set([k.x, k.y, k.r, k.k], i * 4)); gl.uniform4fv(u['suns'], su); gl.uniform1i(u.ns, Math.min(4, s.suns.length)); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
     }
     const q = this.sparks(dt, { x: s.hole.x, y: s.hole.y, k: s.hole.r > 0.001 ? 3 : 0, r: s.hole.r * 2.6 });
-    if (q.n) { const { p, u } = this.dot; gl.useProgram(p); gl.bindVertexArray(this.da); gl.bindBuffer(gl.ARRAY_BUFFER, this.db); gl.bufferSubData(gl.ARRAY_BUFFER, 0, q.out, 0, q.n * 8); gl.uniform4fv(u.cam, cam); gl.uniform2f(u.R, w, h); gl.drawArrays(gl.POINTS, 0, q.n); }
+    if (q.n && !own) { const { p, u } = this.dot; gl.useProgram(p); gl.bindVertexArray(this.da); gl.bindBuffer(gl.ARRAY_BUFFER, this.db); gl.bufferSubData(gl.ARRAY_BUFFER, 0, q.out, 0, q.n * 8); gl.uniform4fv(u.cam, cam); gl.uniform2f(u.R, w, h); gl.drawArrays(gl.POINTS, 0, q.n); }
     gl.disable(gl.BLEND); gl.bindVertexArray(null); this.g.end(s);
   }
 }

@@ -19,6 +19,14 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
     <meta name="description" content={t.description} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={`${t.sub} ${t.hook}`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(withBase('/assets/merge/og.jpg'), Astro.site!).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
   </head>
@@ -26,12 +34,14 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
     <canvas id="sky" aria-hidden="true"></canvas>
     <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
     <header><div id="score" aria-live="off"><b>0</b><small></small></div>
-      <nav><button id="snd" type="button">{t.off}</button><a href={href(lang === 'zh' ? 'en' : 'zh', '/merge/')} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
-    <section id="start"><h1>{t.title}</h1><p>{t.sub}</p><p class="hook">{t.hook}</p><button id="go" class="big" type="button">{t.go}</button></section>
+      <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', '/merge/')} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
+    <section id="start"><h1>{t.title}</h1><p>{t.sub}</p><p class="hook">{t.hook}</p><button id="go" class="big" type="button">{t.go}</button><button id="today" class="pill" type="button">{t.daily}</button></section>
     <p id="hint" role="status"></p>
     <div id="news" role="status"><b></b><span></span></div>
     <button id="undo" type="button">{t.undo}</button>
-    <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><button id="again" class="big" type="button">{t.again}</button><p id="next"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+    <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><p id="next"></p><button id="again" class="big" type="button">{t.again}</button>
+      <div id="more"><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+    <dialog id="card" aria-label={t.picture}><img alt="" /><p>{t.hold}</p><div><a id="save" class="pill hot">{t.save}</a><button id="give" class="pill" type="button" hidden>{t.share}</button><button id="shut" class="pill" type="button">{t.close}</button></div></dialog>
     <p id="nogl" hidden>{t.nogl}</p>
     <script type="application/json" id="data" set:html={JSON.stringify(t).replace(/</g, '\\u003c')} />
     <script>
