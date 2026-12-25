@@ -230,7 +230,8 @@ the hands and the moments in between, `text.ts` has every word.
   nobody may hand the file on by itself, so git ignores it: `public/assets/merge/music-license.txt` says
   what it is, where to get it, and its checksum. It is one piece for the whole journey: a hole only
   makes it fuller and then a little softer, it never stops, jumps or begins again, and its end runs into its
-  beginning. Without the file the organ plays there
+  beginning. It plays as soon as the first 640 KB are there (`stream()`), and the whole recording takes over at
+  the same place when it has arrived. Without the file the organ plays there
   too, by the flight and by the law of the universe: backwards, folded, unfinished.
   `pnpm check:data --dist` fails for any other recording, and `pnpm deploy` for our site when it is missing.
 - `public/assets/merge/og.jpg` and `og-explore.jpg` are the pictures for links, screenshots at 1200 by 630.

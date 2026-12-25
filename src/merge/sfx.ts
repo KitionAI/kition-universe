@@ -1,9 +1,9 @@
 // The sounds of the game, made here. Merges play notes of the chord the organ is holding, so a chain is a tune.
 import { Organ } from './music';
-import { Song } from './song';
+import { Song, stream } from './song';
 import tape from 'virtual:song';
 /** the recording is on its way before anybody asks for sound, so that it is there for the first fall */
-const song = __SONG__ && document.body.dataset.page === 'explore' ? fetch(tape, { priority: 'low' }).then((r) => r.arrayBuffer()) : null; song?.catch(() => {});
+const song = __SONG__ && document.body.dataset.page === 'explore' ? stream(tape) : null;
 let ac: AudioContext | null = null, out: GainNode, wet: GainNode, noise: AudioBuffer, on = false, beat = 0, organ: Pick<Organ, 'begin' | 'stop' | 'fall' | 'to' | 'note' | 'pump'> | null = null, wind: { f: BiquadFilterNode; g: GainNode; o: GainNode } | null = null;
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
 /** what the organ plays, known also before there is any sound */
