@@ -187,7 +187,16 @@ universe.kition.ai.
 of a kind become the next, up to the Sun, and two suns become a black hole. It is `noindex` and in no
 list. The rules and the physics are in `src/merge/world.ts`, without any drawing, so the same seed and
 the same shots always give the same game; `draw.ts` and its shaders paint it, `main.ts` is the hands
-and the moments between games, `text.ts` has every word. `pnpm test:merge` checks the rules, then
+and the moments between games, `text.ts` has every word.
+
+The worlds are the kits: `kits.ts` has two sets of ten, each kit with its place, its colour and how much
+of the ground takes that colour, and `src/merge/icons/` has the kits' own icons. The sets take turns from
+game to game and from universe to universe, so two games show every released kit; the Sun is Kition. The
+browser keeps the kits you have made and the number of games (`kition.merge.*` in localStorage). When a
+kit is released, add it to a set, with its icon and its line in both languages: `pnpm test:merge` fails
+until every released kit is there, and when one that is not released is.
+
+`pnpm test:merge` checks the rules, then
 plays the built page with a mouse, a finger and the keyboard.
 
 ## Agent replays

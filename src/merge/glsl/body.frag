@@ -1,6 +1,6 @@
 // One world on a square: a true sphere in its light, in the shade of its neighbours, lit by any sun close by.
 in vec2 q; flat in vec4 a, b, n0, n1, n2, n3; out vec4 o;
-uniform mediump sampler2DArray G; uniform float T; uniform vec4 cam; uniform vec4 suns[4]; uniform int ns; uniform vec3 L;
+uniform mediump sampler2DArray G; uniform sampler2D I; uniform float T; uniform vec4 cam; uniform vec4 suns[4]; uniform int ns; uniform vec3 L;
 mat2 rot(float x) { float c = cos(x), s = sin(x); return mat2(c, s, -s, c); }
 vec3 turn(vec3 n, float tilt) { n.xy = rot(-b.x) * n.xy; n.yz = rot(tilt) * n.yz; n.xz = rot(b.y) * n.xz; return n; }
 vec4 map(vec3 p, float l, float lod) { return textureLod(G, vec3(atan(p.z, p.x) / (2. * PI) + .5, asin(clamp(p.y, -1., 1.)) / PI + .5, l), lod); }
@@ -21,7 +21,7 @@ void main() {
       vec3 p2 = p; p2.xz = rot(T * .03) * p2.xz; vec3 m = map(p, 10., lod).rgb, m2 = map(p2.zyx, 10., lod).rgb; float f = m.r * m.r * .55 + m2.r * m2.r * .55, g = pow(m.g * m2.g, 4.), s = smoothstep(.36, .22, m.b * m.b + (m2.r - .7) * .25);
       c = mix(vec3(.75, .07, .004), vec3(2.3, .78, .11), smoothstep(.16, .62, f)); c += g * vec3(2.6, 1.3, .4); c *= (.42 + .75 * pow(z, .55)) * (1. - .75 * s); c += pow(1. - z, 3.) * vec3(1.5, .36, .04);
     } else {
-      vec4 m = map(p, fl, lod); vec3 A = m.rgb * m.rgb; float e = max(px * 1.1, .010), k = t == 0 ? .20 : t < 4 ? .115 : t == 5 ? .035 : .012; vec3 X = normalize(vec3(z, 0., -n.x) + 1e-5), Y = cross(n, X);
+      vec4 m = map(p, fl, lod); vec3 A = m.rgb * m.rgb; if (n3.w >= 0.) { vec3 D = vec3(n0.w, n1.w, n2.w); float l = dot(A, vec3(.3, .55, .15)), k = dot(D, vec3(.3, .55, .15)); A = mix(A, (D / max(k, .03) * .62 + .06) * l * .82 + l * l * .16, fract(n3.w)); } /* the kit's colour, on the same ground */ float e = max(px * 1.1, .010), k = t == 0 ? .20 : t < 4 ? .115 : t == 5 ? .035 : .012; vec3 X = normalize(vec3(z, 0., -n.x) + 1e-5), Y = cross(n, X);
       vec3 nn = normalize(n - k / .012 * .10 * (X * (map(turn(normalize(n + X * e), tilt), fl, lod).a - m.a) + Y * (map(turn(normalize(n + Y * e), tilt), fl, lod).a - m.a)) / e * .1 * 1.2);
       float ao = 1., sh = 1.; near(n0, n, ao, sh); near(n1, n, ao, sh); near(n2, n, ao, sh); near(n3, n, ao, sh);
       float dl = dot(n, L), day = smoothstep(-.12, .22, dl), li = max(dot(nn, L), 0.) * mix(day, 1., .3), sea = t == 5 ? 1. - smoothstep(.02, .10, m.a) : 0.; vec3 K = vec3(1., .95, .88) * 2.35;
@@ -34,6 +34,10 @@ void main() {
       vec3 air = t == 5 ? vec3(.25, .55, 1.) : t == 4 ? vec3(1., .78, .42) * .7 : t == 6 ? vec3(.18, .40, 1.) : t == 7 ? vec3(.55, .95, 1.) * .7 : t == 3 ? vec3(.95, .50, .30) * .35 : t > 7 ? vec3(1., .82, .60) * .28 : vec3(0);
       float f = pow(1. - z, 2.6); c += air * f * (smoothstep(-.35, .6, dl) * 1.9 * sh + .10) * ao; c *= mix(1., .55 + .45 * smoothstep(0., .42, z), t > 5 ? .8 : .35);
       if (t == 8) { vec2 s = rot(-b.x) * n.xy; float y = s.y + .10; c *= 1. - .55 * smoothstep(.055, .02, abs(y + .16 * sqrt(max(1. - s.x * s.x, 0.)))); }
+    }
+    if (kind == 0 && n3.w >= 0.) { // the kit's icon, wrapped on the ball and always upright
+      vec2 e = q * (d > .001 ? asin(min(d, 1.)) / d : 1.); e.y -= pr > 34. ? .12 : 0.; e = e / 1.24 + .5; float id = floor(n3.w); if (all(greaterThan(e, vec2(.02))) && all(lessThan(e, vec2(.98)))) {
+        vec2 at = (vec2(mod(id, 4.), floor(id / 4.)) + vec2(e.x, 1. - e.y)) / 4.; float l2 = max(0., log2(256. / (1.24 * pr))) - .4, k = textureLod(I, at, l2).a, s = textureLod(I, at - vec2(-.0035, .006), l2 + 1.5).a; s = max(s, textureLod(I, at - vec2(-.003, .005), l2 + 3.).a * .8); c *= 1. - .62 * s; c = mix(c, vec3(1.42, 1.45, 1.5) * (.66 + .34 * smoothstep(-.3, .5, dot(n, L))), k * .97); }
     }
     float rim = pow(1. - z, 1.8); c += b.z > 0. ? b.z * (rim * vec3(.85, .95, 1.) * 1.5 + .06) : -b.z * (rim * vec3(1., .16, .04) * 3.2 + vec3(.42, .03, .0));
   }
