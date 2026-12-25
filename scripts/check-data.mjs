@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { load, JSON_SCHEMA } from 'js-yaml';
 import { KIT_IDS } from '../src/lib/kits.ts';
+import { checkGame, checkGameDist } from './check-game.mjs';
 import { scenarioGalaxies, scenarioAsks } from '../src/lib/scenarioGalaxies.ts';
 
 const ORDER = [...KIT_IDS];
@@ -72,6 +73,8 @@ for (const p of u.planets) {
   }
 }
 for (const re of BANNED) if (re.test(scenariosText)) errors.push(`scenarios.yaml contains banned wording ${re}`);
+
+const game = checkGame({ errors, order: ORDER, marks: MARKS, banned: BANNED });
 
 // ---- data/products.yaml (Built with Kition) ----
 const galaxyIds = new Set();
@@ -281,6 +284,8 @@ if (process.argv.includes('--dist')) {
     }
   }
   if(!fs.readFileSync('dist/index.html','utf8').includes('<html lang="en"')) errors.push('default homepage must be English');
+  const sizes = checkGameDist({ errors, game, files: walk('dist') });
+  if (sizes) console.log(`✓ the game's scripts, compressed: ${sizes}`);
   for (const f of walk('dist').filter((f) => /\.(html|txt|xml)$/.test(f))) {
     const html = fs.readFileSync(f, 'utf8');
     for (const re of BANNED) if (re.test(html)) errors.push(`${f}: banned wording ${re}`);
@@ -297,4 +302,5 @@ console.log(`✓ universe.yaml: ${u.planets.length} planets, ${u.clusters.length
 console.log(`✓ scenario galaxies: ${scenarioGalaxies.length} combinations covering ${coveredKits.size} kits`);
 console.log(`✓ replays: ${replays.length} listed, ${Object.keys(manifest).length} built, covering ${kitsWithReplay.size} of ${ORDER.length} kits`);
 console.log(`✓ documentation links: ${docLinks.length}${process.argv.includes('--links') ? ' (all answer)' : ''}`);
+console.log(`✓ game.yaml: ${game.planets.length} planets, ${game.planets.filter((p) => p.level).length} levels, ${game.questions.length} questions`);
 console.log(`✓ products.yaml: ${list.length} product${list.length === 1 ? '' : 's'}`);

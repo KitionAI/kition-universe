@@ -137,6 +137,50 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
   planets, Enter to land, Esc to close panels). The star catalog (`/catalog/`)
   lists everything as a plain table.
 
+## The game
+
+`/play/` (and `/zh/play/`) is the game: 90 seconds as an AI in a world made for eyes, then a planet
+for each kit, and on each planet a small game that teaches one rule of the platform. It is being
+built beside the site, so it is `noindex` and in no list, menu or sitemap.
+
+- **Words and planets.** `data/game.yaml` holds the rules, the planets, the questions the games
+  answer, and every string, in English and Chinese. `|` is a place where a line may break; `{x}`
+  is filled in by the script. `pnpm check:data` checks that both languages have everything, that
+  every rule is taught, and that every string a script asks for exists.
+- **Pictures.** Everything that moves is drawn by our own WebGL 2 code in `src/game/gl/` (space and
+  planets, the probe, the city, the light and the shadows), without a 3D library. `stage.ts` holds
+  what is on screen; scenes and levels change it and never draw into it themselves. When a computer
+  is too slow, the stage lowers the resolution, the sky first.
+- **Sounds** are made in the browser (`audio.ts`) and stay off until the visitor turns them on, or
+  places the first satellite on the music planet.
+- **Scenes** are in `src/game/story/`, levels in `src/game/levels/<kit>.ts`. A level exports a
+  `Part`: `enter`, `leave` and a `demo` for looking at it. To add one, write the file, set
+  `level: true` in `data/game.yaml`, add its `card.<kit>.*` strings and the kit's real interface as
+  `public/assets/game/<kit>.webp`.
+- **Say what is true.** The calls shown at the bottom are real commands of the kit. No model runs
+  in the page, and the card at the end of a level says so.
+- **Looking around.** Keys `1` to `8` jump between scenes and levels, `C` hides the controls for a
+  clean recording, and `/play/#sheet` opens a level directly.
+- **Without WebGL 2 or scripts** the page shows the questions and answers as text.
+
+`pnpm test:game` plays the built site in a real browser: with a mouse, on a phone, with the
+keyboard only, with reduced motion, without WebGL and without scripts. It needs Chromium once
+(`pnpm exec playwright install chromium`). `--shots <folder>` keeps a picture of every step, and
+`--url <address>` plays a site that is already up.
+
+A kit that is not released yet is marked `unreleased: true`. Only the preview build shows it;
+`pnpm check:data --dist` fails when another build names it. The picture of its interface is not in
+this repository until the kit is released.
+
+```bash
+pnpm build && pnpm test:game     # the normal build
+pnpm build:preview               # the preview, in dist-preview/
+pnpm deploy:preview              # checks, builds, plays and uploads it (wrangler.preview.jsonc)
+```
+
+The preview is a Worker of its own on workers.dev, closed to search engines. It never touches
+universe.kition.ai.
+
 ## Agent replays
 
 A replay shows how an agent uses a kit: the kit commands in order, written as the KHP calls

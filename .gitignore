@@ -1,5 +1,8 @@
 node_modules/
 dist/
+dist-preview/
+# the interface of a kit that is not released yet; only the preview build shows it
+public/assets/game/music.webp
 .astro/
 .wrangler/
 .env
