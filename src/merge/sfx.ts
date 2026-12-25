@@ -50,6 +50,8 @@ export const sfx = {
   fall(sec = 3.8) { play((t) => { organ!.fall(t, sec); tone('sine', 88, 24, t, 0.4, 0.75, 3.8, 3.4); tone('sawtooth', 36, 150, t, 3.3, 0.11, 0.5, 0.4); hiss('lowpass', 120, 2600, 1.4, t, 3.4, 0.36, 0.35); }); },
   tube(sec: number) { play((t) => { organ!.stop(t); hiss('bandpass', 300, 2400, 0.7, t + sec * 0.3, sec * 0.6, 0.24, sec * 0.15); for (let i = 0; i < 9; i++) tone('sine', hz(step(i * 2)), hz(step(i * 2)), t + (sec * i) / 10, 0.02, 0.05, 1.2); }); },
   arrive() { play((t) => { tone('sine', 110, 34, t, 0.004, 0.7, 1.9, 1.1); hiss('lowpass', 4200, 90, 0.7, t, 0.004, 0.3, 1.8); }); },
+  /** the signal of a hidden planet: nearer is higher and louder */
+  ping(k: number) { play((t) => { tone('sine', 620 + 520 * k, 600 + 500 * k, t, 0.004, 0.02 + 0.10 * k, 0.5); if (k > 0.6) tone('sine', 1240 + 1040 * k, 1200 + 1000 * k, t + 0.09, 0.004, 0.05 * k, 0.4); }); },
   found() { play((t) => [4, 7, 9, 12].forEach((n, i) => { tone('sine', hz(step(n)), hz(step(n)), t + i * 0.09, 0.003, 0.13, 1.1); tone('sine', hz(step(n)) * 2.76, hz(step(n)) * 2.76, t + i * 0.09, 0.002, 0.025, 0.4); })); },
   over() { play((t) => { [7, 4, 2, 0].forEach((n, i) => tone('triangle', hz(step(n) - 12), hz(step(n) - 12.3), t + i * 0.17, 0.01, 0.16, 1.4)); tone('sine', 90, 30, t, 0.01, 0.6, 1.8, 1.4); }); },
 };

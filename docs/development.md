@@ -159,16 +159,24 @@ the hands and the moments in between, `text.ts` has every word.
 - **Fifteen kinds** (`KINDS`), each with its colours, its sizes and how `often` it comes; the numbers add
   up to 100. Five have a `law`, something the whole picture obeys: light and dark swapped, a mirror, a
   drawing, big squares, no colour. Laws are in `glsl/post.frag`.
-- **Every kit has its planet in every universe** (`kits` in `cosmos.ts`), round the way to the hole, each
-  time in another order. Nothing else is ever in their way: `cell()` drops a world whose orbit comes near one.
-- **Where each kit comes from** (`origins.ts`): beside its planet hangs a loose handful of stars. Where you
-  stop, they become a figure of the oldest thing people made for the same wish: a handprint for Board, a
+- **No two worlds are alike.** Every universe has eight grounds of its own (`wilds`), each in its own way out
+  of fourteen (`wild()` in `glsl/bake.frag`: cracked and hot, an eye, crystals, dunes, two faces, ink, lights
+  of somebody, a hollow shell), with its own colours, air, shine and ring. They are painted while you are in
+  the tunnel. Only now and then a world looks like one from home. Another way is one more branch there, and
+  `WAYS` in `cosmos.ts`.
+- **A kit's planet is rare** (`homeOf()`): one universe in nine hides one, never two, far off the way to the hole,
+  and nothing on it says whose it is. `onward()` decides how often the holes lead to such a universe: once near the end of the
+  first journey, then after four to ten universes, and never to a kit you have before you have them all.
+- **The signal** (`signal` in `trip.ts`) is all that gives it away: five bars and a sound, stronger when you
+  turn to it and come closer. It has to change in every direction you can look, or nobody can follow it.
+  The ship never goes there by itself.
+- **Where each kit comes from** (`origins.ts`): beside its planet hangs a loose handful of stars. When you
+  have found it, they become a figure of the oldest thing people made for the same wish: a handprint for Board, a
   clay tablet for Doc, an abacus for Sheet. A figure is a few lines on a field of 21 by 21, drawn by
   `fig.vert`; what it says is in `origins` in `text.ts`, and has to be true. The star chart keeps those you
-  have seen, and each leads to the page of its kit. A new kit needs a figure and its two lines in both
+  have found and the number of the universe, and each leads to the page of its kit. A new kit needs a figure and its two lines in both
   languages: `pnpm check:data` fails without them.
-- **Nobody has to steer.** Left alone, it stops at three planets, first of all at kits you have not met, and then
-  flies to the hole. Mouse, finger,
+- **Nobody has to steer.** Left alone, it looks at up to three worlds and then flies to the hole. Mouse, finger,
   arrows or WASD turn; holding a button, a finger or the space bar goes faster; a tap on something flies there.
 - **Clouds and galaxies** (`glsl/gas.frag`) are solid: you fly through them. They are painted with fewer
   pixels than the rest, four at most, the nearest first.
@@ -178,8 +186,8 @@ the hands and the moments in between, `text.ts` has every word.
 
 - **It is one place, seen by one eye** (`camera.ts`). In a game the eye is straight above the board, far
   enough away that the board looks flat. Before and after a game it goes round a universe
-  (`universe.ts`): on the title page every released kit in orbit round a black hole, or, for a dare,
-  the universe of whoever sent it; after a game, the worlds that were left on the board, each flying
+  (`universe.ts`): on the title page of the game every released kit in orbit round a black hole, on that of the
+  journey only worlds nobody knows, or, for a dare, the universe of whoever sent it; after a game, the worlds that were left on the board, each flying
   from its place to an orbit. In the middle is a black hole for those who made one, else the Sun, else
   an ember. Drag to turn, pinch or scroll to come closer, tap a world to go there.
 - **Light bends round the hole** on its real path (`glsl/back.frag`), so the sky and the worlds behind it
@@ -195,7 +203,8 @@ the hands and the moments in between, `text.ts` has every word.
   how much of the ground takes that colour, and `src/merge/icons/` has the kits' own icons. The sets
   take turns from game to game and from universe to universe, so two games show every released kit;
   the Sun is Kition. When a kit is released, add it to a set, with its icon and its line in both
-  languages: `pnpm check:data` fails until the worlds are exactly the kits in `data/universe.yaml`.
+  languages: `pnpm check:data` fails until the worlds are exactly the kits in `data/universe.yaml`. The build
+  rounds the numbers in the icons' paths (`shortIcon` in `scripts/short-glsl.mjs`); the files stay as they are.
 - **A dare** is a link, `?g=<seed>-<set>-<score>-<best>-<worlds>` in base 36 (`share.ts`): the same game,
   with a score to beat, and the worlds that were left, one character each (30 at most). There is no server, so nobody checks that score.
 - **Today's game** comes from the date on the player's own clock, one go a day.
@@ -209,17 +218,17 @@ the hands and the moments in between, `text.ts` has every word.
 - **Nothing is borrowed without saying so.** Planets, sky, black hole and sounds are made by our own
   code; the two public domain formulas name their authors where they are used.
 - **What the browser keeps** is in localStorage under `kition.merge.*`: the best score, the kits made,
-  the number of games, today's score, how far the first journey got, the figures seen, and the kinds
-  and the number of universes seen.
+  the number of games, today's score, how far the first journey got, the kits found and in which universe
+  (`homes`), how long ago the last one was, and the kinds and the number of universes seen.
 - **The music of the game** (`music.ts`) is our own piece for an organ, played by the browser's own sound
   engine: bars of five beats over eight chords, in another key in every universe. `sfx.swell()` says how
   full it is, from the largest world on the board. Bells and pops take their notes from the chord that
   sounds (`note()`).
 - **The music of the journey** (`song.ts`) is a recording, `data/universe.mp3`. The site may play it, but
   nobody may hand the file on by itself, so git ignores it: `public/assets/merge/music-license.txt` says
-  what it is, where to get it, and its checksum. It opens up on the way to the hole, jumps to where its
-  lowest notes come in when you fall, stops at the edge and begins again in the next universe; `FROM`,
-  `DROP` and `LAST` are those moments, in seconds of this recording. Without the file the organ plays there
+  what it is, where to get it, and its checksum. It is one piece for the whole journey: a hole only
+  makes it fuller and then a little softer, it never stops, jumps or begins again, and its end runs into its
+  beginning. Without the file the organ plays there
   too, by the flight and by the law of the universe: backwards, folded, unfinished.
   `pnpm check:data --dist` fails for any other recording, and `pnpm deploy` for our site when it is missing.
 - `public/assets/merge/og.jpg` and `og-explore.jpg` are the pictures for links, screenshots at 1200 by 630.

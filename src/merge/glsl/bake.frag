@@ -1,5 +1,5 @@
 // Paints one world as a map (longitude across, latitude up). Colour as a square root, height in alpha.
-in vec2 u; out vec4 o; uniform int t;
+in vec2 u; out vec4 o; uniform int t, way; uniform float sd; uniform vec3 ca, cb, cc, cg;
 float crater(vec3 p, float s, float dens) { // bowls with a bright rim, at one size
   vec3 q = p * s, id = floor(q); float h = 0.;
   for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
@@ -8,9 +8,36 @@ float crater(vec3 p, float s, float dens) { // bowls with a bright rim, at one s
   } return h;
 }
 float ridge(vec3 p, int n) { return 1. - abs(fbm(p, n) * 2. - 1.); }
+vec3 cells(vec3 p) { // how far to the nearest point, how much farther to the next one, and a number for the cell
+  vec3 i = floor(p); float a = 9., b = 9., k = 0.; for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) { vec3 c = i + vec3(x, y, z), d = c + vec3(h13(c), h13(c + 7.), h13(c + 13.)) - p; float l = dot(d, d); if (l < a) { b = a; a = l; k = h13(c + 3.); } else b = min(b, l); } return vec3(sqrt(a), sqrt(b) - sqrt(a), k);
+}
+vec3 some(float k) { return normalize(vec3(h13(vec3(sd, k, 1.)), h13(vec3(sd, k, 2.)), h13(vec3(sd, k, 3.))) - .5); }
+// A world nobody has seen: fourteen ways to make ground, with three colours. A height under .2 is where it glows, or where it is open.
+void wild(vec3 p, out vec3 c, out float h) {
+  vec3 s = vec3(sd, sd * 1.7, -sd), v; float r = h13(s), f = fbm(p * 2.2 + s, 6), w = fbm(p * 1.3 + s.zxy, 4), k; h = .4 + .45 * f; c = mix(ca, cb, smoothstep(.3, .7, f));
+  if (way == 0) { v = cells(p * (2. + 2.5 * r) + f * .7 + s); k = smoothstep(.10, .02, v.y); c *= .6 + .9 * v.z; h = mix(h, .04, k); c = mix(c, cg, k); } // cracked, and hot under it
+  else if (way == 1) { // bands and storms
+    k = fbm(vec3(p.x * 2., p.y * 14., p.z * 2.) + w * 2.5 + s, 5); c = mix(ca, cb, smoothstep(-.5, .6, sin(p.y * (9. + 18. * r) + w * 6.) + k - .5)); c = mix(c, cc, smoothstep(.56, .74, k)); h = .45 + .08 * k;
+    for (float i = 0.; i < 4.; i++) { vec3 d = some(i); d.y *= .5; d = normalize(d); float z = .10 + .22 * h13(vec3(sd, i, 9.)), a = length((p - d) * vec3(1., 1.8, 1.)) / z; c = mix(c, mix(cc, ca, .5 + .5 * sin(a * 9. + f * 14.)), smoothstep(1.1, .85, a)); }
+  } else if (way == 2) { // an eye that always looks at its sun
+    vec3 d = some(1.), y = normalize(cross(d, vec3(.3, 1., .2))); float a = acos(clamp(dot(p, d), -1., 1.)) + (f - .5) * .16, an = atan(dot(p, y), dot(p, cross(d, y))), z = .22 + .2 * r; k = vn(vec3(cos(an) * 14., sin(an) * 14., a * 2.)); c = mix(vec3(.80, .82, .84), cb, .25 * f + smoothstep(.6, .75, fbm(p * 5. + s, 5)) * .5); c = mix(c, mix(cb, cc, k) * (.5 + k), smoothstep(z * 2.9, z * 2.7, a)); c = mix(c, ca * .12, smoothstep(z * 1.12, z, a)); c = mix(c, cg, smoothstep(.05, .0, abs(a - z * 1.12)) * .8); h = .45 + .3 * k * step(a, z * 2.8);
+  } else if (way == 3) { // seas and lands, in colours of its own
+    k = fbm(p * 1.6 + w * 1.4 + s, 8); float l = smoothstep(.50, .512, k + (r - .5) * .12), m = smoothstep(.5, .68, k); c = mix(ca * mix(.35, 1., smoothstep(.36, .5, k)), mix(cb, cc, m), l); h = l > .5 ? .42 + .5 * m : .3; float q = fbm(p * 2.4 + fbm(p * 3. - s, 5) * 2.4 + 5., 7); c = mix(c, vec3(.88), smoothstep(.54, .72, q) * .85);
+  } else if (way == 4) { v = cells(p * (3. + 5. * r) + s); c = mix(mix(ca, cb, v.z), cc, step(.82, v.z)) * (.55 + .7 * v.y + .3 * f); h = .32 + .5 * v.z - .10 * smoothstep(.07, .0, v.y) + .1; } // crystals
+  else if (way == 5) { k = 1. - abs(sin(p.y * 17. + p.x * 7. + w * 21.)); c = mix(ca, cb, k); c = mix(c, cc, smoothstep(.5, .72, fbm(p * 1.2 - s, 5)) * .8) * (.7 + .5 * f); h = .32 + .4 * k * k; } // dunes
+  else if (way == 6) { k = smoothstep(-.05, .05, dot(p, some(2.)) + (fbm(p * 2.6 + s, 7) - .5) * .8); c = mix(ca * (.15 + .4 * f), mix(cb, cc, f), k); h = .35 + .4 * f + crater(p, 4., .5) * .1; } // two faces
+  else if (way == 7) { v = cells(p * 5. + s); vec3 q = cells(p * 17. + s); k = smoothstep(.44, .58, w + r * .1); float g = max(smoothstep(.05, .01, v.y), max(smoothstep(.07, .02, q.y) * .7, smoothstep(.16, .06, q.x)) * step(.35, v.z)) * k; c = mix(ca * .5, cb * .5, f) * (.7 + .5 * v.z * k); h = mix(.45 + .2 * q.z * k, .04, step(.4, g)); c = mix(c, cg, g); } // somebody lives there
+  else if (way == 8) { k = 0.; for (float i = 0.; i < 5.; i++) { float a = acos(clamp(dot(p, some(i + 4.)), -1., 1.)), z = 2. + 5. * h13(vec3(sd, i, 4.)); k += sin(a * z * 9. + f) * exp(-a * z * .8); } c = mix(c, cc, smoothstep(.05, .6, k)); c *= 1. - .5 * smoothstep(.05, .6, -k); h = .5 + .3 * k; } // rings of old blows
+  else if (way == 9) { float a = fbm(p * 1.4 + s, 5), b = fbm(p * 1.5 + a * 4. + s, 5); k = fbm(p * 1.1 + b * 4.5, 6); c = mix(ca, cb, smoothstep(.34, .62, k)); c = mix(c, cc, smoothstep(.52, .68, b)); c *= .5 + a; h = .42 + .1 * k; } // ink in water
+  else if (way == 10) { c = mix(vec3(.74, .78, .82), cb, .16 + .3 * smoothstep(.45, .7, f)); h = .7; for (float i = 0.; i < 14.; i++) { k = smoothstep(.016, .003, abs(dot(p, some(i + 20.)) + (fbm(p * 2.5 + i, 4) - .5) * .5 + .3 * sin(i * 9.))); c = mix(c, i < 9. ? ca : cc, k * .85); h -= .16 * k; } h = max(h, .3); } // ice, full of cracks
+  else if (way == 11) { k = fbm(p * 1.9 + s, 6); float q = smoothstep(.495, .47, k + .04 * r); c = mix(c, cc, smoothstep(.56, .50, k) * .7); h = mix(.45 + .45 * f, .02, q); } // a shell, open
+  else if (way == 12) { v = cells(p * 8. + s); k = max(smoothstep(.24, .08, v.x) * step(.45, v.z), smoothstep(.91, .97, ridge(p * 2. + s, 5))); c = mix(ca * .25, cb * .3, f); h = mix(.45 + .2 * f, .04, k); c = mix(c, cg, k); } // it glows in the dark
+  else { k = fbm(p * 1.7 + s, 5) * 13.; float q = floor(k); c = mix(mix(ca, cb, h13(vec3(q, sd, 1.))), cc, step(.68, h13(vec3(q, sd, 2.)))) * (.65 + .5 * fract(k)); h = .3 + .55 * fract(q * .37); } // terraces
+}
 void main() {
   float lo = u.x * 2. * PI - PI, la = (u.y - .5) * PI; vec3 p = vec3(cos(la) * cos(lo), sin(la), cos(la) * sin(lo)), c; float h = .5;
-  if (t == 0) { // a stone
+  if (t > 11) wild(p, c, h);
+  else if (t == 0) { // a stone
     float f = fbm(p * 2.6, 6), k = crater(p, 2.2, .7) * .5 + crater(p, 5., .6) * .25; h = f * .9 + k * .35; c = mix(vec3(.035, .028, .03), vec3(.17, .13, .125), f * f * 1.7); float hot = smoothstep(.90, .985, ridge(p * 2.4 + 6., 4)); c = mix(c, vec3(1., .30, .03), hot); h -= hot * .25;
   } else if (t == 1) { // the Moon
     float f = fbm(p * 2., 6), m = smoothstep(.47, .58, fbm(p * 1.35 + 3.1, 5)), k = crater(p, 3., .5) + crater(p, 7., .6) * .6 + crater(p, 15., .6) * .35 + crater(p, 32., .5) * .2;

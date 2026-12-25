@@ -16,10 +16,10 @@ import tubeF from './glsl/tube.frag?raw';
 import flowV from './glsl/flow.vert?raw';
 import figV from './glsl/fig.vert?raw';
 import { ALL, icons, light as light_, type KitWorld } from './kits';
-import { LAWS, type Gas, type Kind } from './cosmos';
+import { LAWS, WILDS, type Gas, type Kind, type Wild } from './cosmos';
 
 /** x, y, r in the world; tier (+100 not met yet, +300 a shock wave); angle, own turn, glow (below 0: danger), how solid */
-export interface Item { x: number; y: number; z?: number; r: number; t: number; a?: number; spin?: number; glow?: number; alpha?: number; kit?: KitWorld; /** colour, and how much of it, of a world that is no kit */ hue?: string; dye?: number; near?: { x: number; y: number; r: number }[]; /** where its light comes from */ light?: V3; /** x, y and r are pixels of the window */ flat?: boolean; /** behind the hole: drawn with it, along bent light */ far?: boolean }
+export interface Item { x: number; y: number; z?: number; r: number; t: number; a?: number; spin?: number; glow?: number; alpha?: number; kit?: KitWorld; /** colour, and how much of it, of a world that is no kit */ hue?: string; dye?: number; /** ground made for its universe */ wild?: Wild; near?: { x: number; y: number; r: number }[]; /** where its light comes from */ light?: V3; /** x, y and r are pixels of the window */ flat?: boolean; /** behind the hole: drawn with it, along bent light */ far?: boolean }
 export interface Trail { a: number; ph: number; span: number; k: number; hue: number[]; wide: number; lean: [number, number] }
 export interface View { eye: V3; turn: number[]; /** middle of the picture and focal length, in pixels of the window */ cx: number; cy: number; f: number }
 /** What only the flight has: gas, stars that pass, its law, the figures of stars, and the way between two universes. */
@@ -34,7 +34,7 @@ const known = new Map<string, number[]>(), light = (h: string) => { let c = know
 const rnd = (s: number) => () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 
 export class Draw {
-  g: Gl; dpr: number; private body: Prog; private back: Prog; private dot: Prog; private star: Prog; private trail: Prog; private dust: Prog; private maps: WebGLTexture; private sky!: WebGLTexture; private marks: WebGLTexture; private va; private da; private sa; private ta; private ua;
+  g: Gl; dpr: number; private body: Prog; private back: Prog; private dot: Prog; private star: Prog; private trail: Prog; private dust: Prog; private maps: WebGLTexture; private bake: Prog; private sky!: WebGLTexture; private marks: WebGLTexture; private va; private da; private sa; private ta; private ua;
   private data = new Float32Array(MAX * F); private dots = new Float32Array(DOTS * 9); private live = 0; private at = 0; private todo: (() => void)[] = []; private gas: Prog; private tube: Prog; private flow: Prog; private fig: Prog; private ga; private lumps: WebGLTexture; private paper: WebGLFramebuffer; private wide_: number; private fa;
   constructor(public canvas: HTMLCanvasElement) {
     this.g = new Gl(canvas); this.g.samples = 0; this.dpr = Math.min(devicePixelRatio || 1, 2); const { gl } = this.g, glow = 'in vec4 k; out vec4 o; void main() { float d = length(gl_PointCoord - .5) * 2.; o = vec4(k.rgb * (smoothstep(1., .0, d) * .5 + smoothstep(.4, .1, d)), 0.); }';
@@ -55,14 +55,18 @@ export class Draw {
     this.marks = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, this.marks); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     void icons().then((c) => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.marks); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); tex(gl.TEXTURE_2D, [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]); gl.activeTexture(gl.TEXTURE0); });
     // the maps and the sky are painted once, one a frame, so the page answers while it happens
-    const p = this.g.program(TRI, bake), pg = this.g.program(TRI, grain), f = (this.paper = gl.createFramebuffer()!), wide = 1024, S = (this.wide_ = Math.min(innerWidth, innerHeight) < 600 ? 768 : 1024); this.maps = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.RGBA8, wide, wide / 2, 12);
+    this.bake = this.g.program(TRI, bake); const pg = this.g.program(TRI, grain), f = (this.paper = gl.createFramebuffer()!), wide = 1024, S = (this.wide_ = Math.min(innerWidth, innerHeight) < 600 ? 768 : 1024); this.maps = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, 11, gl.RGBA8, wide, wide / 2, 12 + WILDS);
     tex(gl.TEXTURE_2D_ARRAY, [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]);
     this.sky = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_CUBE_MAP, this.sky); gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, this.g.half ? gl.RGBA16F : gl.RGBA8, S, S); tex(gl.TEXTURE_CUBE_MAP, [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]);
     this.paint(HOME);
     this.lumps = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_3D, this.lumps); gl.texStorage3D(gl.TEXTURE_3D, 1, gl.RGBA8, GRAIN, GRAIN, GRAIN); tex(gl.TEXTURE_3D, [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT], [gl.TEXTURE_WRAP_R, gl.REPEAT]]);
     for (let i = 0; i < 4; i++) this.todo.push(() => { gl.bindTexture(gl.TEXTURE_3D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, GRAIN, GRAIN); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.useProgram(pg.p); for (let j = (i * GRAIN) / 4; j < ((i + 1) * GRAIN) / 4; j++) { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, this.lumps, 0, j); gl.uniform1f(pg.u.slice, (j + 0.5) / GRAIN); this.g.tri(); } });
-    for (let i = 0; i < 12; i++) this.todo.push(() => { gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, this.maps, 0, i); gl.viewport(0, 0, wide, wide / 2); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.useProgram(p.p); gl.uniform1i(p.u.t, i); this.g.tri(); if (i === 11) { gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } });
+    for (let i = 0; i < 12; i++) this.map(i); this.mip();
   }
+  private map(i: number, w?: Wild) { this.todo.push(() => { const { gl } = this.g, { p, u } = this.bake; gl.bindTexture(gl.TEXTURE_2D_ARRAY, null); gl.bindFramebuffer(gl.FRAMEBUFFER, this.paper); gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, this.maps, 0, i); gl.viewport(0, 0, 1024, 512); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.useProgram(p); gl.uniform1i(u.t, i); if (w) { gl.uniform1i(u.way, w.way); gl.uniform1f(u.sd, w.seed); ['ca', 'cb', 'cc', 'cg'].forEach((k, j) => gl.uniform3fv(u[k], light(w.ink[j]))); } this.g.tri(); }); }
+  private mip() { this.todo.push(() => { const { gl } = this.g; gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.maps); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
+  /** Paints the ground of a universe, one world a picture. */
+  worlds(L: Wild[]) { L.forEach((w, i) => this.map(12 + i, w)); if (L.length) this.mip(); }
   /** Every kind of texture has its own unit, always. */
   private units({ p, u }: Prog) { const { gl } = this.g; gl.useProgram(p); gl.uniform1i(u.G, 0); gl.uniform1i(u.I, 1); gl.uniform1i(u.S, 2); gl.uniform1i(u.Q, 3); }
   /** Paints another sky, a quarter of a side at a time; `prepare` does the work. */
@@ -81,6 +85,7 @@ export class Draw {
   }
   private pack(q: Item, h: number, D: number, d: Float32Array, o: number) {
     const L = q.light ?? (q.t % 100 === 10 ? [1, 1, 1] : [-0.47, 0.6, 0.647]); d.fill(0, o, o + F); d.set(q.flat ? [q.x * D, h - q.y * D, q.r * D, q.t + 1000] : [q.x, q.y, q.r, q.t], o); d.set([q.a ?? 0, q.spin ?? 0, q.glow ?? 0, q.alpha ?? 1, q.z ?? 0, L[0], L[1], L[2]], o + 4); q.near?.forEach((k, j) => { d[o + 12 + j * 4] = (k.x - q.x) / q.r; d[o + 13 + j * 4] = (k.y - q.y) / q.r; d[o + 14 + j * 4] = k.r / q.r; });
+    const w = q.wild; if (w) { const glow = light(w.ink[3]), air = light(w.ink[2]); for (let j = 0; j < 3; j++) { d[o + 12 + j] = (air[j] * 0.7 + glow[j] * 0.3) * w.air; d[o + 16 + j] = glow[j] * 2.4; } d.set([...w.ring, +w.hollow], o + 20); d.set([w.shine, w.day, w.lean], o + 24); }
     const c = q.kit ? light(q.kit.hue) : q.hue ? light(q.hue) : [0, 0, 0]; d[o + 15] = c[0]; d[o + 19] = c[1]; d[o + 23] = c[2]; d[o + 27] = q.kit ? ALL.indexOf(q.kit.id) + q.kit.dye * 0.99 : q.hue ? 16 + (q.dye ?? 0.5) * 0.99 : -1;
   }
   /** One picture: of the window, or, for a result to keep, of a size of its own. */

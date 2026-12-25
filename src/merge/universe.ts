@@ -1,10 +1,11 @@
 // What a game leaves behind: its worlds in orbit, small ones round big ones, and in the middle a black
 // hole, the Sun, or an ember that is still waiting to become one.
+import type { Wild } from './cosmos';
 import type { KitWorld } from './kits';
 import { RADII, SUN } from './world';
 import { N, U, W, type V3 } from './camera';
 
-export interface Seed { t: number; kit?: KitWorld; /** where it was on the board */ x?: number; y?: number; r?: number; a?: number; spin?: number }
+export interface Seed { t: number; kit?: KitWorld; /** ground of its own, and in which place it is painted */ wild?: Wild; map?: number; /** where it was on the board */ x?: number; y?: number; r?: number; a?: number; spin?: number }
 export interface Orb { t: number; kit?: KitWorld; r: number; a: number; ph: number; w: number; lean: [number, number]; host: number; from: Seed; order: number }
 export type Middle = 'ember' | 'sun' | 'hole';
 /** the ring of Saturn needs room too */

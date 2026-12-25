@@ -36,12 +36,26 @@ export const EMPTY: Kind = { id: 'empty', often: 0, band: ['#000000', '#000000',
 const stir = (h: number) => { h = Math.imul(h ^ (h >>> 16), 0x7a35b2d9); h = Math.imul(h ^ (h >>> 13), 0x5d8f4e6b); return (h ^ (h >>> 15)) >>> 0; };
 const roll = (...of: number[]) => { let h = 0x3c91a7e5; for (const n of of) h = stir(h + (n | 0)); return () => { h = (h + 0x6d2b79f5) | 0; return stir(h) / 4294967296; }; };
 export const kindOf = (n: number): Kind => { if (n < 1) return EMPTY; let x = roll(n, 1)() * 100; return KINDS.find((k) => (x -= k.often) < 0) ?? KINDS[0]; };
-/** Any universe, or, when asked, one of a kind. */
-export function some(rnd: () => number, kind?: string): number { let n = 2; for (let i = 0; i < 4000; i++) { n = 2 + Math.floor(rnd() * (LAST - 1)); if (!kind || kindOf(n).id === kind) break; } return n; }
+/** The kit whose planet is hidden in a universe: in most there is none. Not where half of the picture is missing, nor where all is dark. */
+export const homeOf = (n: number): string => { const r = roll(n, 4); return n < 1 || r() > 0.12 || ['fold', 'last'].includes(kindOf(n).id) ? '' : WORLDS[Math.floor(r() * WORLDS.length)].kit.id; };
+/** Any universe, or, when asked, one of a kind, or one that will do. */
+export function some(rnd: () => number, kind?: string, ok?: (n: number) => boolean): number { let n = 2; for (let i = 0; i < 4000; i++) { n = 2 + Math.floor(rnd() * (LAST - 1)); if ((!kind || kindOf(n).id === kind) && (!ok || ok(n))) break; } return n; }
 /** The first journey goes through these, and ends where there is nothing yet. */
 export const PATH = ['sea', 'giant', 'draft', 'negative', 'fold', 'empty'];
+/** Where the next hole leads: first the story of PATH, then anywhere, first of all to kinds nobody has seen. Hidden planets are rare: one near
+ *  the end of the story, then never within three universes, and at the latest in the tenth; none twice before all are found. `q` moves on. */
+export function onward(q: { path: number; dry: number }, found: Record<string, number>, seen: Set<string>, rnd = Math.random): number {
+  const i = q.path, first = i < PATH.length, dry = ++q.dry, all = Object.keys(found).length >= WORLDS.length, hides = first ? i === 3 : dry > 3 && (dry > 9 || rnd() < 0.25), ok = (n: number) => { const id = homeOf(n); return hides ? !!id && (all || !found[id]) : !id; }, fresh = KINDS.filter((k) => !seen.has(k.id));
+  if (hides) q.dry = 0; if (first) { q.path++; return PATH[i] === 'empty' ? 0 : some(rnd, PATH[i], ok); } return some(rnd, !hides && fresh.length && rnd() < 0.6 ? fresh[Math.floor(rnd() * fresh.length)].id : undefined, ok);
+}
 export const parse = (s: string | null) => (/^[1-9]\d{0,6}$/.test(s ?? '') ? Number(s) : 0);
 
+/** Ground made for one universe: which way, from what number, in which colours (dark, middle, light, glow), and then: how thick its air is,
+ *  how it shines, how much it glows by day, whether it is hollow, how it leans, and its ring, from where and how wide. */
+export interface Wild { way: number; seed: number; ink: string[]; air: number; shine: number; day: number; hollow: boolean; lean: number; ring: [number, number] }
+/** How many of them a universe has, and in how many ways the shader can make one (wild() in bake.frag). */
+export const WILDS = 8, WAYS = 14;
+const INKS = '1a10265a2f7ae7a6ffff5ad0 0d1b2a1f6f78c9f7e83dffd0 2b0f0aa33a12ffd08aff6a1a 14110f4a4540d8d0c4ffb347 0b2b143f8f3ae6f2a0b8ff3a 3b0a2ac2255cffd6e0ff3b6b 1010383b5bdbdbe4ff6aa8ff 3a2a05c99a1efff3bfffe14a 0a0a0c23242a8a8f98ff2a2a 20303a8fb8c4ffffff7fe8ff 3d1f10b5764af3dcc0ff9a4a 06222a0e7c86ff8a5cffd166 2a08457b1fa2ffb300ffe082 08310fc62828fdf0d5ff5252 1d2b1f7d8f69e9edc9d4ff8a 4a0d0d8d6e6390e0ef48cae4'.split(' ').map((s) => s.match(/.{6}/g)!.map((h) => `#${h}`));
 /** A world on its way round a point; `sun` is where its light comes from, when it has one of its own. */
 export interface Thing { c: V3; a: number; ph: number; w: number; tilt: number; r: number; t: number; hue: string; dye: number; sun?: V3; spin: number; lean: number; kit?: KitWorld }
 /** The planet of a kit. */
@@ -51,37 +65,39 @@ const CELL = 30, SEEN = 3;
 const unit = (v: V3): V3 => { const l = Math.hypot(...v) || 1; return v.map((q) => q / l) as V3; }, away = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 export class Cosmos {
-  n: number; kind: Kind; /** the planets of all the kits, in the order you pass them */ kits: Home[] = []; hole: { p: V3; r: number; n: V3 }; day: V3; seed: number; private port: Thing[] = []; private gases: Gas[] = []; private cells = new Map<string, { L: Thing[]; g: Gas | null }>(); private last = ''; private seen: Thing[] = []; private fog: Gas[] = [];
+  n: number; kind: Kind; /** the one planet of a kit, if there is one */ home: Home | null = null; /** the grounds of this universe; a world has the one of its `t` less 12 */ wilds: Wild[] = []; hole: { p: V3; r: number; n: V3 }; day: V3; seed: number; private port: Thing[] = []; private gases: Gas[] = []; private cells = new Map<string, { L: Thing[]; g: Gas | null }>(); private last = ''; private seen: Thing[] = []; private fog: Gas[] = [];
   constructor(n: number) {
     this.n = n; const k = (this.kind = kindOf(n)), r = roll(n, 3), side = r() < 0.5 ? -1 : 1, up = r() < 0.5 ? -1 : 1; this.seed = stir(n) % 997;
-    // you come out near something large with the light behind it; the kits are along the way, the hole is far ahead
+    // you come out near something large with the light behind it; the hole is far ahead; if a kit has its planet here, it is far off the way
     this.day = unit([-side * 0.75, 0.28 * up, -0.62 + r() * 0.5]); this.hole = { p: [side * (18 + r() * 22), up * (6 + r() * 10), -150 - r() * 25], r: 1.15, n: unit([(r() - 0.5) * 0.7, 1, (r() - 0.2) * 0.5]) };
-    if (n < 1) return; const t = k.maps[Math.floor(r() * k.maps.length)], R = Math.min(k.big, 2.2) * (2.6 + r() * 1.1), at: V3 = [side * (R + 3.2), -up * (R * 0.35), -17 - R]; this.port.push(this.world(r, at, R, t === 0 || t === 10 ? 2 : t));
+    if (n < 1) return; const g = roll(n, 5), mixed = <X>(L: X[]) => L.map((x) => ({ x, o: g() })).sort((a, b) => a.o - b.o).map((q) => q.x), ways = mixed([...Array(WAYS).keys()]).sort((a, b) => ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(b) - ({ forge: [0, 11, 12], broken: [11, 8, 0], crowd: [7, 13, 4] }[k.id] ?? []).indexOf(a)), inks = mixed(INKS);
+    this.wilds = ways.slice(0, WILDS).map((way, i) => { const [a, b, c, d] = inks[i], ring = k.id === 'ring' || g() < 0.24; return { way, seed: 1 + g() * 60, ink: [...(g() < 0.3 ? [c, b, a] : g() < 0.4 ? [b, a, c] : [a, b, c]), d], air: g() < 0.35 ? 0 : 0.3 + g() * 1.1, shine: [3, 4, 9, 10].includes(way) ? 0.2 + g() * 0.7 : g() * 0.15, day: way === 0 || way === 11 ? 1 : 0.12, hollow: way === 11, lean: (g() - 0.5) * 2.4, ring: ring ? [1.25 + g() * 0.6, 0.06 + g() ** 2 * 1.3] : [0, 0] }; });
+    const t = k.maps[Math.floor(r() * k.maps.length)], R = Math.min(k.big, 2.2) * (2.6 + r() * 1.1), at: V3 = [side * (R + 3.2), -up * (R * 0.35), -17 - R]; this.port.push(this.world(r, at, R, k.id === 'last' ? t || 2 : 12));
     for (let i = 0; i < 2; i++) this.port.push({ ...this.world(r, at, 0.24 + r() * 0.3, 1), a: R * (1.7 + i * 0.6), ph: 2.2 + i * 2.5, w: 0.05 / (i + 1), tilt: 0.3 });
     if (k.id === 'last') { this.port.push(this.sun(r, [-side * 9, up * 2, -44], 2.2, '#ff7a4a')); this.port[0].sun = [-side * 9, up * 2, -44]; }
-    { // every kit has its planet here, round the way to the hole, each time in another order
-      const q = roll(n, 4), H = this.hole.p, a0 = q() * 6.28, L = WORLDS.map((w) => ({ ...w, o: q() })).sort((a, b) => a.o - b.o); L.forEach(({ kit, t }, i) => {
-        const size = (1.2 + q() ** 2 * 1.1) * Math.min(1.5, Math.max(0.9, k.big)), u = 0.17 + (0.62 * (i + 0.5)) / L.length; let c: V3 = [0, 0, 0]; for (let j = 0; j < 60; j++) { const a = a0 + i * 2.4 + (q() - 0.5) * 1.2, far = size + 5 + q() * 12 + j * 0.25; c = [H[0] * u + Math.cos(a) * far, H[1] * u + Math.sin(a) * far * 0.7, H[2] * u + (q() - 0.5) * 6]; if (this.port.every((o) => away(o.c, c) > o.a + o.r + size + 2) && this.kits.every((o) => away(o.c, c) > (o.r + size) * 1.8 + 2)) break; }
-        this.kits.push({ ...this.world(q, c, size, t), kit, lean: (q() - 0.5) * 0.5 }); });
+    const id = homeOf(n); if (id) { // far from the way to the hole, so that somebody has to look for it
+      const q = roll(n, 6), { kit, t } = WORLDS.find((w) => w.kit.id === id)!; let c: V3 = [0, 0, 0]; for (let j = 0; j < 200; j++) { const th = 0.85 + q() * 1.35, a = (q() < 0.5 ? 0 : Math.PI) + (q() - 0.5) * 2.2 /* never straight above */, d = 170 + q() * 90; c = [Math.sin(th) * Math.cos(a) * d, Math.sin(th) * Math.sin(a) * d * 0.55, -Math.cos(th) * d]; if ([-0.2, 0, 0.3, 0.6, 1].every((u) => away(c, this.hole.p.map((x) => x * u) as V3) > 74)) break; } this.home = { ...this.world(q, c, 2.1 + q() * 0.6, t), hue: kit.hue, dye: kit.dye, kit };
     }
     if (k.gas.length) this.gases.push({ p: [side * 8, up * 4, -92], r: 30, galaxy: false, hue: k.gas[0], seed: r() * 9, n: unit([r() - 0.5, 1, r() - 0.5]), k: 1 }); if (k.stars > 0.1) this.gases.push({ p: [-side * (110 + r() * 30), up * (35 + r() * 25), -190], r: 62, galaxy: true, hue: k.gas[1] ?? k.gas[0] ?? [k.band[2], k.band[1]], seed: r() * 9, n: unit([side * 0.45, 0.75, 0.62]), k: 1 });
   }
   private world(r: () => number, c: V3, size: number, t: number): Thing { const { worlds, id } = this.kind; return { c, a: 0, ph: 0, w: 0, tilt: 0, r: size, t, hue: worlds[Math.floor(r() * worlds.length)], dye: id === 'crowd' || id === 'pixel' || id === 'candy' ? 0.9 : 0.35 + r() * 0.55, spin: r() * 6.28, lean: (r() - 0.5) * 1.1 }; }
+  /** What a planet is made of: mostly ground of this universe, now and then one that looks like home. */
+  private ground(r: () => number): number { const { maps } = this.kind, t = maps[Math.floor(r() * maps.length)]; return r() < 0.85 || t === 10 ? 12 + Math.floor(r() * WILDS) : t; }
   private sun(r: () => number, c: V3, size: number, hue?: string): Thing { return { ...this.world(r, c, size, 10), hue: hue ?? ['#ffffff', '#ffd9a8', '#a8d0ff', '#ff9a6a', '#ffffff'][Math.floor(r() * 5)], dye: 0 }; }
   /** What is in one box of space; nothing in it ever comes near the planet of a kit or the hole. */
   private cell(x: number, y: number, z: number) {
-    const key = `${x},${y},${z}`, had = this.cells.get(key); if (had) return had; const { kind: k, n } = this, r = roll(n, x, y, z), c: V3 = [(x + 0.2 + r() * 0.6) * CELL, (y + 0.2 + r() * 0.6) * CELL, (z + 0.2 + r() * 0.6) * CELL], L: Thing[] = [], map = () => k.maps[Math.floor(r() * k.maps.length)];
+    const key = `${x},${y},${z}`, had = this.cells.get(key); if (had) return had; const { kind: k, n } = this, r = roll(n, x, y, z), c: V3 = [(x + 0.2 + r() * 0.6) * CELL, (y + 0.2 + r() * 0.6) * CELL, (z + 0.2 + r() * 0.6) * CELL], L: Thing[] = [];
     const clear = away(c, this.hole.p) > 40 && away(c, [0, 0, 10]) > 26 && away(c, [0, 0, -18]) > 20;
     if (clear && r() < 0.36 * Math.min(k.many, 2.4)) {
       const what = r(), more = Math.max(1, k.many / 2.4); if (k.id === 'broken' ? what < 0.75 : what < 0.13) { for (let i = 0, m = 9 + r() * 9; i < m; i++) L.push({ ...this.world(r, c, 0.07 + r() ** 3 * 1.1, 0), a: 1 + r() * 6, ph: r() * 6.28, w: 0.03, tilt: r() - 0.5, dye: 0.4 }); if (r() < 0.6) L.push(this.world(r, c, 1.1 + r(), 2)); }
-      else if (what < 0.72) { const R = (0.9 + r() * 1.3) * Math.min(k.big, 1.7), m = (1 + Math.floor(r() * 3)) * more; L.push(this.sun(r, c, R)); if (what > 0.62) L.push({ ...this.sun(r, c, R * 0.7), a: R * 2.6, ph: 0, w: 0.12 }); for (let i = 0; i < m; i++) L.push({ ...this.world(r, c, (0.28 + r() * 0.75) * k.big, map()), a: R * 2.4 + (i + 1) * (2.1 + r()) * Math.max(1, k.big * 0.7) / more, ph: r() * 6.28, w: 0.05 / (i + 1), tilt: (r() - 0.5) * 0.7, sun: c }); }
-      else { const t = map(), R = (0.9 + r() * 1.2) * k.big; L.push(this.world(r, c, R, t === 10 ? 9 : t)); for (let i = 0, m = r() * 4; i < m; i++) L.push({ ...this.world(r, c, (0.12 + r() * 0.24) * k.big, 1), a: R * (1.9 + i * 0.55), ph: r() * 6.28, w: 0.09 / (i + 1), tilt: (r() - 0.5) * 0.6 }); }
+      else if (what < 0.72) { const R = (0.9 + r() * 1.3) * Math.min(k.big, 1.7), m = (1 + Math.floor(r() * 3)) * more; L.push(this.sun(r, c, R)); if (what > 0.62) L.push({ ...this.sun(r, c, R * 0.7), a: R * 2.6, ph: 0, w: 0.12 }); let a = R * 2.2, t = this.ground(r); for (let i = 0; i < m; i++) { const z = (0.16 + r() ** 2.2 * 1.7) * k.big; a += z * 1.7 + 0.6 + (r() * 1.6) / more; L.push({ ...this.world(r, c, z, t), a, ph: r() * 6.28, w: 0.05 / (i + 1), tilt: (r() - 0.5) * 0.7, sun: c }); a += z * 1.7; /* never two alike side by side */ t = t > 11 ? 12 + ((t - 11 + Math.floor(r() * (WILDS - 2))) % WILDS) : this.ground(r); } }
+      else { const R = (0.6 + r() ** 1.7 * 2.9) * Math.min(k.big, 2); L.push(this.world(r, c, R, this.ground(r))); for (let i = 0, m = r() * 4; i < m; i++) L.push({ ...this.world(r, c, (0.12 + r() * 0.24) * k.big, r() < 0.5 ? 1 : this.ground(r)), a: R * (2 + i * 0.6), ph: r() * 6.28, w: 0.09 / (i + 1), tilt: (r() - 0.5) * 0.6 }); }
     }
-    const g = k.gas.length && ((x % 4) + 4) % 4 === 1 && ((y % 3) + 3) % 3 === 1 && ((z % 4) + 4) % 4 === 1 && away(c, this.hole.p) > 85 ? { p: c, r: 22 + r() * 18, galaxy: r() < 0.3, hue: k.gas[Math.floor(r() * k.gas.length)], seed: r() * 9, n: unit([r() - 0.5, r() + 0.2, r() - 0.5]), k: 1 } : null; const free = (o: Thing) => this.kits.every((h) => Math.abs(away(o.c, h.c) - o.a) > o.r + h.r * 1.8 + 1.5) && Math.abs(away(o.c, this.hole.p) - o.a) > o.r + 16, made = { L: L.filter(free), g }; if (this.cells.size > 1500) this.cells.clear(); this.cells.set(key, made); return made;
+    const g = k.gas.length && ((x % 4) + 4) % 4 === 1 && ((y % 3) + 3) % 3 === 1 && ((z % 4) + 4) % 4 === 1 && away(c, this.hole.p) > 85 ? { p: c, r: 22 + r() * 18, galaxy: r() < 0.3, hue: k.gas[Math.floor(r() * k.gas.length)], seed: r() * 9, n: unit([r() - 0.5, r() + 0.2, r() - 0.5]), k: 1 } : null; const h = this.home, free = (o: Thing) => (!h || Math.abs(away(o.c, h.c) - o.a) > o.r + h.r * 4.6) && Math.abs(away(o.c, this.hole.p) - o.a) > o.r + 16, made = { L: L.filter(free), g }; if (this.cells.size > 1500) this.cells.clear(); this.cells.set(key, made); return made;
   }
   /** Everything around a place. */
   around(eye: V3): { things: Thing[]; gas: Gas[] } {
-    const q = eye.map((v) => Math.floor(v / CELL)), key = q.join(); if (key !== this.last) { this.last = key; this.seen = [...this.port, ...this.kits]; this.fog = [...this.gases]; if (this.n > 0) for (let x = -SEEN; x <= SEEN; x++) for (let y = -SEEN; y <= SEEN; y++) for (let z = -SEEN; z <= SEEN; z++) { const { L, g } = this.cell(q[0] + x, q[1] + y, q[2] + z); this.seen.push(...L); if (g) this.fog.push(g); } } return { things: this.seen, gas: this.fog };
+    const q = eye.map((v) => Math.floor(v / CELL)), key = q.join(); if (key !== this.last) { this.last = key; this.seen = this.home ? [...this.port, this.home] : [...this.port]; this.fog = [...this.gases]; if (this.n > 0) for (let x = -SEEN; x <= SEEN; x++) for (let y = -SEEN; y <= SEEN; y++) for (let z = -SEEN; z <= SEEN; z++) { const { L, g } = this.cell(q[0] + x, q[1] + y, q[2] + z); this.seen.push(...L); if (g) this.fog.push(g); } } return { things: this.seen, gas: this.fog };
   }
   static at(o: Thing, T: number): V3 { if (!o.a) return o.c; const p = o.ph + o.w * T, c = Math.cos(p) * o.a, s = Math.sin(p) * o.a; return [o.c[0] + c, o.c[1] + s * Math.sin(o.tilt), o.c[2] + s * Math.cos(o.tilt)]; }
 }

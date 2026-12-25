@@ -13,7 +13,10 @@ export function short(src) {
   return out.join('').replace(/\n+/g, '\n').replace(/(^|[\n;{}]) /g, '$1').trim() + '\n';
 }
 
+/** The same icon with two places after the point in its paths, a hundredth of a pixel: nobody sees the other twelve. */
+export const shortIcon = (svg) => svg.replace(/ d="[^"]+"/g, (d) => d.replace(/-?\d*\.\d{3,}/g, (n) => String(Math.round(Number(n) * 100) / 100)));
+
 export const shortGlsl = () => ({
   name: 'short-glsl', enforce: 'pre',
-  load(id) { if (!/\.(glsl|frag|vert)\?raw$/.test(id)) return null; const file = id.replace(/\?raw$/, ''); this.addWatchFile(file); return `export default ${JSON.stringify(short(fs.readFileSync(file, 'utf8')))}`; },
+  load(id) { if (/\/merge\/icons\/\w+\.svg\?raw$/.test(id)) { const file = id.replace(/\?raw$/, ''); this.addWatchFile(file); return `export default ${JSON.stringify(shortIcon(fs.readFileSync(file, 'utf8')))}`; } if (!/\.(glsl|frag|vert)\?raw$/.test(id)) return null; const file = id.replace(/\?raw$/, ''); this.addWatchFile(file); return `export default ${JSON.stringify(short(fs.readFileSync(file, 'utf8')))}`; },
 });
