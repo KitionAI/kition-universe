@@ -1,13 +1,15 @@
 ---
-// The merge game: one canvas for the picture, one for the aim line, and very few words.
+// Two pages with one sky: the merge game at /merge/, and the journey through universes at /explore/.
+// One canvas for the picture, one for the aim line, and very few words.
 import '../../styles/merge.css';
 import type { Lang } from '../../lib/universe';
 import { href } from '../../lib/universe';
 import { withBase } from '../../lib/base';
 import { TEXT } from '../../merge/text';
 
-const { lang } = Astro.props as { lang: Lang };
-const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).href;
+const { lang, page = 'merge' } = Astro.props as { lang: Lang; page?: 'merge' | 'explore' };
+const t = TEXT[lang], far = page === 'explore', canonical = new URL(href(lang, `/${page}/`), Astro.site!).href;
+const [title, line, first, second] = far ? [t.explore, t.exploreLine, t.pitch, t.pitch2] : [t.title, t.description, t.sub, t.hook];
 ---
 
 <!doctype html>
@@ -15,32 +17,32 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-    <title>{t.title} · Kition Universe</title>
-    <meta name="description" content={t.description} />
+    <title>{title} · Kition Universe</title>
+    <meta name="description" content={line} />
     <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={`${t.pitch} ${t.pitch2}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={`${first} ${second}`} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(withBase('/assets/merge/og.jpg'), Astro.site!).href} />
+    <meta property="og:image" content={new URL(withBase(`/assets/merge/${far ? 'og-explore' : 'og'}.jpg`), Astro.site!).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
   </head>
-  <body class="title">
+  <body class="title" data-page={page} data-merge={href(lang, '/merge/')}>
     <canvas id="sky" aria-hidden="true"></canvas>
     <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
     <header><div id="score" aria-live="off"><b>0</b><small></small></div>
-      <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', '/merge/')} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
-    <section id="start"><h1>{t.title}</h1><p>{t.pitch}</p><p class="hook">{t.pitch2}</p><div id="doors"><button id="fly" class="big" type="button">{t.fly}</button><button id="go" class="pill" type="button">{t.go}</button><button id="today" class="pill" type="button">{t.daily}</button></div></section>
+      <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', `/${page}/`)} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
+    <section id="start"><h1>{title}</h1><p>{first}</p><p class="hook">{second}</p><div id="doors"><button id="fly" class="big" type="button" hidden={!far}>{t.fly}</button><button id="go" class="big" type="button" hidden={far}>{t.go}</button><button id="today" class="pill" type="button" hidden={far}>{t.daily}</button></div></section>
     <p id="hint" role="status"></p>
     <div id="news" role="status"><b></b><span></span></div>
     <button id="undo" type="button">{t.undo}</button>
     <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><p id="next"></p><button id="again" class="big" type="button">{t.again}</button>
-      <div id="more"><button id="away" class="pill" type="button">{t.away}</button><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="only" class="pill" type="button">{t.only}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+      <div id="more"><a id="away" class="pill" href={href(lang, '/explore/')}>{t.away}</a><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="only" class="pill" type="button">{t.only}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
     <div id="about" role="status" data-planet={href(lang, '/planet/')}><b></b><span></span><a hidden></a></div>
     <div id="place" role="status"><small></small><b></b><span></span></div>
     <div id="zero" role="status"></div>

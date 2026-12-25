@@ -137,12 +137,13 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
   planets, Enter to land, Esc to close panels). The star catalog (`/catalog/`)
   lists everything as a plain table.
 
-## Make a Universe
+## Make a Universe, and Explore Universes
 
-`/merge/` (and `/zh/merge/`) is two things in one place. **The journey**: fly through a universe, fall
-into its black hole, come out in another one. **The game**: shoot small worlds at the middle, two of a
-kind become the next, up to the Sun, and two suns become a black hole. The first journey ends in
-universe 0, where there is nothing yet, and there the game begins. The page is `noindex` and in no list.
+Two pages, one component (`src/components/merge/Merge.astro`) and one script. **`/merge/`** is a game:
+shoot small worlds at the middle, two of a kind become the next, up to the Sun, and two suns become a
+black hole. **`/explore/`** is a journey: fly through a universe, fall into its black hole, come out in
+another one. The first journey ends in universe 0, where there is nothing yet, and there the game begins.
+Both are in English and Chinese (`/zh/`), `noindex` and in no list; the home page does not change.
 
 The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
 and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
@@ -153,7 +154,7 @@ the hands and the moments in between, `text.ts` has every word.
 
 - **A universe is a number**, 1 to 9,999,999, and `cosmos.ts` makes everything in it from that number:
   the same number is the same universe for everyone, and it goes on in every direction, one box of space
-  at a time. `?u=<number>` opens it. So a change in `cosmos.ts` changes the universes people have links
+  at a time. `/explore/?u=<number>` opens it. So a change in `cosmos.ts` changes the universes people have links
   to: once the page is in the lists, add to it, do not reorder it.
 - **Fifteen kinds** (`KINDS`), each with its colours, its sizes and how `often` it comes; the numbers add
   up to 100. Five have a `law`, something the whole picture obeys: light and dark swapped, a mirror, a
@@ -205,7 +206,14 @@ the hands and the moments in between, `text.ts` has every word.
 - **What the browser keeps** is in localStorage under `kition.merge.*`: the best score, the kits made,
   the number of games, today's score, how far the first journey got, the odd things found, and the kinds
   and the number of universes seen.
-- `public/assets/merge/og.jpg` is the picture for links, a screenshot of the game at 1200 by 630.
+- **The music** (`music.ts`) is our own piece for an organ, played by the browser's own sound engine, no
+  recording: bars of five beats over eight chords, in another key in every universe. `sfx.swell()` says
+  how full it is, from how near the hole is, or from the largest world on the board. It grows through the
+  fall, stops at the edge, and the clock in it runs slower the deeper you are. A universe with a law plays
+  by it: backwards, folded, unfinished. Bells and pops take their notes from the chord that sounds
+  (`note()`). Do not put a recording of somebody else's music here: it needs a licence, and videos of the
+  page would be blocked.
+- `public/assets/merge/og.jpg` and `og-explore.jpg` are the pictures for links, screenshots at 1200 by 630.
 
 `pnpm test:merge` checks the rules, then plays the built page with a mouse, a finger and the keyboard,
 sends a dare and beats it, reads the code in the picture, plays today's game, flies through the sky, and

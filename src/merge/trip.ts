@@ -25,6 +25,7 @@ export class Trip {
   show(T: number) { this.phase = 'show'; this.t0 = T; this.pos = [0, 0, 12]; this.yaw = this.pitch = this.roll = 0; }
   go(T: number) { this.phase = 'fly'; this.t0 = T; this.speed = 20; this.told.arrive(this.c); }
   get age() { return this.t0; }
+  get toHole() { return long(less(this.c.hole.p, this.pos)); }
   get turn(): number[] { const a = Math.cos(this.yaw), b = Math.sin(this.yaw), c = Math.cos(this.pitch), d = Math.sin(this.pitch), R = [a, 0, -b], U = [-b * d, c, -a * d], x = Math.cos(this.roll), y = Math.sin(this.roll); return [...R.map((q, i) => q * x + U[i] * y), ...U.map((q, i) => q * x - R[i] * y), b * c, d, a * c]; }
   get ahead(): V3 { const m = this.turn; return [-m[6], -m[7], -m[8]]; }
   see(p: V3, v: View): { x: number; y: number; w: number } { const m = v.turn, q = less(p, v.eye), w = -(q[0] * m[6] + q[1] * m[7] + q[2] * m[8]), k = v.f / Math.max(w, 1e-3); return { x: v.cx + (q[0] * m[0] + q[1] * m[1] + q[2] * m[2]) * k, y: v.cy - (q[0] * m[3] + q[1] * m[4] + q[2] * m[5]) * k, w }; }

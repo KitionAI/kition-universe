@@ -1,4 +1,4 @@
-// Guards for the merge game at /merge/: its words, and the built page. Called by check-data.mjs.
+// Guards for the merge game at /merge/ and the journey at /explore/: their words, and the built pages. Called by check-data.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -12,7 +12,7 @@ export function checkMerge({ errors, order, marks, banned }) {
   for (const id of ALL) if (!fs.existsSync(`src/merge/icons/${id}.svg`)) errors.push(`src/merge/icons/${id}.svg is missing`);
   for (const k of new Set([...Object.keys(en), ...Object.keys(zh)])) { if (!en[k] || !zh[k]) bad(`${k}: missing en/zh`); else if (typeof en[k] === 'string' && holes(en[k]) !== holes(zh[k])) bad(`${k}: the {holes} differ between en and zh`); }
   // the picture of a result is written in a font cut down to these characters
-  const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'scan', 'scan2', 'daily', 'names', 'kinds']) for (const c of (typeof TEXT[l][k] === 'object' ? Object.values(TEXT[l][k]) : [TEXT[l][k]]).flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
+  const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'explore', 'scan', 'scan2', 'daily', 'names', 'kinds']) for (const c of (typeof TEXT[l][k] === 'object' ? Object.values(TEXT[l][k]) : [TEXT[l][k]]).flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
   for (const l of ['en', 'zh']) for (const [k, ids] of [['kinds', KINDS.map((q) => q.id)], ['finds', [...FINDS]]]) if (Object.keys(TEXT[l][k]).sort().join() !== ids.sort().join()) bad(`${l}.${k}: must name exactly ${ids.join(', ')}`);
   for (const l of ['en', 'zh']) { for (const id of order) if (!TEXT[l].kits[id]) bad(`${l}: ${id} has no line`); const all = JSON.stringify(TEXT[l]); if (marks.test(all)) bad(`${l}: trademark ${all.match(marks)[0]}`); for (const re of banned) if (re.test(all)) bad(`${l}: banned wording ${re}`); }
 }
@@ -21,9 +21,9 @@ const MOST = 60 * 1024;
 /** The built page is in no list yet, has its picture for links, and its scripts stay small. */
 export function checkMergeDist({ errors }) {
   const read = (f) => fs.readFileSync(f, 'utf8'), bad = (f, m) => errors.push(`${f}: ${m}`), seen = new Set(), walk = (f) => { if (seen.has(f)) return; seen.add(f); for (const m of read(f).matchAll(/(?:from|import)\s*"(\.\/[^"]+\.js)"/g)) walk(path.join(path.dirname(f), m[1])); };
-  for (const f of ['dist/merge/index.html', 'dist/zh/merge/index.html']) { const html = read(f); if (!/<meta name="robots" content="noindex"/.test(html)) bad(f, 'the game is not listed yet, so it must be noindex'); for (const m of html.matchAll(/<script type="module" src="[^"]*?(\/_astro\/[^"]+\.js)"/g)) walk(`dist${m[1]}`); }
-  if (/\/merge\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
-  if (!fs.existsSync('dist/assets/merge/og.jpg')) bad('dist/assets/merge/og.jpg', 'the picture for links is missing');
+  for (const f of ['dist/merge/index.html', 'dist/zh/merge/index.html', 'dist/explore/index.html', 'dist/zh/explore/index.html']) { const html = read(f); if (!/<meta name="robots" content="noindex"/.test(html)) bad(f, 'the game is not listed yet, so it must be noindex'); for (const m of html.matchAll(/<script type="module" src="[^"]*?(\/_astro\/[^"]+\.js)"/g)) walk(`dist${m[1]}`); }
+  if (/\/(merge|explore)\//.test(read('dist/sitemap.xml'))) bad('dist/sitemap.xml', 'lists a game that is noindex');
+  for (const f of ['og', 'og-explore']) if (!fs.existsSync(`dist/assets/merge/${f}.jpg`)) bad(`dist/assets/merge/${f}.jpg`, 'the picture for links is missing');
   if (!fs.existsSync('dist/assets/merge/fonts-license.txt')) bad('dist/assets/merge/fonts-license.txt', 'the licences of the fonts are missing');
   if (!seen.size) bad('dist/merge/index.html', 'loads no script'); const n = [...seen].reduce((s, f) => s + gzipSync(read(f)).length, 0); if (n > MOST) bad('dist/merge/', `${Math.round(n / 1024)} KB of scripts; at most ${MOST / 1024}`); return `${Math.ceil(n / 1024)} KB`;
 }
