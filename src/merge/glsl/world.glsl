@@ -36,7 +36,7 @@ vec4 world(vec2 q, vec3 rd, vec3 X, vec3 Y, float pr, vec4 a, vec4 b, vec4 c4, v
       float f = pow(1. - z, 2.6); c += air * f * (smoothstep(-.35, .6, dl) * 1.9 * sh + .10) * ao; c *= mix(1., .55 + .45 * smoothstep(0., .42, z), t > 5 ? .8 : .35);
       if (t == 8) { float up = dot(L, axis), s = up == 0. ? 0. : -dot(n, axis) / up; if (s > 0.) { float k = (length(n + L * s) - 1.22) / .44; if (k > 0. && k < 1.) c *= 1. - .62 * min(1., bands(k)) * smoothstep(0., .06, k) * smoothstep(1., .94, k); } } // the ring's shadow
     }
-    if (kind == 0 && n3.w >= 0.) { // the kit's icon, wrapped on the ball and always upright
+    if (kind == 0 && n3.w >= 0. && n3.w < 16.) { // the kit's icon, wrapped on the ball and always upright
       vec2 e = q * (d > .001 ? asin(min(d, 1.)) / d : 1.); e.y -= pr > 34. ? .12 : 0.; e = e / 1.24 + .5; float id = floor(n3.w); if (all(greaterThan(e, vec2(.02))) && all(lessThan(e, vec2(.98)))) {
         vec2 at = (vec2(mod(id, 4.), floor(id / 4.)) + vec2(e.x, 1. - e.y)) / 4.; float l2 = max(0., log2(256. / (1.24 * pr))) - .4, k = textureLod(I, at, l2).a, s = textureLod(I, at - vec2(-.0035, .006), l2 + 1.5).a; s = max(s, textureLod(I, at - vec2(-.003, .005), l2 + 3.).a * .8); c *= 1. - .62 * s; c = mix(c, vec3(1.42, 1.45, 1.5) * (.66 + .34 * smoothstep(-.3, .5, dot(n, L))), k * .97); }
     }

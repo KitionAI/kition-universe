@@ -21,7 +21,7 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={t.title} />
-    <meta property="og:description" content={`${t.sub} ${t.hook}`} />
+    <meta property="og:description" content={`${t.pitch} ${t.pitch2}`} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(withBase('/assets/merge/og.jpg'), Astro.site!).href} />
     <meta property="og:image:width" content="1200" />
@@ -35,16 +35,20 @@ const t = TEXT[lang], canonical = new URL(href(lang, '/merge/'), Astro.site!).hr
     <canvas id="over" tabindex="0" aria-label={t.sub}></canvas>
     <header><div id="score" aria-live="off"><b>0</b><small></small></div>
       <nav><button id="snd" type="button">{t.off}</button><a id="other" href={href(lang === 'zh' ? 'en' : 'zh', '/merge/')} hreflang={lang === 'zh' ? 'en' : 'zh-CN'}>{t.other}</a></nav></header>
-    <section id="start"><h1>{t.title}</h1><p>{t.sub}</p><p class="hook">{t.hook}</p><button id="go" class="big" type="button">{t.go}</button><button id="today" class="pill" type="button">{t.daily}</button></section>
+    <section id="start"><h1>{t.title}</h1><p>{t.pitch}</p><p class="hook">{t.pitch2}</p><div id="doors"><button id="fly" class="big" type="button">{t.fly}</button><button id="go" class="pill" type="button">{t.go}</button><button id="today" class="pill" type="button">{t.daily}</button></div></section>
     <p id="hint" role="status"></p>
     <div id="news" role="status"><b></b><span></span></div>
     <button id="undo" type="button">{t.undo}</button>
     <section id="end" hidden><p id="rec">{t.record}</p><h2></h2><div id="sum">0</div><p id="best"></p><p id="next"></p><button id="again" class="big" type="button">{t.again}</button>
-      <div id="more"><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="only" class="pill" type="button">{t.only}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
+      <div id="more"><button id="away" class="pill" type="button">{t.away}</button><button id="send" class="pill" type="button">{t.send}</button><button id="photo" class="pill" type="button">{t.picture}</button><button id="only" class="pill" type="button">{t.only}</button><button id="today2" class="pill" type="button">{t.daily}</button></div><p id="sent" role="status"></p><a id="from" href={href(lang, '/')}>{t.from}</a></section>
     <div id="about" role="status" data-planet={href(lang, '/planet/')}><b></b><span></span><a hidden></a></div>
+    <div id="place" role="status"><small></small><b></b><span></span></div>
+    <div id="zero" role="status"></div>
+    <div id="deck"><button id="home" class="pill" type="button">{t.home}</button><button id="book" class="pill" type="button"></button><button id="snap" class="pill" type="button">{t.snap}</button><button id="only2" class="pill" type="button">{t.only}</button></div>
     <button id="out" class="pill" type="button">{t.words}</button>
     <button id="words" class="pill" type="button">{t.words}</button>
-    <dialog id="card" aria-label={t.picture}><img alt="" /><p>{t.hold}</p><div><a id="save" class="pill hot">{t.save}</a><button id="give" class="pill" type="button" hidden>{t.share}</button><button id="shut" class="pill" type="button">{t.close}</button></div></dialog>
+    <dialog id="card" aria-label={t.picture}><img alt="" /><p>{t.hold}</p><div><a id="save" class="pill hot">{t.save}</a><button id="give" class="pill" type="button" hidden>{t.share}</button><button id="link" class="pill" type="button">{t.link}</button><button id="shut" class="pill" type="button">{t.close}</button></div></dialog>
+    <dialog id="log" tabindex="-1" autofocus aria-label={t.oddities}><p id="been"></p><h3>{t.oddities}</h3><ul id="odds"></ul><h3>{t.places}</h3><ul id="kinds"></ul><button id="done" class="pill" type="button">{t.close}</button></dialog>
     <p id="nogl" hidden>{t.nogl}</p>
     <script type="application/json" id="data" set:html={JSON.stringify(t).replace(/</g, '\\u003c')} />
     <script>

@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { shortGlsl } from './scripts/short-glsl.mjs';
 import { thirdPartyLicenses } from './scripts/third-party-licenses.mjs';
 
 // Production: https://universe.kition.ai, its own site.
@@ -17,6 +18,7 @@ export default defineConfig({
   // THIRD_PARTY_LICENSES.txt at the site root: three.js and the Space Grotesk font, among others.
   integrations: [thirdPartyLicenses()],
   vite: {
+    plugins: [shortGlsl()],
     ssr: { external: ['@resvg/resvg-js'] },
   },
 });

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { FINDS, KINDS } from '../src/merge/cosmos.ts';
 import { ALL } from '../src/merge/kits.ts';
 import { TEXT } from '../src/merge/text.ts';
 
@@ -11,7 +12,8 @@ export function checkMerge({ errors, order, marks, banned }) {
   for (const id of ALL) if (!fs.existsSync(`src/merge/icons/${id}.svg`)) errors.push(`src/merge/icons/${id}.svg is missing`);
   for (const k of new Set([...Object.keys(en), ...Object.keys(zh)])) { if (!en[k] || !zh[k]) bad(`${k}: missing en/zh`); else if (typeof en[k] === 'string' && holes(en[k]) !== holes(zh[k])) bad(`${k}: the {holes} differ between en and zh`); }
   // the picture of a result is written in a font cut down to these characters
-  const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'scan', 'daily', 'names']) for (const c of [TEXT[l][k]].flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
+  const chars = fs.readFileSync('src/merge/fonts/chars.txt', 'utf8'); for (const l of ['en', 'zh']) for (const k of ['made', 'hook', 'hole', 'title', 'scan', 'scan2', 'daily', 'names', 'kinds']) for (const c of (typeof TEXT[l][k] === 'object' ? Object.values(TEXT[l][k]) : [TEXT[l][k]]).flat().join('')) if (!chars.includes(c)) bad(`${l}.${k}: "${c}" is not in the font of the picture (src/merge/fonts/chars.txt)`);
+  for (const l of ['en', 'zh']) for (const [k, ids] of [['kinds', KINDS.map((q) => q.id)], ['finds', [...FINDS]]]) if (Object.keys(TEXT[l][k]).sort().join() !== ids.sort().join()) bad(`${l}.${k}: must name exactly ${ids.join(', ')}`);
   for (const l of ['en', 'zh']) { for (const id of order) if (!TEXT[l].kits[id]) bad(`${l}: ${id} has no line`); const all = JSON.stringify(TEXT[l]); if (marks.test(all)) bad(`${l}: trademark ${all.match(marks)[0]}`); for (const re of banned) if (re.test(all)) bad(`${l}: banned wording ${re}`); }
 }
 

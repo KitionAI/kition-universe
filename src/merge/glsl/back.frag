@@ -1,17 +1,17 @@
 // All around: a galaxy seen from inside, the danger ring of the board, and, when two suns have met, a black
 // hole that bends all of it, and the worlds behind it too. Mode 0 paints the galaxy once, one side of a cube
 // at a time; mode 1 draws the picture. Alpha is how much of the far sky still comes through, for the stars.
-in vec2 u; out vec4 o; uniform int mode, face, np; uniform float danger, ring, dim; uniform vec4 hole; uniform vec3 N; uniform samplerCube S; uniform vec4 P[84];
+in vec2 u; out vec4 o; uniform int mode, face, np; uniform float danger, ring, dim; uniform vec4 hole; uniform vec3 N; uniform samplerCube S; uniform vec4 P[84]; uniform vec3 pal[11]; uniform float seed; uniform int nc;
 vec3 cloud(vec3 d, vec3 at, float wide, vec3 inner, vec3 outer, float seed) { // a nebula: gas around a place in the sky, with bright edges
   float r = acos(clamp(dot(d, normalize(at)), -1., 1.)) / wide; if (r > 1.6) return vec3(0); vec3 w = vec3(fbm(d * 3.1 + seed, 5), fbm(d * 3.1 + seed + 9., 5), fbm(d * 3.1 + seed + 17., 5)) - .5; vec3 q = d + w * .42; float g = fbm(q * 4.2 + seed, 7), e = 1. - abs(fbm(q * 6.5 + seed * 2., 6) * 2. - 1.), f = smoothstep(1.5, .1, r + (g - .5) * 1.5);
   return mix(outer, inner, smoothstep(.95, .1, r + (g - .5) * .8)) * f * (smoothstep(.36, .74, g) * .8 + pow(e, 9.) * .9);
 }
-vec3 galaxy(vec3 d) {
-  vec3 G = normalize(vec3(.34, .80, -.50)), C = normalize(cross(G, vec3(.25, .3, 1.))); float b = dot(d, G), toward = dot(d, C); vec3 w = vec3(fbm(d * 2.3, 5), fbm(d * 2.3 + 11., 5), fbm(d * 2.3 + 23., 5)) - .5; float bb = abs(b + w.x * .30), gas = fbm(d * 3.4 + w * 1.6, 7), dust = fbm(d * 5.5 + w * 2.4 + 40., 7);
-  float band = exp(-bb * 5.5), core = pow(max(toward, 0.), 5.) * exp(-bb * 5.); vec3 c = mix(vec3(.045, .085, .25), vec3(.24, .13, .27), smoothstep(.42, .62, gas)) * band * (.35 + 1.3 * smoothstep(.36, .72, gas)) * (.55 + .55 * toward);
-  c += vec3(1., .60, .30) * core * (.35 + .9 * gas) * .85; c *= 1. - .90 * smoothstep(.47, .60, dust) * smoothstep(.42, .02, bb); // lanes of dust, dark against the glow
-  c += cloud(d, vec3(-.75, .28, -.62), .62, vec3(.95, .22, .30), vec3(.16, .07, .42), 3.) * .34; c += cloud(d, vec3(.86, -.18, -.40), .55, vec3(.10, .62, .66), vec3(.07, .12, .46), 7.) * .32; c += cloud(d, vec3(.30, .42, .86), .60, vec3(1., .50, .16), vec3(.42, .07, .22), 13.) * .32; c += cloud(d, vec3(-.55, -.45, .70), .50, vec3(.42, .30, 1.), vec3(.05, .20, .46), 19.) * .30;
-  return c + vec3(.0035, .0045, .0085);
+vec3 galaxy(vec3 d) { // its colours come from the universe it belongs to; with seed 0 it is the one at home
+  float s0 = seed; d.xz = rot(s0 * .7) * d.xz; d.yz = rot(s0 * .43) * d.yz; vec3 G = normalize(vec3(.34, .80, -.50)), C = normalize(cross(G, vec3(.25, .3, 1.))); float b = dot(d, G), toward = dot(d, C); vec3 w = vec3(fbm(d * 2.3 + s0, 5), fbm(d * 2.3 + 11., 5), fbm(d * 2.3 + 23., 5)) - .5; float bb = abs(b + w.x * .30), gas = fbm(d * 3.4 + w * 1.6 + s0, 7), dust = fbm(d * 5.5 + w * 2.4 + 40., 7);
+  float band = exp(-bb * 5.5), core = pow(max(toward, 0.), 5.) * exp(-bb * 5.); vec3 c = mix(pal[0], pal[1], smoothstep(.42, .62, gas)) * band * (.35 + 1.3 * smoothstep(.36, .72, gas)) * (.55 + .55 * toward);
+  c += pal[2] * core * (.35 + .9 * gas) * .85; c *= 1. - .90 * smoothstep(.47, .60, dust) * smoothstep(.42, .02, bb); // lanes of dust, dark against the glow
+  if (nc > 0) c += cloud(d, vec3(-.75, .28, -.62), .62, pal[3], pal[4], 3. + s0) * .34; if (nc > 1) c += cloud(d, vec3(.86, -.18, -.40), .55, pal[5], pal[6], 7. + s0) * .32; if (nc > 2) c += cloud(d, vec3(.30, .42, .86), .60, pal[7], pal[8], 13. + s0) * .32; if (nc > 3) c += cloud(d, vec3(-.55, -.45, .70), .50, pal[9], pal[10], 19. + s0) * .30;
+  return c + vec3(.0035, .0045, .0085) * min(1., dot(pal[1], vec3(8.)));
 }
 vec3 sky(vec3 d) { return textureLod(S, d, 0.).rgb * dim; }
 vec4 behind(vec3 x, vec3 v) { // the worlds behind the hole, along a line that has already been bent

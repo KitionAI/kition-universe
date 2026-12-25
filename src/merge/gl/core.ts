@@ -12,7 +12,7 @@ export class Gl {
   half = false;
   samples = 4;
   W = 0; H = 0;
-  private bg!: Tex; private main!: Tex; private ms!: { f: WebGLFramebuffer; c: WebGLRenderbuffer; d: WebGLRenderbuffer };
+  private bg!: Tex; private low?: Tex; private main!: Tex; private ms!: { f: WebGLFramebuffer; c: WebGLRenderbuffer; d: WebGLRenderbuffer };
   private chain: Tex[] = [];
   private va: WebGLVertexArrayObject;
   private post: Prog;
@@ -75,6 +75,10 @@ export class Gl {
   tri() { this.gl.bindVertexArray(this.va); this.gl.drawArrays(this.gl.TRIANGLES, 0, 3); }
   /** Draws the background into its own texture. */
   background(draw: () => void) { const gl = this.gl; gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.bindFramebuffer(gl.FRAMEBUFFER, this.bg.f); gl.viewport(0, 0, this.bg.w, this.bg.h); draw(); }
+  /** Paints something soft into a smaller picture of its own; `lay` puts it over what is open. */
+  small(k: number, draw: () => void) { const gl = this.gl, w = Math.max(16, Math.round(this.W * k)), h = Math.max(16, Math.round(this.H * k)); if (!this.low || this.low.w !== w || this.low.h !== h) { this.free(this.low); this.low = this.tex(w, h); } gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this.low.f); gl.viewport(0, 0, w, h); draw(); }
+  lay() { const gl = this.gl, q = this.low!; gl.useProgram(this.post.p); gl.uniform1i(this.post.u.mode, 5); gl.uniform2f(this.post.u.px, 1 / q.w, 1 / q.h); this.bind(q.t, 0, this.post.u.A); this.tri(); gl.bindTexture(gl.TEXTURE_2D, null); }
+  quad() { this.gl.bindVertexArray(this.va); this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4); }
   /** Opens the antialiased picture, on top of the background when there is one. */
   begin(withBg: boolean) {
     const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.ms.f); gl.viewport(0, 0, this.W, this.H); gl.clearColor(0, 0, 0, 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
@@ -83,7 +87,7 @@ export class Gl {
   }
   private bind(t: WebGLTexture, i: number, u: WebGLUniformLocation | null) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u, i); }
   /** Resolves, blooms and shows the picture. */
-  end(o: { T: number; fade: number; white: number; rewind: number; bloom: number }) {
+  end(o: { law: number; T: number; fade: number; white: number; rewind: number; bloom: number }) {
     const gl = this.gl, { p, u } = this.post;
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.ms.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.main.f); gl.blitFramebuffer(0, 0, this.W, this.H, 0, 0, this.W, this.H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
     gl.disable(gl.DEPTH_TEST); gl.useProgram(p); gl.uniform1i(u.B, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); // a texture being drawn into must not be bound
@@ -91,7 +95,7 @@ export class Gl {
     this.chain.forEach((d, i) => { gl.bindFramebuffer(gl.FRAMEBUFFER, d.f); gl.viewport(0, 0, d.w, d.h); gl.uniform1i(u.mode, i ? 2 : 1); gl.uniform2f(u.px, 1 / src.w, 1 / src.h); this.bind(src.t, 0, u.A); this.tri(); src = d; });
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1i(u.mode, 3);
     for (let i = this.chain.length - 1; i > 0; i--) { const d = this.chain[i - 1], s = this.chain[i]; gl.bindFramebuffer(gl.FRAMEBUFFER, d.f); gl.viewport(0, 0, d.w, d.h); gl.uniform2f(u.px, 1 / s.w, 1 / s.h); this.bind(s.t, 0, u.A); this.tri(); }
-    gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.W, this.H); gl.uniform1i(u.mode, 4);
+    gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.W, this.H); gl.uniform1i(u.mode, 4); gl.uniform1i(u.law, o.law);
     this.bind(this.main.t, 0, u.A); this.bind(this.chain[0].t, 1, u.B);
     gl.uniform1f(u.T, o.T); gl.uniform1f(u.fade, o.fade); gl.uniform1f(u.white, o.white); gl.uniform1f(u.rewind, o.rewind); gl.uniform1f(u.bloom, o.bloom); this.tri();
   }

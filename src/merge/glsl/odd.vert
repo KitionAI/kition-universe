@@ -1,0 +1,1 @@
+uniform vec4 at; uniform float wide; out vec2 q; void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec3 v = (at.xyz - eye) * V; float w = -v.z, r = at.w * wide; if (w < r * .5) { gl_Position = vec4(q, 0., 1.); return; } vec2 m = lens.xy + v.xy / w * lens.z; gl_Position = vec4((m + q * r * lens.z / sqrt(max(w * w - r * r, w * w * .1))) / R * 2. - 1., 0., 1.); }

@@ -139,11 +139,36 @@ References: [Static Assets](https://developers.cloudflare.com/workers/static-ass
 
 ## Make a Universe
 
-`/merge/` (and `/zh/merge/`) is a game: shoot small worlds at the middle, two of a kind become the
-next, up to the Sun, and two suns become a black hole. It is `noindex` and in no list. The rules and
-the physics are in `src/merge/world.ts`, without any drawing, so the same seed and the same shots
-always give the same game; `draw.ts` and its shaders paint it with our own WebGL 2 code (`gl/core.ts`),
-`main.ts` is the hands and the moments between games, `text.ts` has every word.
+`/merge/` (and `/zh/merge/`) is two things in one place. **The journey**: fly through a universe, fall
+into its black hole, come out in another one. **The game**: shoot small worlds at the middle, two of a
+kind become the next, up to the Sun, and two suns become a black hole. The first journey ends in
+universe 0, where there is nothing yet, and there the game begins. The page is `noindex` and in no list.
+
+The rules and the physics of the game are in `src/merge/world.ts`, without any drawing, so the same seed
+and the same shots always give the same game. `cosmos.ts` says what is in a universe and `trip.ts` flies
+through it. `draw.ts` and its shaders paint both with our own WebGL 2 code (`gl/core.ts`), `main.ts` is
+the hands and the moments in between, `text.ts` has every word.
+
+### The journey
+
+- **A universe is a number**, 1 to 9,999,999, and `cosmos.ts` makes everything in it from that number:
+  the same number is the same universe for everyone, and it goes on in every direction, one box of space
+  at a time. `?u=<number>` opens it. So a change in `cosmos.ts` changes the universes people have links
+  to: once the page is in the lists, add to it, do not reorder it.
+- **Fifteen kinds** (`KINDS`), each with its colours, its sizes and how `often` it comes; the numbers add
+  up to 100. Five have a `law`, something the whole picture obeys: light and dark swapped, a mirror, a
+  drawing, big squares, no colour. Laws are in `glsl/post.frag`.
+- **One odd thing in each** (`FINDS`), twelve in all, kept in the collection. Each is a shape in
+  `glsl/odd.frag`, found by walking along the line of sight. To add one: its name in `FINDS`, `obj` and
+  `skin` in the shader under the next number, how it stands in `POSE` (`trip.ts`), and its two lines in
+  both languages. Nothing else is ever in its way: `cell()` drops a world whose orbit comes near it.
+- **Nobody has to steer.** Left alone, it flies to the odd thing and then to the hole. Mouse, finger,
+  arrows or WASD turn; holding a button, a finger or the space bar goes faster; a tap on something flies there.
+- **Clouds and galaxies** (`glsl/gas.frag`) are solid: you fly through them. They are painted with fewer
+  pixels than the rest, four at most, the nearest first.
+- **The first journey** goes through `PATH`, then to universe 0. After that every hole leads anywhere.
+
+### Both
 
 - **It is one place, seen by one eye** (`camera.ts`). In a game the eye is straight above the board, far
   enough away that the board looks flat. Before and after a game it goes round a universe
@@ -178,11 +203,13 @@ always give the same game; `draw.ts` and its shaders paint it with our own WebGL
 - **Nothing is borrowed without saying so.** Planets, sky, black hole and sounds are made by our own
   code; the two public domain formulas name their authors where they are used.
 - **What the browser keeps** is in localStorage under `kition.merge.*`: the best score, the kits made,
-  the number of games, and today's score.
+  the number of games, today's score, how far the first journey got, the odd things found, and the kinds
+  and the number of universes seen.
 - `public/assets/merge/og.jpg` is the picture for links, a screenshot of the game at 1200 by 630.
 
 `pnpm test:merge` checks the rules, then plays the built page with a mouse, a finger and the keyboard,
-sends a dare and beats it, reads the code in the picture, plays today's game, and flies through the sky. It needs Chromium
+sends a dare and beats it, reads the code in the picture, plays today's game, flies through the sky, and
+goes on the journey, alone and at the controls. It needs Chromium
 once (`pnpm exec playwright install chromium`).
 
 ## Agent replays
