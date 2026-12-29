@@ -14,7 +14,7 @@ Kition Universe: un mapa estelar en 3D de Kition, la suite profesional abierta p
 
 ## Qué es
 
-Kition es un conjunto de 16 editores profesionales, llamados kits: documentos, hojas de cálculo, diapositivas, PDF, imágenes, vídeo, dibujo vectorial, CAD, escenas 3D y más. Cada kit abre archivos reales, y cada uno puede ser manejado por un agente de IA mediante un protocolo abierto, el Kit Harness Protocol (KHP).
+Kition es un conjunto de 16 editores profesionales, llamados kits: documentos, hojas de cálculo, diapositivas, PDF, imágenes, carteles, vídeo, música, CAD, escenas 3D y más. Cada kit abre archivos reales, y cada uno puede ser manejado por un agente de IA mediante un protocolo abierto, el Kit Harness Protocol (KHP).
 
 Kition Universe es el lugar para verlo todo de un vistazo. Responde a tres preguntas: qué puede crear cada kit, cómo lo usa una IA y cómo puedes usarlo tú.
 
@@ -56,7 +56,7 @@ Desde la vista general, señala una galaxia de escenario para ver las líneas ha
 
 ## Los 16 kits
 
-Cada kit es un planeta. Los kits marcados como Preview siguen en construcción, y sus planetas llevan andamios.
+Cada kit es un planeta. Design, Mockup y Music todavía no tienen el suyo; el planeta design del mapa muestra el kit que ahora se llama Mockup.
 
 | Kit | Qué edita | Archivo | Su planeta |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ Cada kit es un planeta. Los kits marcados como Preview siguen en construcción, 
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | Hojas de cálculo | `.xlsx` | Mundo ciudad |
 | [**slide**](https://universe.kition.ai/planet/slide/) | Presentaciones | `.kslide` | Gigante gaseoso |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | Páginas PDF, formularios y censura de texto | `.pdf` | Roca con cráteres |
-| [**vector**](https://universe.kition.ai/planet/vector/) | Ilustración vectorial | `.kvector` | Mundo de cristal |
-| [**layout**](https://universe.kition.ai/planet/layout/) | Maquetación | `.klayout` | Mundo de dunas |
 | [**cad**](https://universe.kition.ai/planet/cad/) | Dibujo técnico 2D | `.dxf` | Roca con cráteres |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | Páginas web | `.html` | Mundo de tormentas |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | Escenas 3D | `.kscene` | Mundo océano |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | Diseño de interfaces | `.kdesign` | Mundo de cristal |
+| [**html**](https://universe.kition.ai/planet/html/) | Páginas web | `.html` | Mundo de tormentas |
+| [**scene**](https://universe.kition.ai/planet/scene/) | Escenas 3D | `.kscene` | Mundo océano |
+| [**design**](https://github.com/KitionAI/kition-design) | Carteles, portadas y publicaciones para redes sociales | `.kdesign` | Aún no está en el mapa |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Sitios web y aplicaciones | `.kmockup` | Aún no está en el mapa |
+| [**music**](https://github.com/KitionAI/kition-music) | Canciones y pistas de acompañamiento | `.kmusic` | Aún no está en el mapa |
 
 ## Conviene saber
 

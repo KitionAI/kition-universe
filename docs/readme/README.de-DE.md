@@ -14,7 +14,7 @@ Kition Universe: eine 3D-Sternenkarte von Kition, der offenen Profi-Suite für K
 
 ## Was es ist
 
-Kition besteht aus 16 professionellen Editoren, den Kits: Dokumente, Tabellen, Folien, PDFs, Bilder, Video, Vektorgrafik, CAD, 3D-Szenen und mehr. Jedes Kit öffnet echte Dateien, und jedes lässt sich von einem KI-Agenten über ein offenes Protokoll steuern, das Kit Harness Protocol (KHP).
+Kition besteht aus 16 professionellen Editoren, den Kits: Dokumente, Tabellen, Folien, PDFs, Bilder, Poster, Video, Musik, CAD, 3D-Szenen und mehr. Jedes Kit öffnet echte Dateien, und jedes lässt sich von einem KI-Agenten über ein offenes Protokoll steuern, das Kit Harness Protocol (KHP).
 
 Kition Universe zeigt das alles auf einen Blick. Es beantwortet drei Fragen: Was kann jedes Kit herstellen, wie nutzt eine KI es, und wie können Sie es selbst nutzen?
 
@@ -56,7 +56,7 @@ Zeigen Sie in der Übersicht auf eine Szenario-Galaxie, und Linien führen zu de
 
 ## Die 16 Kits
 
-Jedes Kit ist ein Planet. Kits mit dem Vermerk Preview sind noch im Bau, ihre Planeten tragen ein Gerüst.
+Jedes Kit ist ein Planet. Design, Mockup und Music haben noch keinen; der Planet design auf der Karte zeigt das Kit, das jetzt Mockup heißt.
 
 | Kit | Was es bearbeitet | Datei | Sein Planet |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ Jedes Kit ist ein Planet. Kits mit dem Vermerk Preview sind noch im Bau, ihre Pl
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | Tabellenkalkulation | `.xlsx` | Stadtwelt |
 | [**slide**](https://universe.kition.ai/planet/slide/) | Präsentationen | `.kslide` | Gasriese |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | PDF-Seiten, Formulare und Schwärzung | `.pdf` | Kraterfels |
-| [**vector**](https://universe.kition.ai/planet/vector/) | Vektorillustration | `.kvector` | Kristallwelt |
-| [**layout**](https://universe.kition.ai/planet/layout/) | Seitenlayout | `.klayout` | Dünenwelt |
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D-Zeichnungen | `.dxf` | Kraterfels |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | Webseiten | `.html` | Sturmwelt |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | 3D-Szenen | `.kscene` | Ozeanwelt |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | Interface-Design | `.kdesign` | Kristallwelt |
+| [**html**](https://universe.kition.ai/planet/html/) | Webseiten | `.html` | Sturmwelt |
+| [**scene**](https://universe.kition.ai/planet/scene/) | 3D-Szenen | `.kscene` | Ozeanwelt |
+| [**design**](https://github.com/KitionAI/kition-design) | Poster, Cover und Social-Media-Beiträge | `.kdesign` | Noch nicht auf der Karte |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites und Apps | `.kmockup` | Noch nicht auf der Karte |
+| [**music**](https://github.com/KitionAI/kition-music) | Songs und Begleitspuren | `.kmusic` | Noch nicht auf der Karte |
 
 ## Gut zu wissen
 

@@ -14,7 +14,7 @@ Kition Universe: AI를 위한 오픈 프로 소프트웨어 모음, Kition의 3D
 
 ## 무엇인가요
 
-Kition은 kit이라고 부르는 16개의 전문 편집기입니다. 문서, 스프레드시트, 슬라이드, PDF, 이미지, 영상, 벡터, CAD, 3D 장면 등을 다룹니다. 모든 kit은 실제 파일을 열고, Kit Harness Protocol(KHP)이라는 하나의 열린 프로토콜을 통해 AI 에이전트가 조작할 수 있습니다.
+Kition은 kit이라고 부르는 16개의 전문 편집기입니다. 문서, 스프레드시트, 슬라이드, PDF, 이미지, 포스터, 영상, 음악, CAD, 3D 장면 등을 다룹니다. 모든 kit은 실제 파일을 열고, Kit Harness Protocol(KHP)이라는 하나의 열린 프로토콜을 통해 AI 에이전트가 조작할 수 있습니다.
 
 Kition Universe는 이 모든 것을 한눈에 보는 곳입니다. 각 kit으로 무엇을 만들 수 있는지, AI는 그것을 어떻게 쓰는지, 여러분은 어떻게 쓸 수 있는지, 이 세 가지 질문에 답합니다.
 
@@ -56,7 +56,7 @@ kit 위에 만든 제품은 제품 은하의 행성이 되고, 사용하는 kit�
 
 ## 16개의 kit
 
-kit 하나가 행성 하나입니다. Preview로 표시된 kit은 아직 만드는 중이며, 행성에 비계가 설치되어 있습니다.
+kit 하나가 행성 하나입니다. Design, Mockup, Music의 행성은 아직 없습니다. 지도에 있는 design 행성은 지금의 Mockup을 소개합니다.
 
 | Kit | 편집 대상 | 파일 | 행성 |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ kit 하나가 행성 하나입니다. Preview로 표시된 kit은 아직 만드�
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | 스프레드시트 | `.xlsx` | 도시 행성 |
 | [**slide**](https://universe.kition.ai/planet/slide/) | 프레젠테이션 | `.kslide` | 가스 행성 |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | PDF 페이지, 양식, 가림 처리 | `.pdf` | 분화구 암석 행성 |
-| [**vector**](https://universe.kition.ai/planet/vector/) | 벡터 일러스트 | `.kvector` | 결정 행성 |
-| [**layout**](https://universe.kition.ai/planet/layout/) | 페이지 레이아웃 | `.klayout` | 사구 행성 |
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D 도면 | `.dxf` | 분화구 암석 행성 |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | 웹 페이지 | `.html` | 폭풍 행성 |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | 3D 장면 | `.kscene` | 바다 행성 |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | 인터페이스 디자인 | `.kdesign` | 결정 행성 |
+| [**html**](https://universe.kition.ai/planet/html/) | 웹 페이지 | `.html` | 폭풍 행성 |
+| [**scene**](https://universe.kition.ai/planet/scene/) | 3D 장면 | `.kscene` | 바다 행성 |
+| [**design**](https://github.com/KitionAI/kition-design) | 포스터, 표지, 소셜 게시물 | `.kdesign` | 아직 지도에 없음 |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | 웹사이트와 앱 디자인 | `.kmockup` | 아직 지도에 없음 |
+| [**music**](https://github.com/KitionAI/kition-music) | 노래와 반주 트랙 | `.kmusic` | 아직 지도에 없음 |
 
 ## 알아 둘 점
 

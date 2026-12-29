@@ -14,7 +14,7 @@ Kition Universe: a 3D star map of Kition, the open pro suite for AI. 16 kit plan
 
 ## What it is
 
-Kition is a set of 16 professional editors, called kits: documents, spreadsheets, slides, PDFs, images, video, vector art, CAD, 3D scenes and more. Each kit opens real files, and each one can be driven by an AI agent through one open protocol, the Kit Harness Protocol (KHP).
+Kition is a set of 16 professional editors, called kits: documents, spreadsheets, slides, PDFs, images, posters, video, music, CAD, 3D scenes and more. Each kit opens real files, and each one can be driven by an AI agent through one open protocol, the Kit Harness Protocol (KHP).
 
 Kition Universe is the place to see all of that at a glance. It answers three questions: what can each kit make, how does an AI use it, and how can you use it yourself.
 
@@ -56,7 +56,7 @@ From the overview, point at a scenario galaxy to see lines to the kit planets it
 
 ## The 16 kits
 
-Each kit is one planet.
+Each kit is one planet. Design, Mockup and Music do not have theirs yet; the design planet on the map shows the kit that is now Mockup.
 
 | Kit | What it edits | File | Its planet |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ Each kit is one planet.
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | Spreadsheets | `.xlsx` | City world |
 | [**slide**](https://universe.kition.ai/planet/slide/) | Presentations | `.kslide` | Gas giant |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | PDF pages, forms and redaction | `.pdf` | Cratered rock |
-| [**vector**](https://universe.kition.ai/planet/vector/) | Vector illustration | `.kvector` | Crystal world |
-| [**layout**](https://universe.kition.ai/planet/layout/) | Page layout | `.klayout` | Dune world |
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D technical drawings | `.dxf` | Cratered rock |
 | [**html**](https://universe.kition.ai/planet/html/) | Web pages | `.html` | Storm world |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 3D scenes | `.kscene` | Ocean world |
-| [**design**](https://universe.kition.ai/planet/design/) | Interface design | `.kdesign` | Crystal world |
+| [**design**](https://github.com/KitionAI/kition-design) | Posters, covers and social posts | `.kdesign` | Not on the map yet |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites and apps | `.kmockup` | Not on the map yet |
+| [**music**](https://github.com/KitionAI/kition-music) | Songs and backing tracks | `.kmusic` | Not on the map yet |
 
 ## Good to know
 
@@ -130,8 +130,8 @@ Kition is the open pro suite for AI: 16 kits, editors that people and AI agents 
 | Product line | Kits |
 | --- | --- |
 | Office | [Note](https://github.com/KitionAI/kition-note) · [Table](https://github.com/KitionAI/kition-table) · [Board](https://github.com/KitionAI/kition-board) · [Doc](https://github.com/KitionAI/kition-doc) · [Sheet](https://github.com/KitionAI/kition-sheet) · [Slide](https://github.com/KitionAI/kition-slide) · [PDF](https://github.com/KitionAI/kition-pdf) · [HTML](https://github.com/KitionAI/kition-html) |
-| Design | [Photo](https://github.com/KitionAI/kition-photo) · [Vector](https://github.com/KitionAI/kition-vector) · [Layout](https://github.com/KitionAI/kition-layout) · [Design](https://github.com/KitionAI/kition-design) |
-| Media | [Film](https://github.com/KitionAI/kition-film) · [Motion](https://github.com/KitionAI/kition-motion) |
+| Design | [Photo](https://github.com/KitionAI/kition-photo) · [Design](https://github.com/KitionAI/kition-design) · [Mockup](https://github.com/KitionAI/kition-mockup) |
+| Media | [Film](https://github.com/KitionAI/kition-film) · [Motion](https://github.com/KitionAI/kition-motion) · [Music](https://github.com/KitionAI/kition-music) |
 | Engineering | [CAD](https://github.com/KitionAI/kition-cad) · [Scene](https://github.com/KitionAI/kition-scene) |
 <!-- kition-family:end -->
 

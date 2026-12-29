@@ -14,7 +14,7 @@ Kition Universe: bản đồ sao 3D của Kition, bộ phần mềm chuyên nghi
 
 ## Đây là gì
 
-Kition gồm 16 trình chỉnh sửa chuyên nghiệp, gọi là kit: tài liệu, bảng tính, trang chiếu, PDF, hình ảnh, video, đồ họa vector, CAD, cảnh 3D và nhiều hơn nữa. Mỗi kit mở các tệp thật, và kit nào cũng có thể được một tác tử AI điều khiển qua một giao thức mở là Kit Harness Protocol (KHP).
+Kition gồm 16 trình chỉnh sửa chuyên nghiệp, gọi là kit: tài liệu, bảng tính, trang chiếu, PDF, hình ảnh, áp phích, video, âm nhạc, CAD, cảnh 3D và nhiều hơn nữa. Mỗi kit mở các tệp thật, và kit nào cũng có thể được một tác tử AI điều khiển qua một giao thức mở là Kit Harness Protocol (KHP).
 
 Kition Universe là nơi để nhìn thấy tất cả những điều đó trong một lần. Nó trả lời ba câu hỏi: mỗi kit làm ra được gì, AI dùng kit như thế nào, và bạn có thể tự dùng ra sao.
 
@@ -56,7 +56,7 @@ Các sản phẩm xây trên kit là những hành tinh trong Thiên hà sản p
 
 ## 16 kit
 
-Mỗi kit là một hành tinh. Các kit ghi Preview vẫn đang được xây dựng, và hành tinh của chúng có giàn giáo bao quanh.
+Mỗi kit là một hành tinh. Design, Mockup và Music chưa có hành tinh riêng; hành tinh design trên bản đồ giới thiệu kit nay mang tên Mockup.
 
 | Kit | Chỉnh sửa gì | Tệp | Hành tinh |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ Mỗi kit là một hành tinh. Các kit ghi Preview vẫn đang được xây d
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | Bảng tính | `.xlsx` | Thế giới thành phố |
 | [**slide**](https://universe.kition.ai/planet/slide/) | Bài trình chiếu | `.kslide` | Hành tinh khí khổng lồ |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | Trang PDF, biểu mẫu và che nội dung | `.pdf` | Đá nhiều hố va chạm |
-| [**vector**](https://universe.kition.ai/planet/vector/) | Minh họa vector | `.kvector` | Thế giới pha lê |
-| [**layout**](https://universe.kition.ai/planet/layout/) | Dàn trang | `.klayout` | Thế giới cồn cát |
 | [**cad**](https://universe.kition.ai/planet/cad/) | Bản vẽ kỹ thuật 2D | `.dxf` | Đá nhiều hố va chạm |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | Trang web | `.html` | Thế giới bão |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | Cảnh 3D | `.kscene` | Thế giới đại dương |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | Thiết kế giao diện | `.kdesign` | Thế giới pha lê |
+| [**html**](https://universe.kition.ai/planet/html/) | Trang web | `.html` | Thế giới bão |
+| [**scene**](https://universe.kition.ai/planet/scene/) | Cảnh 3D | `.kscene` | Thế giới đại dương |
+| [**design**](https://github.com/KitionAI/kition-design) | Áp phích, ảnh bìa và bài đăng mạng xã hội | `.kdesign` | Chưa có trên bản đồ |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Trang web và ứng dụng | `.kmockup` | Chưa có trên bản đồ |
+| [**music**](https://github.com/KitionAI/kition-music) | Bài hát và nhạc đệm | `.kmusic` | Chưa có trên bản đồ |
 
 ## Điều nên biết
 
