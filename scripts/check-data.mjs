@@ -284,6 +284,9 @@ if (process.argv.includes('--dist')) {
     }
   }
   if(!fs.readFileSync('dist/index.html','utf8').includes('<html lang="en"')) errors.push('default homepage must be English');
+  // llms.txt is read and quoted long after a build: it names no version of a kit or of Kition Desktop
+  const dated = fs.readFileSync('dist/llms.txt', 'utf8').match(/\bversion \d+(\.\d+)+|\b\d+\.\d+\.\d+\b/i);
+  if (dated) errors.push(`dist/llms.txt: names a version (${dated[0]}); the versions are on the planet pages`);
   console.log(`✓ the game's scripts, compressed: ${checkMergeDist({ errors })}`);
   for (const f of walk('dist').filter((f) => /\.(html|txt|xml)$/.test(f))) {
     const html = fs.readFileSync(f, 'utf8');
