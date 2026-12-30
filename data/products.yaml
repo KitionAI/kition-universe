@@ -33,16 +33,16 @@ products:
     tagline_zh: 开源的 AI 专业软件套件。16 个专业编辑器装在一个免费的桌面应用里，你和你的 AI Agent 用同一批文件。
     description: >-
       Kition Desktop is the first product built on the kits. It opens each kit's own editor inside the app, so one
-      workspace edits Markdown notes, tables, whiteboards, PSDs, videos, DOCX, XLSX, PPTX, PDFs, vector art,
-      page layouts, motion graphics, DXF drawings, HTML, 3D scenes and interface designs. When no editor is open, its agent drives the same kits
+      workspace edits Markdown notes, tables, whiteboards, PSDs, videos, DOCX, XLSX, PPTX, PDFs,
+      motion graphics, DXF drawings, HTML, 3D scenes and interface designs. When no editor is open, its agent drives the same kits
       headless, and the kit tools are also served to other AI harnesses over MCP. It is free, for macOS (Apple
       silicon and Intel), Windows and Linux, from https://kition.ai/download.
     description_zh: >-
       Kition Desktop 是第一个用这些 kit 搭起来的产品。它在应用里直接打开每个 kit 自己的编辑器，一个工作台就能编辑
-      Markdown 笔记、表格、白板、PSD、视频、DOCX、XLSX、PPTX、PDF、矢量图、版式、动态图形、DXF 图纸、HTML、三维场景和界面设计。
+      Markdown 笔记、表格、白板、PSD、视频、DOCX、XLSX、PPTX、PDF、动态图形、DXF 图纸、HTML、三维场景和界面设计。
       没有打开编辑器时，Agent 以无界面方式驱动同样的 kit；这些 kit 工具也通过 MCP 提供给其他 AI 工具。
       免费，支持 macOS（Apple 芯片和 Intel）、Windows 和 Linux，下载地址 https://kition.ai/download。
-    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, design]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
@@ -67,19 +67,19 @@ products:
     tagline_zh: 基于 Kition SDK 的浏览器工作空间，把专业编辑器、个人与团队空间、文件权限连接在一起。
     description: >-
       Kition One is a self-hosted team workspace built only on the Kition SDK and kit packages; it is not
-      released yet. It embeds 16 kit editors for documents, spreadsheets, slides, PDFs, tables, whiteboards,
+      released yet. It embeds the kits' editors for documents, spreadsheets, slides, PDFs, tables, whiteboards,
       design, media, CAD, HTML and 3D scenes, and creates files through the same kits' headless engines.
       Organizations get accounts with SSO, personal and team spaces, folders, content permissions, share
       links, version history, trash, a wiki, full-text search, comments and an inbox. Several people edit
-      the same file at once, in all 16 kinds of file, each in their own colour;
+      the same file at once, in every kind of file, each in their own colour;
       AI agents, the built-in one or your own, edit a draft that a person compares and merges.
     description_zh: >-
-      Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入 16 个 kit 的编辑器，
+      Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入各个 kit 的编辑器，
       覆盖文档、表格、幻灯片、PDF、多维表、白板、设计、影像、CAD、HTML 和三维场景，并通过同一套 kit 的无界面引擎创建文件。
       组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
-      全文搜索、评论和信箱。16 种文件都可以多人同时编辑，每个人有自己的颜色；
+      全文搜索、评论和信箱。每种文件都可以多人同时编辑，每个人有自己的颜色；
       AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
-    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, vector, layout, cad, html, scene, design]
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, design]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }

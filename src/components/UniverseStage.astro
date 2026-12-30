@@ -5,6 +5,7 @@ import StarMapPoster from './StarMapPoster.astro';
 import ScenarioMapPoster from './ScenarioMapPoster.astro';
 import { type Lang, stationHref, universe, t, planetHref, href, worldFacts } from '../lib/universe';
 import { withBase } from '../lib/base';
+import { KIT_IDS } from '../lib/kits';
 import { listedProducts, productHref, tagline, outboundRel, productPlanet } from '../lib/products';
 import { ui } from '../i18n/ui';
 import { bw } from '../i18n/builtWith';
@@ -114,7 +115,7 @@ const data: UniverseSceneData = {
   </div>
 
   {scenarioEntry ? <div class="scenario-intro">
-    <p class="mission-label">{GALAXY_COUNT} GALAXIES / 16 KITS</p>
+    <p class="mission-label">{GALAXY_COUNT} GALAXIES / {KIT_IDS.length} KITS</p>
     <h1 id="hero-h1">{selected?.name[lang] || overviewTitle || (lang==='zh'?'场景星系':'Scenario Galaxies')}</h1>
     <p>{selected?.summary[lang] || (lang==='zh'?'不同的场景，让 Kit 组成不同的世界。':'Different scenarios. New worlds built from shared kits.')}</p>
     {!overviewTitle && <a href={selected ? '#scenario-details' : '#scenarios'}>{lang==='zh'?'探索场景组合':'Explore the combinations'} <span>↓</span></a>}

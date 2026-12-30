@@ -66,8 +66,6 @@ body:
         - label: sheet
         - label: slide
         - label: pdf
-        - label: vector
-        - label: layout
         - label: cad
         - label: html
         - label: scene

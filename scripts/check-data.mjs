@@ -9,7 +9,7 @@ import { scenarioGalaxies, scenarioAsks } from '../src/lib/scenarioGalaxies.ts';
 const ORDER = [...KIT_IDS];
 const LINES = {
   office: ['note', 'table', 'board', 'doc', 'sheet', 'slide', 'pdf', 'html'],
-  design: ['photo', 'vector', 'layout', 'design'],
+  design: ['photo', 'design'],
   video: ['film', 'motion'],
   cad: ['cad', 'scene'],
 };

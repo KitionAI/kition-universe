@@ -11,7 +11,6 @@
 #                              password protection or PDF export.
 #   slide / training-deck    - no slide sample inserts audio or video.
 #   pdf / searchable-scans   - no pdf sample runs OCR or converts to PDF/A.
-#   vector / recolor         - no vector sample opens an .ai file or recolours a whole illustration.
 #   html / page-check        - no html sample has been matched to the page check yet.
 #
 # Loose matches (kept; the goal says what the sample really does):
@@ -19,7 +18,6 @@
 #   photo / product-retouch  - Hue/Saturation adjustment layers on fabric swatches, not a product photo.
 #   photo / social-set       - one Instagram image; no photo sample has export steps.
 #   film / interview-cut     - a lower third over interview footage; no splitting or trimming.
-#   layout / brochure        - a community garden tri-fold, not a product brochure.
 #
 # html: ten of the eleven html samples are a single `file.setSource` step, so the landing-page
 # entry can only have ONE frame (the schema asks for 3 to 5). The only html sample with more
@@ -411,100 +409,6 @@
     - upto: 23
       say: { en: Search to confirm the name is gone, zh: 搜索确认姓名已经搜不到 }
       lights: [redact]
-
-# ── vector ───────────────────────────────────────────────────────────────────
-- kit: vector
-  scenario: logo
-  sample: vector/logo-mark-explorations
-  goal:
-    en: Build four logo marks with Pathfinder operations and present them on one sheet.
-    zh: 用路径查找器做出四个标志图形，排在一张展示页上。
-  frames:
-    - upto: 15
-      say: { en: Lay out four cards and a title, zh: 排出四张卡片和标题 }
-      lights: [paths]
-    - upto: 26
-      say: { en: Intersect two circles into a three-leaf mark, zh: 用两圆相交做出三叶标志 }
-      lights: [paths]
-    - upto: 50
-      say: { en: Build the ring mark and the mountain mark, zh: 做出圆环标志和山形标志 }
-      lights: [paths]
-    - upto: 65
-      say: { en: Divide three circles and colour each piece, zh: 分割三个圆并给每一块上色 }
-      lights: [paths]
-    - upto: 79
-      say: { en: Add a wordmark under each mark, zh: 在每个标志下面加上字标 }
-      lights: [paths]
-
-- kit: vector
-  scenario: icon-set
-  sample: vector/weather-icon-set
-  goal:
-    en: Draw a set of eight weather icons on a tile grid.
-    zh: 在方格网格上画一套八个天气图标。
-  frames:
-    - upto: 23
-      say: { en: Lay out eight tiles and a title, zh: 排出八个底格和标题 }
-      lights: [paths]
-    - upto: 45
-      say: { en: Draw the sun and unite a cloud, zh: 画出太阳，并把圆形合并成云 }
-      lights: [paths]
-    - upto: 71
-      say: { en: Reuse the cloud for four more icons, zh: 复用这朵云做出另外四个图标 }
-      lights: [paths]
-    - upto: 86
-      say: { en: Cut the moon and draw the wind, zh: 裁出月亮并画出风 }
-      lights: [paths]
-    - upto: 99
-      say: { en: Label the eight icons, zh: 给八个图标加上名称 }
-      lights: [paths]
-
-# ── layout ───────────────────────────────────────────────────────────────────
-- kit: layout
-  scenario: magazine
-  sample: layout/tideline-magazine-feature
-  goal:
-    en: Lay out a magazine cover and a feature spread with a threaded story.
-    zh: 排一本杂志的封面和一个专题跨页，正文在文本框之间串接。
-  frames:
-    - upto: 32
-      say: { en: 'Set up pages, swatches, styles and folios', zh: 设好页面、色板、样式和页码栏 }
-      lights: [pages, swatches]
-    - upto: 45
-      say: { en: Build the cover with masthead and cover lines, zh: 做出封面，放上刊名和封面标题 }
-      lights: [frames]
-    - upto: 72
-      say: { en: 'Add the feature artwork, headline and deck', zh: 加上专题配图、大标题和导语 }
-      lights: [frames, stories]
-    - upto: 94
-      say: { en: Thread the story and wrap a pull quote, zh: 串接正文，并让文字绕排引语 }
-      lights: [stories]
-    - upto: 114
-      say: { en: Add a facts box, zh: 加上一个数据小栏 }
-      lights: [frames, swatches]
-
-- kit: layout
-  scenario: brochure
-  sample: layout/community-garden-trifold
-  goal:
-    en: 'Lay out a tri-fold brochure for a community garden, outside and inside.'
-    zh: 为社区花园排一份三折页，包括外页和内页。
-  frames:
-    - upto: 36
-      say: { en: 'Set up swatches, styles and the cover panel', zh: 设好色板和样式，做出封面折页 }
-      lights: [swatches, frames]
-    - upto: 61
-      say: { en: Fill the inside flap and add flowers, zh: 填好内折页并加上小花 }
-      lights: [frames, stories]
-    - upto: 88
-      say: { en: Add opening hours and a small map, zh: 加上开放时间和一张小地图 }
-      lights: [frames]
-    - upto: 117
-      say: { en: Lay out the story and membership prices, zh: 排好花园故事和会员价格 }
-      lights: [stories]
-    - upto: 152
-      say: { en: Add the season calendar and footer, zh: 加上季节日历和页脚 }
-      lights: [frames, stories]
 
 # ── motion ───────────────────────────────────────────────────────────────────
 - kit: motion

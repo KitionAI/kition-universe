@@ -10,8 +10,6 @@ export const ORIGINS: Record<string, string> = {
   film: 'kfhjgkficf8e4f2d3a6ba9eagchfjekf 4f1g0c gcj9g6e7 eaf7c5b6 3a573573 6b8875a4',
   motion: 'akai 3faihf3f 5f4a55f5gaff 5573d3f5 a3a0 8381 c3c1 687a6b 7abadceb 7a88 bad8',
   cad: 'd3e6ca8c4a264280b1d3 86bid3 9bcb bibk',
-  vector: '0a2663b2g4kb 0a68d8kb 3945 6863 a892 d8d3 h9g4 a8akhbaa aj4baa',
-  layout: '212dede121 2d7ijied jij6e1 4acac6464a 8c82',
   pdf: '464agag646 7a8d6g8jcjegcdda 1044j4g010 6183b391 c1e3',
   slide: '050c7c7505 2c2f1h6h5f5c 7a9b9677 36283a4836 9ajij097 f9hch6f9',
   scene: '7jaidjak7j 7j8g4c385380c0f3h8gccgdj 4c7baddbgc 38a6h8',

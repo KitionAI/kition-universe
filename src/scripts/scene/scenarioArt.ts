@@ -728,41 +728,8 @@ const ART: Record<string, (c: C, K: string, r: () => number) => void> = {
     fill(c, `${K}44`, 508, 70, 110, 30, 15);
     text(c, INK, 'PDF/A', 563, 90, MONO, 'center');
   },
-  // ── vector ───────────────────────────────────────────────────────
-  'vector-logo'(c, K) {
-    dotsBg(c);
-    const pts = [
-      [220, 300],
-      [320, 90],
-      [420, 300],
-    ];
-    c.fillStyle = `${K}cc`;
-    c.beginPath();
-    c.moveTo(220, 300);
-    c.bezierCurveTo(240, 200, 280, 100, 320, 90);
-    c.bezierCurveTo(360, 100, 400, 200, 420, 300);
-    c.bezierCurveTo(360, 250, 280, 250, 220, 300);
-    c.fill();
-    dot(c, '#0b0c22', 320, 210, 34);
-    // handles
-    const handles = [
-      [240, 200, 220, 300],
-      [280, 100, 320, 90],
-      [360, 100, 320, 90],
-      [400, 200, 420, 300],
-    ];
-    handles.forEach(([hx, hy, ax, ay]) => {
-      line(c, CYAN, 1.5, [ax, ay, hx, hy]);
-      dot(c, CYAN, hx, hy, 5);
-    });
-    pts.forEach(([x, y]) => {
-      fill(c, INK, x - 6, y - 6, 12, 12, 1);
-      stroke(c, CYAN, x - 6, y - 6, 12, 12, 1, 2);
-    });
-    fill(c, INK, 230, 330, 180, 16, 5);
-    stroke(c, `${CYAN}88`, 200, 70, 240, 290, 0, 1);
-  },
-  'vector-icons'(c, K) {
+  // ── shared drawings ──────────────────────────────────────────────
+  'icon-grid'(c, K) {
     for (let i = 0; i < 8; i++) {
       const x = 40 + (i % 4) * 148;
       const y = 60 + Math.floor(i / 4) * 160;
@@ -790,34 +757,7 @@ const ART: Record<string, (c: C, K: string, r: () => number) => void> = {
       c.lineCap = 'butt';
     }
   },
-  'vector-recolor'(c, K) {
-    for (const [x, pal] of [
-      [30, ['#4a5bd8', '#7a8cff', '#c1c9ff', '#ffd27a']],
-      [330, [K, '#ff9ad5', '#ffe0f0', '#7fe3ff']],
-    ] as const) {
-      fill(c, pal[2], x, 50, 280, 230, 6);
-      dot(c, pal[3], x + 210, 110, 34);
-      c.fillStyle = pal[1];
-      c.beginPath();
-      c.moveTo(x, 280);
-      c.quadraticCurveTo(x + 90, 150, x + 180, 230);
-      c.quadraticCurveTo(x + 230, 190, x + 280, 230);
-      c.lineTo(x + 280, 280);
-      c.fill();
-      c.fillStyle = pal[0];
-      c.beginPath();
-      c.moveTo(x, 280);
-      c.quadraticCurveTo(x + 120, 210, x + 280, 270);
-      c.lineTo(x + 280, 280);
-      c.fill();
-      pal.forEach((col, k) => fill(c, col, x + 40 + k * 52, 300, 40, 40, 6));
-    }
-    arrow(c, INK, 312, 165, 328, 165, 3);
-    text(c, DIM, '.ai', 170, 372, MONO, 'center');
-    text(c, K, '.svg', 470, 372, MONO, 'center');
-  },
-  // ── layout ───────────────────────────────────────────────────────
-  'layout-magazine'(c, K, r) {
+  'page-spread'(c, K, r) {
     paper(c, 40, 50, 280, 320);
     paper(c, 320, 50, 280, 320);
     line(c, 'rgba(34,37,69,0.25)', 1, [320, 50, 320, 370]);
@@ -834,7 +774,7 @@ const ART: Record<string, (c: C, K: string, r: () => number) => void> = {
     arrow(c, K, 450, 340, 470, 80, 2);
     c.setLineDash([]);
   },
-  'layout-brochure'(c, K, r) {
+  'page-panels'(c, K, r) {
     for (let p = 0; p < 3; p++) {
       const x = 40 + p * 190;
       paper(c, x, 50, 180, 300);
@@ -848,27 +788,6 @@ const ART: Record<string, (c: C, K: string, r: () => number) => void> = {
       fill(c, col, 160 + i * 66, 362, 52, 22, 4);
       stroke(c, DIM, 160 + i * 66, 362, 52, 22, 4, 1);
     });
-  },
-  'layout-menu'(c, K, r) {
-    paper(c, 170, 40, 300, 350);
-    fill(c, K, 260, 62, 120, 16, 4);
-    for (let s = 0; s < 3; s++) {
-      const y = 104 + s * 92;
-      fill(c, '#222545', 196, y, 70, 9, 3);
-      for (let k = 0; k < 3; k++) {
-        const yy = y + 24 + k * 20;
-        fill(c, 'rgba(34,37,69,0.55)', 196, yy, 70 + r() * 50, 7, 3);
-        c.setLineDash([2, 4]);
-        line(c, 'rgba(34,37,69,0.35)', 1.5, [320, yy + 5, 410, yy + 5]);
-        c.setLineDash([]);
-        text(c, '#222545', `${(8 + r() * 30).toFixed(0)}`, 444, yy + 8, '700 12px ui-monospace, monospace', 'right');
-      }
-    }
-    fill(c, 'rgba(255,255,255,0.06)', 490, 60, 130, 140, 8);
-    for (let i = 0; i < 4; i++) {
-      text(c, i === 1 ? K : INK, '¶', 506, 90 + i * 30, '700 15px serif');
-      fill(c, i === 1 ? INK : DIM, 526, 81 + i * 30, 70, 7, 3);
-    }
   },
   // ── cad ──────────────────────────────────────────────────────────
   'cad-plan'(c, K) {

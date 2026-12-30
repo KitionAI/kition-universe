@@ -311,7 +311,7 @@ rendered after each group of commands. It is a recording, never a live model, an
 ## Rules this repo keeps
 
 - Kit order is fixed: motion, note, table, board, photo, film, doc, sheet, slide, pdf,
-  vector, layout, cad, html, scene, design. motion comes first. `scripts/check-data.mjs` enforces it.
+  cad, html, scene, design. motion comes first. `scripts/check-data.mjs` enforces it.
 - Every kit is presented the same way: no kit has a `status` or a maturity label (no Preview,
   Beta or similar), and no planet is drawn under construction. `scripts/check-data.mjs` enforces it.
 - Trademarks (Photoshop, AutoCAD, ...) never appear in planet or building names, and other

@@ -8,7 +8,7 @@
 # claim only what the kit's own features.yaml marks `has`.
 #
 # Kit order is fixed: motion, note, table, board, photo, film, doc, sheet, slide,
-# pdf, vector, layout, cad, html, scene, design (motion first; the `order` field decides).
+# pdf, cad, html, scene, design (motion first; the `order` field decides).
 
 site:
   name: Kition Universe
@@ -95,8 +95,8 @@ clusters:
     name: Kition Design
     label: { en: Design Cluster, zh: Design 星团 }
     blurb:
-      en: Images, vectors, page layout and interface design.
-      zh: 图像、矢量、版式和界面设计。
+      en: Images and interface design.
+      zh: 图像和界面设计。
     angle: 196
     distance: 29
   - id: video
@@ -774,144 +774,6 @@ planets:
       en: Agent ship landing on pdf to OCR a scanned contract
       zh: Agent 飞船降落 pdf，给扫描合同做 OCR
 
-  # ───────────────────────────── Design (cont.) ─────────────────────────────
-  - id: vector
-    order: 11
-    name: vector
-    cluster: design
-    kitId: kit.vector
-    planet: { en: Neon Planet, zh: 霓虹星 }
-    ext: .kvector
-    version: 0.2.8
-    color: { light: "#58810f", dark: "#a6d64a" }
-    surface: { style: grid, look: ice, size: 0.95, tilt: 0.6 }
-    # what the globe looks like on the star map, in words (keep it true to `surface`)
-    world:
-      en: "A crystal world of flat facets. Its seams glow like neon outlines and stay sharp from any distance."
-      zh: "一颗由平整切面组成的晶体星球。接缝像霓虹描边一样发光，离多远看都是锐利的。"
-    tagline:
-      en: Vector drawing that edits .svg and .kvector files, exports PDF and PNG, and opens .ai and .eps files for viewing.
-      zh: 能编辑 .svg 和 .kvector 文件的矢量绘图，导出 PDF、PNG，也能打开 .ai 和 .eps 文件查看。
-    summary:
-      en: >-
-        vector is a vector drawing kit for .svg files, which keep their editing data, and its own
-        .kvector format: open, save, save a copy and revert drawings, export them as PDF or PNG, and open
-        .ai and .eps files for viewing. An agent reads the drawing, fixes what the check reports and
-        works in a draft.
-      zh: vector 是矢量绘图 kit，编辑保留编辑数据的 .svg 文件和自有的 .kvector 格式：打开、保存、另存副本和还原绘图，导出 PDF 或 PNG，还能打开 .ai 和 .eps 文件查看。Agent 读取绘图，修复检查报告的问题，并在草稿里工作。
-    capabilities:
-      - id: paths
-        building: { en: Bezier Boulevard, zh: 贝塞尔大道 }
-        shape: spire
-        title: { en: Shapes and paths, zh: 形状和路径 }
-        body:
-          en: Rectangles, stars, spirals, grids and free paths, with paint and type.
-          zh: 矩形、星形、螺旋、网格和自由路径，加上填色和文字。
-      - id: recolor
-        building: { en: Neon Sign Works, zh: 霓虹招牌厂 }
-        shape: screen
-        title: { en: Recolour and effects, zh: 重新着色和效果 }
-        body:
-          en: Recolour artwork in one go and apply effects.
-          zh: 一次性给整幅作品换色，添加效果。
-      - id: artboards
-        building: { en: Artboard Arcade, zh: 画板长廊 }
-        shape: block
-        title: { en: Artboards and alignment, zh: 画板和对齐 }
-        body:
-          en: Multiple artboards, alignment and grouping.
-          zh: 多画板、对齐和编组。
-      - id: ai
-        building: { en: AI File Depot, zh: AI 文件仓库 }
-        shape: crane
-        title: { en: Views .ai, .eps and SVG, zh: 查看 .ai、.eps 和 SVG }
-        body:
-          en: Open .svg, .ai and .eps files for viewing; drawings are saved as .kvector.
-          zh: 打开 .svg、.ai 和 .eps 文件查看；绘图保存为 .kvector。
-      - id: export
-        building: { en: Export Lights, zh: 导出灯塔 }
-        shape: tower
-        title: { en: SVG, PDF and PNG export, zh: 导出 SVG、PDF 和 PNG }
-        body:
-          en: Export a drawing as SVG, PDF or PNG.
-          zh: 把绘图导出成 SVG、PDF 或 PNG。
-    formats:
-      native: [".svg", ".kvector"]
-      opens: [".ai", ".eps"]
-    commands:
-      - { name: shape.rectangle, what: { en: Draw a rectangle, zh: 画矩形 } }
-      - { name: shape.star, what: { en: Draw a star, zh: 画星形 } }
-      - { name: path.add, what: { en: Draw a path, zh: 画路径 } }
-      - { name: text.add, what: { en: Add type, zh: 添加文字 } }
-      - { name: arrange.group, what: { en: Group objects, zh: 编组 } }
-      - { name: swatch.edit, what: { en: Change a colour swatch, zh: 修改色板颜色 } }
-      - { name: object.setProps, what: { en: 'Set fills, strokes and opacity', zh: 设置填充、描边和不透明度 } }
-    ship:
-      en: Agent ship landing on vector to recolour a logo
-      zh: Agent 飞船降落 vector，给 logo 换配色
-
-  - id: layout
-    order: 12
-    name: layout
-    cluster: design
-    kitId: kit.layout
-    planet: { en: Publishing Planet, zh: 出版星 }
-    ext: .klayout
-    version: 0.2.10
-    color: { light: "#d32f8d", dark: "#f57bbd" }
-    surface: { style: patches, look: dunes, size: 1.0 }
-    # what the globe looks like on the star map, in words (keep it true to `surface`)
-    world:
-      en: "A desert of long, even ridges, like columns of type running across a page."
-      zh: "一片长而均匀的沙垄，像一页纸上排开的文字栏。"
-    tagline:
-      en: Page layout with threaded text frames, styles and swatches.
-      zh: 用串接的文本框、样式和色板排版。
-    summary:
-      en: >-
-        layout lays out pages: pages and guides, text threaded through frames, paragraph and character
-        styles, swatches, gradients and tables. An agent reads the pages, writes and formats text, and fixes
-        what the preflight check reports.
-      zh: layout 做页面排版：页面和参考线、在框架间串接的文字、段落和字符样式、色板、渐变和表格。Agent 读取页面、编写和设置文字格式，并修复预检报告的问题。
-    capabilities:
-      - id: pages
-        building: { en: Page Press, zh: 页面印刷所 }
-        shape: columns
-        title: { en: Pages and spreads, zh: 页面和跨页 }
-        body:
-          en: Pages and spreads laid out together on one canvas.
-          zh: 页面和跨页在一块画布上一起排。
-      - id: frames
-        building: { en: Frame Yard, zh: 框架工场 }
-        shape: block
-        title: { en: Frames, zh: 框架 }
-        body:
-          en: Create text and graphic frames and fill them.
-          zh: 创建文字框和图形框并填充内容。
-      - id: stories
-        building: { en: Story Mill, zh: 文章磨坊 }
-        shape: stack
-        title: { en: Stories and styles, zh: 文章和样式 }
-        body:
-          en: Text stories that flow through frames, with paragraph styles.
-          zh: 文字在框架之间连续排布，配合段落样式。
-      - id: swatches
-        building: { en: Swatch House, zh: 色板之家 }
-        shape: dome
-        title: { en: Swatches and tables, zh: 色板和表格 }
-        body:
-          en: Shared colour swatches and tables in the layout.
-          zh: 共享色板，版面里放表格。
-    formats:
-      native: [".klayout"]
-      opens: [".idml"]
-    commands:
-      - { name: frame.add, what: { en: Create a frame, zh: 创建框架 } }
-      - { name: object.set, what: { en: 'Set fill, stroke and text wrap', zh: 设置填充、描边和文本绕排 } }
-    ship:
-      en: Agent ship landing on layout to flow a story through its frames
-      zh: Agent 飞船降落 layout，让文字在框架间排开
-
   # ───────────────────────────── Video (cont.) ─────────────────────────────
   - id: motion
     order: 1
@@ -987,7 +849,7 @@ planets:
 
   # ───────────────────────────── CAD ─────────────────────────────
   - id: cad
-    order: 13
+    order: 11
     name: cad
     cluster: cad
     kitId: kit.cad
@@ -1061,7 +923,7 @@ planets:
       zh: Agent 飞船降落 cad，给平面图加标注
 
   - id: html
-    order: 14
+    order: 12
     name: html
     cluster: office
     kitId: kit.html
@@ -1105,7 +967,7 @@ planets:
     ship: { en: Agent ship landing on html to revise a page and inspect its PNG preview, zh: Agent 飞船降落 html，修改网页并检查 PNG 预览 }
 
   - id: scene
-    order: 15
+    order: 13
     name: scene
     cluster: cad
     kitId: kit.scene
@@ -1156,7 +1018,7 @@ planets:
     ship: { en: Agent ship landing on scene to model a scene and render a camera view, zh: Agent 飞船降落 scene，搭建场景并渲染相机画面 }
 
   - id: design
-    order: 16
+    order: 14
     name: design
     cluster: design
     kitId: kit.design

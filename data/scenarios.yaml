@@ -11,7 +11,7 @@
 
 html:
   - id: landing-page
-    art: layout-brochure
+    art: page-panels
     uses: [source, render]
     title: { en: Landing page preview, zh: 落地页预览 }
     body: { en: Edit HTML and CSS and inspect a PNG rendered by the kit engine., zh: 编辑 HTML 与 CSS，检查 kit 引擎渲染的 PNG。 }
@@ -45,12 +45,12 @@ scene:
 
 design:
   - id: app-interface
-    art: layout-magazine
+    art: page-spread
     uses: [frames, layout]
     title: { en: App interface, zh: 应用界面 }
     body: { en: Compose screens from frames, text and shapes with auto layout., zh: 用画框、文字、图形和自动布局构建应用界面。 }
   - id: component-library
-    art: vector-icons
+    art: icon-grid
     uses: [frames, components]
     title: { en: Reusable UI library, zh: 可复用 UI 库 }
     body: { en: Build components with shared styles and variables across your screens., zh: 构建组件，通过共享样式和变量在多个界面间复用。 }
@@ -271,52 +271,6 @@ pdf:
     body:
       en: OCR makes scanned pages searchable, and conversion to PDF/A keeps them readable for the long term.
       zh: OCR 让扫描页可以搜索，转成 PDF/A 长期保存。
-
-vector:
-  - id: logo
-    art: vector-logo
-    uses: [paths]
-    title: { en: Logo construction, zh: Logo 设计 }
-    body:
-      en: Shapes and free paths with their handles, plus type, built up into a logo you can export as SVG.
-      zh: 用形状、自由路径和锚点手柄，加上文字，搭出一个能导出 SVG 的 Logo。
-  - id: icon-set
-    art: vector-icons
-    uses: [artboards, export]
-    title: { en: Icon set, zh: 图标集 }
-    body:
-      en: One icon per artboard, aligned and grouped, exported as SVG, PNG and CSS for the web.
-      zh: 每个图标一个画板，对齐、编组，导出 SVG、PNG 和网页用的 CSS。
-  - id: recolor
-    art: vector-recolor
-    uses: [recolor, ai]
-    title: { en: Recolour a brand illustration, zh: 插画换品牌色 }
-    body:
-      en: Open the .ai file and recolour the whole illustration in one go for a new palette.
-      zh: 打开 .ai 文件，一次把整幅插画换成新的配色。
-
-layout:
-  - id: magazine
-    art: layout-magazine
-    uses: [pages, stories]
-    title: { en: Magazine spread, zh: 杂志跨页 }
-    body:
-      en: Pages and spreads side by side on one canvas, with a text story flowing from column to column.
-      zh: 页面和跨页并排放在一张画布上，正文从一栏流到下一栏。
-  - id: brochure
-    art: layout-brochure
-    uses: [frames, swatches]
-    title: { en: Product brochure, zh: 产品手册 }
-    body:
-      en: Text and graphic frames filled with copy and photos, coloured from shared swatches.
-      zh: 文本框和图形框里放文案和照片，颜色都取自共享色板。
-  - id: menu
-    art: layout-menu
-    uses: [stories, swatches]
-    title: { en: Restaurant menu, zh: 餐厅菜单 }
-    body:
-      en: Paragraph styles keep every dish and price consistent, and a table in the layout lines up the prices.
-      zh: 段落样式让每道菜和价格保持一致，版面里的表格把价格对齐。
 
 motion:
   - id: title
