@@ -49,7 +49,6 @@ export const GET: APIRoute = ({ site }) => {
       out.push(`- ${p.summary.en}`);
       out.push(`- On the star map: ${worldFacts(p.surface, 'en').join(', ')}. ${p.world.en}`);
       out.push(`- Native files: ${p.formats.native.join(', ')}${p.formats.opens.length ? `; also opens ${p.formats.opens.join(', ')}` : ''}`);
-      if (p.version) out.push(`- Kit version ${p.version} (the version Kition Desktop ${u.site.facts.desktop} ships)`);
       out.push(`- Capabilities: ${p.capabilities.map((x) => `${x.title.en} (${x.body.en.replace(/\.$/, '')})`).join('; ')}`);
       out.push(`- Example commands: ${p.commands.map((x) => `${x.name} (${x.what.en.toLowerCase()})`).join(', ')}`);
       out.push(`- What you can make: ${p.scenarios.map((x) => `${x.title.en}${x.template ? ` ([template](${x.template}))` : ''}`).join('; ')}`);

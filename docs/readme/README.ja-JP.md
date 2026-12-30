@@ -14,7 +14,7 @@ Kition Universe：AI のためのオープンなプロ向けソフトウェア�
 
 ## これは何か
 
-Kition は「kit」と呼ぶ 16 のプロ向けエディタです。文書、表計算、スライド、PDF、画像、動画、ベクター、CAD、3D シーンなどを扱います。どの kit も実際のファイルを開き、Kit Harness Protocol（KHP）というひとつのオープンなプロトコルを通じて AI エージェントが操作できます。
+Kition は「kit」と呼ぶ 16 のプロ向けエディタです。文書、表計算、スライド、PDF、画像、ポスター、動画、音楽、CAD、3D シーンなどを扱います。どの kit も実際のファイルを開き、Kit Harness Protocol（KHP）というひとつのオープンなプロトコルを通じて AI エージェントが操作できます。
 
 Kition Universe はその全体をひと目で見られる場所です。各 kit で何が作れるか、AI はそれをどう使うか、あなた自身はどう使えるか、という 3 つの問いに答えます。
 
@@ -56,7 +56,7 @@ kit の上に作られた製品は、プロダクト銀河の惑星になり、�
 
 ## 16 の kit
 
-kit ひとつが惑星ひとつです。Preview と書かれた kit はまだ開発中で、惑星には足場が組まれています。
+kit ひとつが惑星ひとつです。Design、Mockup、Music の惑星はまだありません。地図にある design の惑星は、いまの Mockup を紹介しています。
 
 | Kit | 編集するもの | ファイル | 惑星 |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ kit ひとつが惑星ひとつです。Preview と書かれた kit はまだ開
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | 表計算 | `.xlsx` | 都市の惑星 |
 | [**slide**](https://universe.kition.ai/planet/slide/) | プレゼンテーション | `.kslide` | ガス惑星 |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | PDF のページ、フォーム、墨消し | `.pdf` | クレーターの岩石惑星 |
-| [**vector**](https://universe.kition.ai/planet/vector/) | ベクターイラスト | `.kvector` | 結晶の惑星 |
-| [**layout**](https://universe.kition.ai/planet/layout/) | ページレイアウト | `.klayout` | 砂丘の惑星 |
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D 製図 | `.dxf` | クレーターの岩石惑星 |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | Web ページ | `.html` | 嵐の惑星 |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | 3D シーン | `.kscene` | 海の惑星 |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | インターフェースデザイン | `.kdesign` | 結晶の惑星 |
+| [**html**](https://universe.kition.ai/planet/html/) | Web ページ | `.html` | 嵐の惑星 |
+| [**scene**](https://universe.kition.ai/planet/scene/) | 3D シーン | `.kscene` | 海の惑星 |
+| [**design**](https://github.com/KitionAI/kition-design) | ポスター、表紙、SNS 投稿画像 | `.kdesign` | まだ地図にありません |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Web サイトとアプリのデザイン | `.kmockup` | まだ地図にありません |
+| [**music**](https://github.com/KitionAI/kition-music) | 曲と伴奏トラック | `.kmusic` | まだ地図にありません |
 
 ## 知っておくとよいこと
 

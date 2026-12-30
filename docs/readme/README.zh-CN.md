@@ -14,7 +14,7 @@ Kition Universe：Kition 的 3D 星图，Kition 是为 AI 准备的开源专业�
 
 ## 这是什么
 
-Kition 是 16 个专业编辑器，我们叫它 kit：文档、电子表格、幻灯片、PDF、图像、视频、矢量图、CAD、三维场景等等。每个 kit 都直接打开真实文件，也都能通过同一个开放协议 Kit Harness Protocol（KHP）交给 AI Agent 来操作。
+Kition 是 16 个专业编辑器，我们叫它 kit：文档、电子表格、幻灯片、PDF、图像、海报、视频、音乐、CAD、三维场景等等。每个 kit 都直接打开真实文件，也都能通过同一个开放协议 Kit Harness Protocol（KHP）交给 AI Agent 来操作。
 
 Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit 能做出什么，AI 是怎么用它的，你自己又可以怎么用。
 
@@ -56,7 +56,7 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 
 ## 16 个 kit
 
-每个 kit 是一颗星球。标着 Preview 的还在建设中，星球外面搭着脚手架。
+每个 kit 是一颗星球。Design、Mockup 和 Music 还没有自己的星球；星图上的 design 星球，介绍的是现在叫 Mockup 的 kit。
 
 | Kit | 编辑什么 | 文件 | 它的星球 |
 | --- | --- | --- | --- |
@@ -70,12 +70,12 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 | [**sheet**](https://universe.kition.ai/planet/sheet/) | 电子表格 | `.xlsx` | 城市星球 |
 | [**slide**](https://universe.kition.ai/planet/slide/) | 演示文稿 | `.kslide` | 气态巨行星 |
 | [**pdf**](https://universe.kition.ai/planet/pdf/) | PDF 页面、表单和涂黑 | `.pdf` | 陨石坑岩石星 |
-| [**vector**](https://universe.kition.ai/planet/vector/) | 矢量插画 | `.kvector` | 晶体星球 |
-| [**layout**](https://universe.kition.ai/planet/layout/) | 版式排版 | `.klayout` | 沙丘星球 |
 | [**cad**](https://universe.kition.ai/planet/cad/) | 二维工程制图 | `.dxf` | 陨石坑岩石星 |
-| [**html**](https://universe.kition.ai/planet/html/) · Preview | 网页 | `.html` | 风暴星球 |
-| [**scene**](https://universe.kition.ai/planet/scene/) · Preview | 三维场景 | `.kscene` | 海洋星球 |
-| [**design**](https://universe.kition.ai/planet/design/) · Preview | 界面设计 | `.kdesign` | 晶体星球 |
+| [**html**](https://universe.kition.ai/planet/html/) | 网页 | `.html` | 风暴星球 |
+| [**scene**](https://universe.kition.ai/planet/scene/) | 三维场景 | `.kscene` | 海洋星球 |
+| [**design**](https://github.com/KitionAI/kition-design) | 海报、封面和社交媒体配图 | `.kdesign` | 还没上星图 |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | 网站和应用界面 | `.kmockup` | 还没上星图 |
+| [**music**](https://github.com/KitionAI/kition-music) | 歌曲和伴奏 | `.kmusic` | 还没上星图 |
 
 ## 需要知道的
 
