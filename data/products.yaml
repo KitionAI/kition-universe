@@ -68,18 +68,21 @@ products:
     description: >-
       Kition One is a self-hosted team workspace built only on the Kition SDK and kit packages; it is not
       released yet. It embeds the kits' editors for documents, spreadsheets, slides, PDFs, tables, whiteboards,
-      design, media, CAD, HTML and 3D scenes, and creates files through the same kits' headless engines.
+      photos, posters, interface designs, media, music, CAD, HTML and 3D scenes, and creates files through the
+      same kits' headless engines.
       Organizations get accounts with SSO, personal and team spaces, folders, content permissions, share
-      links, version history, trash, a wiki, full-text search, comments and an inbox. Several people edit
-      the same file at once, in every kind of file, each in their own colour;
-      AI agents, the built-in one or your own, edit a draft that a person compares and merges.
+      links, version history, trash, a wiki, full-text search, comments and an inbox. In fourteen of the
+      sixteen kits several people edit the same file at once, each in their own colour; in Design and Music
+      one person edits at a time and the others follow live. AI agents, the built-in one or your own, edit
+      a draft that a person compares and merges.
     description_zh: >-
       Kition One 是仅使用 Kition SDK 和 kit 包构建的自托管团队工作空间，尚未发布。它嵌入各个 kit 的编辑器，
-      覆盖文档、表格、幻灯片、PDF、多维表、白板、设计、影像、CAD、HTML 和三维场景，并通过同一套 kit 的无界面引擎创建文件。
+      覆盖文档、表格、幻灯片、PDF、多维表、白板、图片、海报、界面设计、影像、音乐、CAD、HTML 和三维场景，
+      并通过同一套 kit 的无界面引擎创建文件。
       组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
-      全文搜索、评论和信箱。每种文件都可以多人同时编辑，每个人有自己的颜色；
-      AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
-    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, mockup]
+      全文搜索、评论和信箱。16 个 kit 中有 14 个支持多人同时编辑，每个人有自己的颜色；Design 和 Music
+      同一时间由一人编辑，其他人实时跟随。AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, mockup, design, music]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
@@ -87,7 +90,8 @@ products:
     editors_pick: false
     status: early-access
     added: 2026-10-31
-    last_checked: 2026-12-05
+    last_checked: 2027-01-01
     sources:
       - Kition, first party (not released yet)
-      - https://one.kition.ai (Request early access and Book a demo; the Docker image is available at launch; 2026-12-05)
+      - https://one.kition.ai (Request early access and Book a demo; the Docker image is available at launch; 2027-01-01)
+      - KitionAI/kition-one README.md (16 kits, who edits together; 2027-01-01)
