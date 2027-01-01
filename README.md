@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: a 3D star map of Kition, the open pro suite for AI. 16 kit planets, scenario galaxies, and replays of AI agents doing real work on real files.
+Kition Universe: a 3D star map of Kition, the open pro suite for AI. Kit planets, scenario galaxies, and replays of AI agents doing real work on real files.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe is the place to see all of that at a glance. It answers three qu
 
 ## What you can do here
 
-### Visit 16 planets, one per kit
+### Visit the kit planets
 
-Each kit has its own world: an ocean planet, a gas giant, a city grid, a lava world. Click a planet to see what the kit makes, then land on it and walk its city, where every building is something the kit can do.
+Every planet is a world of its own: an ocean planet, a gas giant, a city grid, a lava world. Click a planet to see what the kit makes, then land on it and walk its city, where every building is something the kit can do.
 
 ### Watch an agent at work
 

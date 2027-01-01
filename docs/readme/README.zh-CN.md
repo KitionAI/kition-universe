@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe：Kition 的 3D 星图，Kition 是为 AI 准备的开源专业软件套件。16 颗 kit 星球、场景星系，以及 AI Agent 在真实文件上干活的录制回放。
+Kition Universe：Kition 的 3D 星图，Kition 是为 AI 准备的开源专业软件套件。kit 星球、场景星系，以及 AI Agent 在真实文件上干活的录制回放。
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 
 ## 在这里可以做什么
 
-### 逛 16 颗星球，一个 kit 一颗
+### 逛 kit 星球
 
-每个 kit 有自己的世界：海洋星球、气态巨行星、城市网格、熔岩星球。点一颗星球看它能做什么，再降落下去逛它的城市，城里每栋建筑都是这个 kit 的一项能力。
+每颗星球都是一个不同的世界：海洋星球、气态巨行星、城市网格、熔岩星球。点一颗星球看它能做什么，再降落下去逛它的城市，城里每栋建筑都是这个 kit 的一项能力。
 
 ### 看 AI Agent 干活
 

@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe : une carte stellaire en 3D de Kition, la suite professionnelle ouverte pour l’IA. 16 planètes, une par kit, des galaxies de scénarios et des enregistrements d’agents IA qui font un vrai travail sur de vrais fichiers.
+Kition Universe : une carte stellaire en 3D de Kition, la suite professionnelle ouverte pour l’IA. Des planètes de kits, des galaxies de scénarios et des enregistrements d’agents IA qui font un vrai travail sur de vrais fichiers.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe permet de voir tout cela d’un coup d’œil. Il répond à tro
 
 ## Ce que vous pouvez faire ici
 
-### Visiter 16 planètes, une par kit
+### Visiter les planètes des kits
 
-Chaque kit a son propre monde : une planète océan, une géante gazeuse, une ville en damier, un monde de lave. Cliquez sur une planète pour voir ce que le kit produit, puis atterrissez et parcourez sa ville, où chaque bâtiment correspond à quelque chose que le kit sait faire.
+Chaque planète est un monde à part : une planète océan, une géante gazeuse, une ville en damier, un monde de lave. Cliquez sur une planète pour voir ce que le kit produit, puis atterrissez et parcourez sa ville, où chaque bâtiment correspond à quelque chose que le kit sait faire.
 
 ### Regarder un agent travailler
 

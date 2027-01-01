@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: bản đồ sao 3D của Kition, bộ phần mềm chuyên nghiệp mở dành cho AI. 16 hành tinh, mỗi kit một hành tinh, các thiên hà kịch bản và bản phát lại cảnh tác tử AI làm việc thật trên tệp thật.
+Kition Universe: bản đồ sao 3D của Kition, bộ phần mềm chuyên nghiệp mở dành cho AI. Các hành tinh kit, các thiên hà kịch bản và bản phát lại cảnh tác tử AI làm việc thật trên tệp thật.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe là nơi để nhìn thấy tất cả những điều đó tron
 
 ## Bạn có thể làm gì ở đây
 
-### Ghé thăm 16 hành tinh, mỗi kit một hành tinh
+### Ghé thăm các hành tinh kit
 
-Mỗi kit có một thế giới riêng: hành tinh đại dương, hành tinh khí khổng lồ, thành phố ô lưới, thế giới dung nham. Nhấp vào một hành tinh để xem kit làm ra được gì, rồi hạ cánh và đi dạo trong thành phố của nó, nơi mỗi tòa nhà là một việc kit làm được.
+Mỗi hành tinh là một thế giới riêng: hành tinh đại dương, hành tinh khí khổng lồ, thành phố ô lưới, thế giới dung nham. Nhấp vào một hành tinh để xem kit làm ra được gì, rồi hạ cánh và đi dạo trong thành phố của nó, nơi mỗi tòa nhà là một việc kit làm được.
 
 ### Xem tác tử làm việc
 
