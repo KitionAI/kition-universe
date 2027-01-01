@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe：AI のためのオープンなプロ向けソフトウェア群、Kition の 3D 星図です。kit の惑星、シナリオ銀河、そして AI エージェントが実際のファイルで作業するリプレイがあります。
+Kition Universe：AI のためのオープンなプロ向けソフトウェア群、Kition の 3D 星図です。kit ごとの 16 の惑星、シナリオ銀河、そして AI エージェントが実際のファイルで作業するリプレイがあります。
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe はその全体をひと目で見られる場所です。各 kit
 
 ## ここでできること
 
-### kit の惑星を訪ねる
+### kit ごとの 16 の惑星を訪ねる
 
-惑星はそれぞれ別の世界です。海の惑星、ガス惑星、都市の格子、溶岩の惑星。惑星をクリックすると kit で作れるものがわかり、着陸すると街を歩けます。街の建物ひとつひとつが kit の機能です。
+kit にはそれぞれの世界があります。海の惑星、ガス惑星、都市の格子、溶岩の惑星。惑星をクリックすると kit で作れるものがわかり、着陸すると街を歩けます。街の建物ひとつひとつが kit の機能です。
 
 ### エージェントの作業を見る
 
@@ -56,7 +56,7 @@ kit の上に作られた製品は、プロダクト銀河の惑星になり、�
 
 ## 16 の kit
 
-kit ひとつが惑星ひとつです。Design、Mockup、Music の惑星はまだありません。地図にある design の惑星は、いまの Mockup を紹介しています。
+kit ひとつが惑星ひとつです。
 
 | Kit | 編集するもの | ファイル | 惑星 |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ kit ひとつが惑星ひとつです。Design、Mockup、Music の惑星はま�
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D 製図 | `.dxf` | クレーターの岩石惑星 |
 | [**html**](https://universe.kition.ai/planet/html/) | Web ページ | `.html` | 嵐の惑星 |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 3D シーン | `.kscene` | 海の惑星 |
-| [**design**](https://github.com/KitionAI/kition-design) | ポスター、表紙、SNS 投稿画像 | `.kdesign` | まだ地図にありません |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Web サイトとアプリのデザイン | `.kmockup` | まだ地図にありません |
-| [**music**](https://github.com/KitionAI/kition-music) | 曲と伴奏トラック | `.kmusic` | まだ地図にありません |
+| [**design**](https://github.com/KitionAI/kition-design) | ポスター、表紙、SNS 投稿画像 | `.kdesign` | ガス惑星 |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Web サイトとアプリのデザイン | `.kmockup` | 結晶の惑星 |
+| [**music**](https://github.com/KitionAI/kition-music) | 曲と伴奏トラック | `.kmusic` | 砂丘の惑星 |
 
 ## 知っておくとよいこと
 

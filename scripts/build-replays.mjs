@@ -11,7 +11,9 @@
 //
 // Needs the sibling checkouts (kition-showcase, the kit repositories, kition-fonts)
 // and each kit's runner: `cargo build --release -p kition-<kit>-kit --example showcase`.
-// A replay whose kit has no runner, or whose render fails, is left out and reported.
+// A kit without a runner here takes the frames kition-showcase recorded with that runner, command by
+// command (its tools/trace.mjs, kition-showcase/.trace/<kit>/<slug>/), when one exists at every `upto`.
+// A replay that has neither, or whose render fails, is left out and reported.
 //
 //   node scripts/build-replays.mjs            build everything
 //   node scripts/build-replays.mjs sheet doc  only these kits (others keep their built files)
@@ -92,6 +94,16 @@ function render(sample, kit, upto, file, work) {
   return report.renders[0].size;
 }
 
+/** The frame the kit drew after `upto` commands when the sample was recorded, and the kit's commit then. */
+function recorded(entry, upto, file) {
+  const dir = path.join(SHOWCASE, '.trace', entry.sample);
+  const trace = JSON.parse(fs.readFileSync(path.join(dir, 'trace.json'), 'utf8'));
+  const beat = trace.beats.find((b) => b.at === upto);
+  if (!beat) throw new Error(`no runner, and no recorded frame after ${upto} commands (there are some after ${trace.beats.map((b) => b.at).join(', ')})`);
+  fs.copyFileSync(path.join(dir, beat.frame), file);
+  return { size: trace.frameSize, commands: trace.commands, commit: trace.kit.commit };
+}
+
 let built = 0;
 const problems = [];
 for (const entry of entries) {
@@ -103,7 +115,8 @@ for (const entry of entries) {
   const dir = path.join(OUT, entry.kit, entry.scenario);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ku-replay-'));
   try {
-    if (!fs.existsSync(runner)) throw new Error(`no runner: build it in ${cfg.repo} (cargo build --release -p ${cfg.package} --example showcase)`);
+    const live = fs.existsSync(runner);
+    if (!live && !fs.existsSync(path.join(SHOWCASE, '.trace', entry.sample, 'trace.json'))) throw new Error(`no runner: build it in ${cfg.repo} (cargo build --release -p ${cfg.package} --example showcase)`);
     if (!fs.existsSync(sampleFile)) throw new Error(`no sample ${entry.sample}`);
     const sample = load(fs.readFileSync(sampleFile, 'utf8'));
     const total = sample.steps.length;
@@ -112,18 +125,25 @@ for (const entry of entries) {
     fs.mkdirSync(dir, { recursive: true });
     const frames = [];
     let from = 0;
+    let commit = live ? git(path.join(KITION_ROOT, cfg.repo), 'rev-parse', '--short=10', 'HEAD') : '';
     for (const [index, frame] of entry.frames.entries()) {
       const png = path.join(work, `${index + 1}.png`);
-      const [w, h] = render(sample, entry.kit, frame.upto, png, work);
       const img = `${index + 1}.webp`;
-      execFileSync('cwebp', ['-quiet', '-q', '82', png, '-o', path.join(dir, img)]);
+      let w, h;
+      if (live) {
+        [w, h] = render(sample, entry.kit, frame.upto, png, work);
+        execFileSync('cwebp', ['-quiet', '-q', '82', png, '-o', path.join(dir, img)]);
+      } else {
+        const shot = recorded(entry, frame.upto, path.join(dir, img));
+        if (shot.commands !== total) throw new Error(`the recording has ${shot.commands} commands, the sample ${total}: record it again in kition-showcase`);
+        [[w, h], commit] = [shot.size, shot.commit];
+      }
       frames.push({
         img, w, h, say: frame.say, lights: frame.lights,
         steps: sample.steps.slice(from, frame.upto).map((step) => ({ c: step.command, a: brief(step.params) })),
       });
       from = frame.upto;
     }
-    const commit = git(path.join(KITION_ROOT, cfg.repo), 'rev-parse', '--short=10', 'HEAD');
     const base = { kit: entry.kit, scenario: entry.scenario, sample: entry.sample, title: sample.title, file: sample.document.name, goal: entry.goal, commands: total, commit };
     fs.writeFileSync(path.join(dir, 'replay.json'), JSON.stringify({ ...base, frames }));
     manifest[id] = { ...base, frames: frames.map((f) => ({ img: f.img, w: f.w, h: f.h, say: f.say, lights: f.lights, steps: f.steps.length })) };

@@ -296,153 +296,219 @@
    }
   ]
  },
- "design/app-interface": {
+ "design/brand-cards": {
   "kit": "design",
-  "scenario": "app-interface",
-  "sample": "design/plant-care-login",
-  "title": "Plant Care App Login",
-  "file": "plant-care-login.kdesign",
+  "scenario": "brand-cards",
+  "sample": "design/coffee-shop-opening",
+  "title": "Coffee Shop Opening Post",
+  "file": "coffee-shop-opening.kdesign",
   "goal": {
-   "en": "Design a mobile sign-in screen with auto layout.",
-   "zh": "用自动布局设计一个手机登录界面。"
+   "en": "Make an opening post in a coffee shop's own colors.",
+   "zh": "用一家咖啡店自己的颜色做一张开业配图。"
   },
-  "commands": 37,
-  "commit": "6038a87865",
+  "commands": 17,
+  "commit": "a141eff002",
   "frames": [
    {
     "img": "1.webp",
-    "w": 390,
-    "h": 844,
+    "w": 640,
+    "h": 640,
     "say": {
-     "en": "Set the screen background and two glows",
-     "zh": "设好界面底色和两团光晕"
+     "en": "Name the shop's colors and set the table",
+     "zh": "给店里的颜色起好名字，摆上桌面"
     },
     "lights": [
-     "frames"
+     "brand"
+    ],
+    "steps": 7
+   },
+   {
+    "img": "2.webp",
+    "w": 640,
+    "h": 640,
+    "say": {
+     "en": "Draw the saucer and the cup",
+     "zh": "画出杯碟和杯子"
+    },
+    "lights": [
+     "layers"
     ],
     "steps": 4
    },
    {
-    "img": "2.webp",
-    "w": 390,
-    "h": 844,
+    "img": "3.webp",
+    "w": 640,
+    "h": 640,
     "say": {
-     "en": "Add the logo and welcome text",
-     "zh": "加上标志和欢迎文字"
+     "en": "Pour the coffee and a heart of milk",
+     "zh": "倒上咖啡，拉一颗奶泡爱心"
     },
     "lights": [
-     "layout"
+     "layers"
+    ],
+    "steps": 3
+   },
+   {
+    "img": "4.webp",
+    "w": 640,
+    "h": 640,
+    "say": {
+     "en": "Write the news, the address and the name",
+     "zh": "写上消息、地址和店名"
+    },
+    "lights": [
+     "layers"
+    ],
+    "steps": 3
+   }
+  ]
+ },
+ "design/event-poster": {
+  "kit": "design",
+  "scenario": "event-poster",
+  "sample": "design/spring-tea-festival-poster",
+  "title": "Spring Tea Festival Poster",
+  "file": "spring-tea-festival-poster.kdesign",
+  "goal": {
+   "en": "Design a poster for a spring tea festival.",
+   "zh": "做一张春茶节的海报。"
+  },
+  "commands": 16,
+  "commit": "a141eff002",
+  "frames": [
+   {
+    "img": "1.webp",
+    "w": 480,
+    "h": 640,
+    "say": {
+     "en": "Set the paper and hang the sun",
+     "zh": "铺好底色，挂上太阳"
+    },
+    "lights": [
+     "layers"
+    ],
+    "steps": 2
+   },
+   {
+    "img": "2.webp",
+    "w": 480,
+    "h": 640,
+    "say": {
+     "en": "Lay four ranges of hills behind each other",
+     "zh": "一层一层铺开四重远山"
+    },
+    "lights": [
+     "layers"
+    ],
+    "steps": 4
+   },
+   {
+    "img": "3.webp",
+    "w": 480,
+    "h": 640,
+    "say": {
+     "en": "Draw the rows of tea and begin the words",
+     "zh": "画出一行行茶树，写下第一行字"
+    },
+    "lights": [
+     "layers"
     ],
     "steps": 6
    },
    {
-    "img": "3.webp",
-    "w": 390,
-    "h": 844,
-    "say": {
-     "en": "Build the email and password fields",
-     "zh": "做出邮箱和密码输入框"
-    },
-    "lights": [
-     "layout"
-    ],
-    "steps": 11
-   },
-   {
     "img": "4.webp",
-    "w": 390,
-    "h": 844,
+    "w": 480,
+    "h": 640,
     "say": {
-     "en": "Add the sign-in and passkey buttons",
-     "zh": "加上登录按钮和通行密钥按钮"
+     "en": "Add the seal, the name and the date",
+     "zh": "加上印章、名字和日期"
     },
     "lights": [
-     "layout"
+     "layers"
     ],
-    "steps": 9
-   },
-   {
-    "img": "5.webp",
-    "w": 390,
-    "h": 844,
-    "say": {
-     "en": "Add the status bar and home indicator",
-     "zh": "加上状态栏和底部横条"
-    },
-    "lights": [
-     "frames"
-    ],
-    "steps": 7
+    "steps": 4
    }
   ]
  },
- "design/connected-prototype": {
+ "design/social-set": {
   "kit": "design",
-  "scenario": "connected-prototype",
-  "sample": "design/habit-app-onboarding-flow",
-  "title": "Habit App Onboarding Flow",
-  "file": "habit-app-onboarding-flow.kdesign",
+  "scenario": "social-set",
+  "sample": "design/autumn-market-poster",
+  "title": "Autumn Market Poster",
+  "file": "autumn-market-poster.kdesign",
   "goal": {
-   "en": "Design a three-screen onboarding flow and link it as a prototype.",
-   "zh": "设计三屏的新手引导流程，并连成可点击的原型。"
+   "en": "Design a market poster, then make it a square post and a story.",
+   "zh": "做一张集市海报，再把它变成方形图和竖版长图。"
   },
-  "commands": 64,
-  "commit": "6038a87865",
+  "commands": 37,
+  "commit": "a141eff002",
   "frames": [
    {
     "img": "1.webp",
-    "w": 390,
-    "h": 844,
+    "w": 480,
+    "h": 640,
     "say": {
-     "en": "Build the first onboarding screen",
-     "zh": "做出第一屏引导页"
+     "en": "Name the colors and text styles, hang the awning",
+     "zh": "定好颜色和文字样式，挂上雨棚"
     },
     "lights": [
-     "frames",
-     "layout"
+     "brand",
+     "layers"
     ],
-    "steps": 17
+    "steps": 21
    },
    {
     "img": "2.webp",
-    "w": 860,
-    "h": 844,
+    "w": 480,
+    "h": 640,
     "say": {
-     "en": "Build the second screen with a streak",
-     "zh": "做出第二屏，展示连续打卡"
+     "en": "Write the heading",
+     "zh": "写上标题"
     },
     "lights": [
-     "frames",
-     "layout"
+     "layers"
     ],
-    "steps": 22
+    "steps": 2
    },
    {
     "img": "3.webp",
-    "w": 960,
-    "h": 609,
+    "w": 480,
+    "h": 640,
     "say": {
-     "en": "Build the third screen with a reminder",
-     "zh": "做出第三屏，展示提醒通知"
+     "en": "Draw the pumpkins and an apple",
+     "zh": "画上南瓜和一个苹果"
     },
     "lights": [
-     "frames",
-     "layout"
+     "layers"
     ],
-    "steps": 17
+    "steps": 6
    },
    {
     "img": "4.webp",
-    "w": 960,
-    "h": 609,
+    "w": 480,
+    "h": 640,
     "say": {
-     "en": "Link the buttons into a prototype flow",
-     "zh": "把按钮连成原型流程"
+     "en": "Put the date and the place in a frame",
+     "zh": "把日期和地点放进画框"
     },
     "lights": [
-     "prototype"
+     "layers"
     ],
-    "steps": 8
+    "steps": 5
+   },
+   {
+    "img": "5.webp",
+    "w": 480,
+    "h": 640,
+    "say": {
+     "en": "Add a QR code, then make the square post and the story",
+     "zh": "加上二维码，再做出方形图和竖版长图"
+    },
+    "lights": [
+     "layers",
+     "sizes"
+    ],
+    "steps": 3
    }
   ]
  },
@@ -677,6 +743,156 @@
    }
   ]
  },
+ "mockup/app-interface": {
+  "kit": "mockup",
+  "scenario": "app-interface",
+  "sample": "mockup/plant-care-login",
+  "title": "Plant Care App Login",
+  "file": "plant-care-login.kmockup",
+  "goal": {
+   "en": "Design a mobile sign-in screen with auto layout.",
+   "zh": "用自动布局设计一个手机登录界面。"
+  },
+  "commands": 37,
+  "commit": "6038a87865",
+  "frames": [
+   {
+    "img": "1.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Set the screen background and two glows",
+     "zh": "设好界面底色和两团光晕"
+    },
+    "lights": [
+     "frames"
+    ],
+    "steps": 4
+   },
+   {
+    "img": "2.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Add the logo and welcome text",
+     "zh": "加上标志和欢迎文字"
+    },
+    "lights": [
+     "layout"
+    ],
+    "steps": 6
+   },
+   {
+    "img": "3.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Build the email and password fields",
+     "zh": "做出邮箱和密码输入框"
+    },
+    "lights": [
+     "layout"
+    ],
+    "steps": 11
+   },
+   {
+    "img": "4.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Add the sign-in and passkey buttons",
+     "zh": "加上登录按钮和通行密钥按钮"
+    },
+    "lights": [
+     "layout"
+    ],
+    "steps": 9
+   },
+   {
+    "img": "5.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Add the status bar and home indicator",
+     "zh": "加上状态栏和底部横条"
+    },
+    "lights": [
+     "frames"
+    ],
+    "steps": 7
+   }
+  ]
+ },
+ "mockup/connected-prototype": {
+  "kit": "mockup",
+  "scenario": "connected-prototype",
+  "sample": "mockup/habit-app-onboarding-flow",
+  "title": "Habit App Onboarding Flow",
+  "file": "habit-app-onboarding-flow.kmockup",
+  "goal": {
+   "en": "Design a three-screen onboarding flow and link it as a prototype.",
+   "zh": "设计三屏的新手引导流程，并连成可点击的原型。"
+  },
+  "commands": 64,
+  "commit": "6038a87865",
+  "frames": [
+   {
+    "img": "1.webp",
+    "w": 390,
+    "h": 844,
+    "say": {
+     "en": "Build the first onboarding screen",
+     "zh": "做出第一屏引导页"
+    },
+    "lights": [
+     "frames",
+     "layout"
+    ],
+    "steps": 17
+   },
+   {
+    "img": "2.webp",
+    "w": 860,
+    "h": 844,
+    "say": {
+     "en": "Build the second screen with a streak",
+     "zh": "做出第二屏，展示连续打卡"
+    },
+    "lights": [
+     "frames",
+     "layout"
+    ],
+    "steps": 22
+   },
+   {
+    "img": "3.webp",
+    "w": 960,
+    "h": 609,
+    "say": {
+     "en": "Build the third screen with a reminder",
+     "zh": "做出第三屏，展示提醒通知"
+    },
+    "lights": [
+     "frames",
+     "layout"
+    ],
+    "steps": 17
+   },
+   {
+    "img": "4.webp",
+    "w": 960,
+    "h": 609,
+    "say": {
+     "en": "Link the buttons into a prototype flow",
+     "zh": "把按钮连成原型流程"
+    },
+    "lights": [
+     "prototype"
+    ],
+    "steps": 8
+   }
+  ]
+ },
  "motion/lower-third": {
   "kit": "motion",
   "scenario": "lower-third",
@@ -808,6 +1024,160 @@
      "layers"
     ],
     "steps": 5
+   }
+  ]
+ },
+ "music/backing-track": {
+  "kit": "music",
+  "scenario": "backing-track",
+  "sample": "music/night-drive-synthwave",
+  "title": "Night Drive Synthwave",
+  "file": "night-drive-synthwave.kmusic",
+  "goal": {
+   "en": "Build a night-drive track from a bass line up.",
+   "zh": "从一条贝斯开始，写一首夜间开车的曲子。"
+  },
+  "commands": 33,
+  "commit": "c075457fbc",
+  "frames": [
+   {
+    "img": "1.webp",
+    "w": 1056,
+    "h": 512,
+    "say": {
+     "en": "Set the tempo and key and start a pulsing bass",
+     "zh": "定好速度和调，先起一条律动的贝斯"
+    },
+    "lights": [
+     "arrange",
+     "notes"
+    ],
+    "steps": 8
+   },
+   {
+    "img": "2.webp",
+    "w": 1056,
+    "h": 512,
+    "say": {
+     "en": "Open its filter, add a wide pad and the drums",
+     "zh": "打开滤波，加上宽阔的铺底和鼓"
+    },
+    "lights": [
+     "instruments",
+     "notes"
+    ],
+    "steps": 8
+   },
+   {
+    "img": "3.webp",
+    "w": 1056,
+    "h": 512,
+    "say": {
+     "en": "Break the chords into an arpeggio",
+     "zh": "把和弦拆成琶音"
+    },
+    "lights": [
+     "notes"
+    ],
+    "steps": 3
+   },
+   {
+    "img": "4.webp",
+    "w": 1056,
+    "h": 512,
+    "say": {
+     "en": "Add the lead, a shared room and the final mix",
+     "zh": "加上主旋律、共用的混响和最后的混音"
+    },
+    "lights": [
+     "instruments"
+    ],
+    "steps": 14
+   }
+  ]
+ },
+ "music/video-score": {
+  "kit": "music",
+  "scenario": "video-score",
+  "sample": "music/thirty-second-launch-track",
+  "title": "Thirty-Second Launch Track",
+  "file": "thirty-second-launch-track.kmusic",
+  "goal": {
+   "en": "Write a track for a launch video, exactly thirty seconds long.",
+   "zh": "给一段发布视频写配乐，正好三十秒。"
+  },
+  "commands": 41,
+  "commit": "c075457fbc",
+  "frames": [
+   {
+    "img": "1.webp",
+    "w": 1056,
+    "h": 528,
+    "say": {
+     "en": "Name four sections and pick a guitar pattern",
+     "zh": "标出四个段落，写一段吉他拨弦"
+    },
+    "lights": [
+     "arrange",
+     "notes"
+    ],
+    "steps": 9
+   },
+   {
+    "img": "2.webp",
+    "w": 1056,
+    "h": 528,
+    "say": {
+     "en": "Bring in the tambourine and the drums",
+     "zh": "加入铃鼓和鼓组"
+    },
+    "lights": [
+     "notes",
+     "instruments"
+    ],
+    "steps": 6
+   },
+   {
+    "img": "3.webp",
+    "w": 1056,
+    "h": 528,
+    "say": {
+     "en": "Put a bass line under them",
+     "zh": "在下面垫上贝斯"
+    },
+    "lights": [
+     "notes",
+     "instruments"
+    ],
+    "steps": 4
+   },
+   {
+    "img": "4.webp",
+    "w": 1056,
+    "h": 528,
+    "say": {
+     "en": "Lift the peak with piano and a hook",
+     "zh": "用钢琴和一句旋律把高潮托起来"
+    },
+    "lights": [
+     "notes",
+     "instruments"
+    ],
+    "steps": 7
+   },
+   {
+    "img": "5.webp",
+    "w": 1056,
+    "h": 528,
+    "say": {
+     "en": "Write the last hit, mix it and fit it to 30 seconds",
+     "zh": "写好最后一击，混音，再对准 30 秒"
+    },
+    "lights": [
+     "instruments",
+     "fit"
+    ],
+    "steps": 15
    }
   ]
  },

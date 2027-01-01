@@ -677,7 +677,7 @@ export function signature(id: string, hues: KitHues, shared: { wall: THREE.Mater
       height = 9; radius = 4;
       break;
     }
-    case 'design': {
+    case 'mockup': {
       b.cyl(3.6, 4, .7, paint('dark'));
       for (let i = 0; i < 3; i++) {
         const panel = b.pivot({ x: (i - 1) * 2.4, y: 1 + i * .9, z: (i - 1) * -.6 });
@@ -686,6 +686,75 @@ export function signature(id: string, hues: KitHues, shared: { wall: THREE.Mater
         for (let j = 0; j < 3; j++) panel.box(1.8, .4, .12, paint('#d4fff0', .3), { y: 1 + j * .85, z: .25 });
       }
       height = 9; radius = 5;
+      break;
+    }
+    // Poster Planet: one poster on a stand, and the same poster beside it as a square and as a tall story.
+    case 'design': {
+      plinth(3.9);
+      const sheet = (w: number, h: number, p: Pos, sun: number) => {
+        const s = b.pivot(p);
+        s.box(w + 0.24, h + 0.24, 0.18, ink);
+        s.box(w, h, 0.1, paint('main', 0.35), { y: 0.12, z: 0.1 });
+        // a big sun and a lower one in front of it, then the heading and two lines of facts
+        s.cyl(sun, sun, 0.06, neon('#ffd98a'), { x: w * 0.12, y: 0.12 + h * 0.66, z: 0.18, rx: Math.PI / 2, centred: true }, 40);
+        s.cyl(sun * 0.62, sun * 0.62, 0.06, paint('light', 0.5), { x: -w * 0.2, y: 0.12 + h * 0.52, z: 0.22, rx: Math.PI / 2, centred: true }, 40);
+        s.box(w * 0.8, h * 0.085, 0.06, cream, { y: 0.12 + h * 0.25, z: 0.18 });
+        s.box(w * 0.52, h * 0.085, 0.06, cream, { x: -w * 0.14, y: 0.12 + h * 0.135, z: 0.18 });
+        s.box(w * 0.36, h * 0.035, 0.06, paint('light', 0.5), { x: -w * 0.22, y: 0.12 + h * 0.06, z: 0.18 });
+        return s;
+      };
+      // the easel behind the large one
+      for (const x of [-1.5, 1.5]) b.rod(new THREE.Vector3(x, 0.3, 0.1), new THREE.Vector3(x * 0.35, 8.3, -0.5), 0.1, paint('dark', 0.2));
+      b.rod(new THREE.Vector3(0, 0.3, -2.4), new THREE.Vector3(0, 8, -0.5), 0.1, paint('dark', 0.2));
+      b.box(4.6, 0.16, 0.5, paint('dark', 0.2), { y: 1.1, z: 0.1 });
+      sheet(4.1, 5.9, { y: 1.26, z: 0.05, rx: -0.05 }, 1.25);
+      // its other sizes float beside it and follow it
+      const square = sheet(1.9, 1.9, { x: -3.3, y: 3.1, z: 0.9, ry: 0.42 }, 0.5);
+      const story = sheet(1.35, 2.5, { x: 3.2, y: 2.5, z: 0.9, ry: -0.42 }, 0.42);
+      anims.push((t) => {
+        square.g.position.y = 3.1 + Math.sin(t * 0.8) * 0.18;
+        story.g.position.y = 2.5 + Math.sin(t * 0.8 + 0.5) * 0.18;
+      });
+      height = 8.5;
+      break;
+    }
+    // Melody Planet: a gramophone with a turning record, and a ring of bars that rise and fall like a level meter.
+    case 'music': {
+      plinth(3.9);
+      b.box(3.5, 1.3, 3.5, paint('dark', 0.25), { y: 0.3 });
+      b.box(3.7, 0.16, 3.7, paint('main', 0.35), { y: 1.6 });
+      const disc = b.pivot({ y: 1.84 });
+      disc.cyl(1.55, 1.55, 0.1, paint('#15172a', 0.05, 0.5), { centred: true }, 48);
+      for (const q of [0.7, 0.95, 1.2, 1.42]) disc.torus(q, 0.018, paint('light', 0.5), { y: 0.06, rx: Math.PI / 2 });
+      disc.cyl(0.46, 0.46, 0.12, neon('light'), { centred: true }, 32);
+      disc.box(0.7, 0.03, 0.09, ink, { y: 0.06 });
+      spin(disc, 'y', -2.2);
+      // the arm from the record up to the horn
+      const brass = paint('#e8c27a', 0.3, 0.7);
+      b.rod(new THREE.Vector3(0.75, 2, 0.5), new THREE.Vector3(1.35, 2.35, -1.5), 0.09, brass);
+      b.rod(new THREE.Vector3(1.35, 1.7, -1.5), new THREE.Vector3(1.1, 4.3, -1.5), 0.14, brass);
+      const horn = b.pivot({ x: 1.1, y: 4.3, z: -1.5, rz: 0.75, rx: 0.55 });
+      const bell = new THREE.LatheGeometry([[0.14, 0], [0.24, 0.9], [0.44, 1.8], [0.85, 2.7], [1.55, 3.4], [2.35, 3.75]].map(([x, y]) => new THREE.Vector2(x, y)), 40);
+      const shell = (paint('main', 0.4, 0.5) as THREE.MeshStandardMaterial).clone();
+      shell.side = THREE.DoubleSide;
+      painted.push({ m: shell, hue: 'main', glow: 0.4 });
+      horn.mesh(bell, shell);
+      horn.torus(2.35, 0.08, brass, { y: 3.75, rx: Math.PI / 2 });
+      // the level meter
+      const bars: THREE.Mesh[] = [];
+      for (let i = 0; i < 28; i++) {
+        const a = (i / 28) * Math.PI * 2;
+        const bar = b.box(0.3, 1, 0.3, paint(i % 4 ? 'main' : 'light', 0.45), { x: Math.cos(a) * 3.35, y: 0.3, z: Math.sin(a) * 3.35, ry: -a });
+        bars.push(bar);
+      }
+      const level = (t: number) => bars.forEach((bar, i) => {
+        const h = 0.25 + 0.95 * Math.abs(Math.sin(t * 1.9 + i * 0.9) * Math.cos(t * 0.8 + i * 0.37));
+        bar.scale.y = h;
+        bar.position.y = 0.3 + h / 2;
+      });
+      level(0);
+      anims.push(level);
+      height = 8.2;
       break;
     }
     case 'html': {

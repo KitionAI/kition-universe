@@ -375,6 +375,129 @@ const ART: Record<string, (c: C, K: string, r: () => number) => void> = {
       text(c, INK, `↓ ${f}`, 170 + i * 150, 350, MONO, 'center');
     });
   },
+  // ── design ───────────────────────────────────────────────────────
+  'design-poster'(c, K) {
+    poster(c, K, 190, 50, 250, 334);
+    // the chosen heading with its handles, and the layers beside the page
+    stroke(c, CYAN, 206, 262, 200, 30, 0, 1.5);
+    for (const [x, y] of [[206, 262], [406, 262], [206, 292], [406, 292]]) fill(c, INK, x - 4, y - 4, 8, 8, 1);
+    fill(c, 'rgba(255,255,255,0.06)', 466, 50, 150, 334, 8);
+    ['T', 'T', '●', '●', '▦'].forEach((l, i) => {
+      const y = 64 + i * 62;
+      fill(c, i === 0 ? `${K}44` : 'rgba(255,255,255,0.05)', 476, y, 130, 50, 6);
+      fill(c, 'rgba(255,255,255,0.12)', 484, y + 8, 34, 34, 4);
+      text(c, INK, l, 501, y + 31, '700 16px sans-serif', 'center');
+      fill(c, DIM, 528, y + 20, 62 - i * 7, 8, 4);
+    });
+    // ready arrangements to begin from
+    for (let i = 0; i < 3; i++) poster(c, [K, '#7fe3ff', '#ffc35c'][i], 30 + (i % 2) * 74, 50 + Math.floor(i / 2) * 104, 64, 86);
+    stroke(c, INK, 27, 47, 70, 92, 4, 2);
+    fill(c, `${K}44`, 104, 154, 64, 86, 6);
+    text(c, INK, '+', 136, 205, '600 26px sans-serif', 'center');
+    for (let i = 0; i < 3; i++) fill(c, DIM, 30, 270 + i * 22, 138 - i * 30, 9, 4);
+  },
+  'design-sizes'(c, K) {
+    poster(c, K, 36, 70, 192, 256);
+    poster(c, K, 290, 70, 160, 160);
+    poster(c, K, 490, 70, 126, 224);
+    poster(c, K, 290, 276, 160, 84);
+    c.setLineDash([6, 5]);
+    for (const [x, y] of [[286, 150], [286, 318]]) line(c, CYAN, 2, [232, 198, 258, 198, 258, y, x, y]);
+    line(c, CYAN, 2, [258, 198, 258, 252, 470, 252, 470, 180, 486, 180]);
+    c.setLineDash([]);
+    [['3:4', 132, 348], ['1:1', 370, 252], ['9:16', 553, 316], ['1.91:1', 370, 380]].forEach(([s, x, y]) => text(c, DIM, s as string, x as number, y as number, MONO, 'center'));
+  },
+  'design-brand'(c, K) {
+    // named colours and text styles
+    fill(c, 'rgba(255,255,255,0.06)', 24, 50, 210, 334, 8);
+    [K, '#241a55', '#ffd98a', '#fbf6e9', CYAN].forEach((col, i) => {
+      fill(c, col, 40, 66 + i * 36, 28, 28, 6);
+      fill(c, DIM, 80, 76 + i * 36, 110 - (i % 3) * 24, 8, 4);
+    });
+    line(c, FAINT, 1, [40, 252, 218, 252]);
+    text(c, INK, 'Aa', 40, 292, '800 30px sans-serif');
+    text(c, INK, 'Aa', 40, 328, '500 22px sans-serif');
+    text(c, DIM, 'Aa', 40, 358, '500 15px sans-serif');
+    [280, 318, 350].forEach((y, i) => fill(c, DIM, 92, y, 100 - i * 20, 8, 4));
+    // a card's two sides and a post in them
+    fill(c, K, 262, 62, 200, 116, 8);
+    dot(c, '#ffd98a', 310, 120, 26);
+    fill(c, '#fbf6e9', 352, 104, 86, 12, 4);
+    fill(c, 'rgba(251,246,233,0.6)', 352, 126, 60, 8, 4);
+    fill(c, '#fbf6e9', 262, 200, 200, 116, 8);
+    fill(c, K, 282, 222, 96, 14, 4);
+    for (let i = 0; i < 3; i++) fill(c, 'rgba(36,26,85,0.45)', 282, 250 + i * 16, 120 - i * 22, 7, 3);
+    poster(c, K, 484, 62, 132, 176);
+    fill(c, `${K}44`, 484, 286, 132, 30, 15);
+    text(c, INK, '↓ PDF', 550, 306, MONO, 'center');
+  },
+  // ── music ────────────────────────────────────────────────────────
+  'music-arrange'(c, K, r) {
+    // the film above, the song of the same length below
+    fill(c, '#0d0f24', 24, 50, 592, 46, 4);
+    for (let i = 0; i < 12; i++) fill(c, i % 2 ? '#1d2050' : `${K}55`, 28 + i * 49, 56, 45, 34, 3);
+    ['#c9cfe6', '#8d96c9', '#c9cfe6', '#8d96c9'].forEach((col, i) => fill(c, `${col}55`, 88 + [0, 110, 264, 440][i], 112, [106, 150, 172, 88][i], 18, 3));
+    const col = [K, CYAN, AMBER, '#d27cf0'];
+    for (let t = 0; t < 4; t++) {
+      const y = 142 + t * 58;
+      fill(c, 'rgba(255,255,255,0.06)', 24, y, 56, 50, 4);
+      dot(c, col[t], 52, y + 25, 8);
+      for (let b = 0; b < 4; b++) {
+        if ((t === 1 && b === 0) || (t === 3 && b < 2)) continue;
+        const x = 88 + b * 132;
+        fill(c, `${col[t]}33`, x, y, 128, 50, 4);
+        fill(c, col[t], x, y, 128, 4, 2);
+        for (let n = 0; n < 12; n++) fill(c, col[t], x + 6 + n * 10, y + 12 + Math.floor(r() * 7) * 5, t === 1 ? 9 : 6, 3, 1);
+      }
+    }
+    line(c, INK, 2, [616, 44, 616, 384]);
+    text(c, INK, '0:30.0', 608, 42, MONO, 'right');
+  },
+  'music-roll'(c, K, r) {
+    for (let i = 0; i < 17; i++) {
+      const black = [1, 3, 6, 8, 10].includes(i % 12);
+      fill(c, black ? '#1a1c38' : '#e9ecff', 24, 50 + i * 20, 56, 19, 2);
+      fill(c, black ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.07)', 84, 50 + i * 20, 532, 19, 0);
+    }
+    for (let i = 0; i <= 16; i++) line(c, i % 4 ? FAINT : DIM, 1, [84 + i * 33.2, 50, 84 + i * 33.2, 390]);
+    // four chords, a line above them, a bass below
+    [[4, 7, 11], [3, 6, 11], [5, 8, 12], [4, 9, 12]].forEach((ch, b) => {
+      for (const n of ch) fill(c, K, 86 + b * 132.8, 51 + n * 20, 112, 17, 4);
+      for (const q of [0, 1.5, 2.5]) fill(c, CYAN, 86 + b * 132.8 + q * 33.2, 51 + (14 + (b % 3)) * 20, 28, 17, 4);
+      for (let q = 0; q < 4; q++) fill(c, AMBER, 86 + b * 132.8 + q * 33.2, 51 + Math.floor(r() * 3) * 20, 26, 17, 4);
+    });
+    line(c, INK, 2, [318, 46, 318, 390]);
+  },
+  'music-mix'(c, K, r) {
+    for (let i = 0; i < 7; i++) {
+      const x = 24 + i * 70;
+      const last = i === 6;
+      fill(c, last ? `${K}33` : 'rgba(255,255,255,0.06)', x, 50, 62, 334, 6);
+      c.strokeStyle = last ? K : CYAN;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(x + 31, 84, 14, Math.PI * 0.75, Math.PI * (0.9 + r() * 1.2));
+      c.stroke();
+      fill(c, '#0d0f24', x + 12, 118, 8, 220, 4);
+      const v = 130 + r() * 90;
+      fill(c, INK, x + 6, v, 20, 12, 3);
+      const h = 90 + r() * 110;
+      const g = c.createLinearGradient(0, 338 - h, 0, 338);
+      g.addColorStop(0, AMBER);
+      g.addColorStop(0.35, GREEN);
+      fill(c, '#0d0f24', x + 36, 118, 14, 220, 3);
+      fill(c, g as unknown as string, x + 36, 338 - h, 14, h, 3);
+      fill(c, DIM, x + 10, 354, 42, 8, 4);
+    }
+    ['WAV', 'WAV', 'MIDI'].forEach((f, i) => {
+      fill(c, `${K}44`, 526, 74 + i * 48, 90, 30, 15);
+      text(c, INK, `↓ ${f}`, 571, 94 + i * 48, MONO, 'center');
+    });
+    for (let i = 0; i < 30; i++) {
+      const h = 6 + Math.abs(Math.sin(i * 0.7)) * 60 * (0.5 + r() * 0.5);
+      fill(c, K, 526 + i * 3, 300 - h / 2, 2, h, 1);
+    }
+  },
   // ── film / motion ────────────────────────────────────────────────
   'timeline-edit'(c, K, r) {
     viewer(c, 170, 46, 300, 170, K);
@@ -889,6 +1012,28 @@ function dims(c: C, x1: number, y1: number, x2: number, y2: number, label: strin
   if (vertical) c.rotate(-Math.PI / 2);
   fill(c, '#0a0c1e', -28, -9, 56, 16, 2);
   text(c, AMBER, label, 0, 4, '600 12px ui-monospace, monospace', 'center');
+  c.restore();
+}
+/** A small poster in the kit colour: two suns, a heading and its facts, laid out for the shape it has. */
+function poster(c: C, K: string, x: number, y: number, w: number, h: number) {
+  const wide = w / h > 1.3;
+  const q = Math.min(w, h);
+  const g = c.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, K);
+  g.addColorStop(1, '#241a55');
+  c.save();
+  rr(c, x, y, w, h, 5);
+  c.clip();
+  fill(c, g as unknown as string, x, y, w, h, 0);
+  const sx = x + w * (wide ? 0.74 : 0.6);
+  const sy = y + h * (wide ? 0.5 : 0.34);
+  dot(c, '#ffd98a', sx, sy, q * 0.27);
+  dot(c, `${K}cc`, sx - q * 0.24, sy + q * 0.12, q * 0.18);
+  const tw = wide ? w * 0.42 : w * 0.8;
+  const ty = y + h * (wide ? 0.34 : 0.66);
+  fill(c, INK, x + w * 0.07, ty, tw, q * 0.085, 3);
+  fill(c, INK, x + w * 0.07, ty + q * 0.12, tw * 0.64, q * 0.085, 3);
+  fill(c, 'rgba(233,236,255,0.6)', x + w * 0.07, ty + q * 0.25, tw * 0.45, q * 0.04, 2);
   c.restore();
 }
 function paper(c: C, x: number, y: number, w: number, h: number) {

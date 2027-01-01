@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: AI를 위한 오픈 프로 소프트웨어 모음, Kition의 3D 별 지도입니다. kit 행성, 시나리오 은하, 그리고 AI 에이전트가 실제 파일로 일하는 리플레이가 있습니다.
+Kition Universe: AI를 위한 오픈 프로 소프트웨어 모음, Kition의 3D 별 지도입니다. kit마다 하나씩 16개의 행성, 시나리오 은하, 그리고 AI 에이전트가 실제 파일로 일하는 리플레이가 있습니다.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe는 이 모든 것을 한눈에 보는 곳입니다. 각 kit으�
 
 ## 여기서 할 수 있는 일
 
-### kit 행성 방문하기
+### kit마다 하나씩, 16개의 행성 방문하기
 
-행성마다 고유한 세계가 있습니다. 바다 행성, 가스 행성, 도시 격자, 용암 행성. 행성을 클릭하면 kit으로 만들 수 있는 것을 보여 주고, 착륙하면 도시를 둘러볼 수 있습니다. 도시의 건물 하나하나가 kit의 기능입니다.
+kit마다 고유한 세계가 있습니다. 바다 행성, 가스 행성, 도시 격자, 용암 행성. 행성을 클릭하면 kit으로 만들 수 있는 것을 보여 주고, 착륙하면 도시를 둘러볼 수 있습니다. 도시의 건물 하나하나가 kit의 기능입니다.
 
 ### 에이전트가 일하는 모습 보기
 
@@ -56,7 +56,7 @@ kit 위에 만든 제품은 제품 은하의 행성이 되고, 사용하는 kit�
 
 ## 16개의 kit
 
-kit 하나가 행성 하나입니다. Design, Mockup, Music의 행성은 아직 없습니다. 지도에 있는 design 행성은 지금의 Mockup을 소개합니다.
+kit 하나가 행성 하나입니다.
 
 | Kit | 편집 대상 | 파일 | 행성 |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ kit 하나가 행성 하나입니다. Design, Mockup, Music의 행성은 아직 
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D 도면 | `.dxf` | 분화구 암석 행성 |
 | [**html**](https://universe.kition.ai/planet/html/) | 웹 페이지 | `.html` | 폭풍 행성 |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 3D 장면 | `.kscene` | 바다 행성 |
-| [**design**](https://github.com/KitionAI/kition-design) | 포스터, 표지, 소셜 게시물 | `.kdesign` | 아직 지도에 없음 |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | 웹사이트와 앱 디자인 | `.kmockup` | 아직 지도에 없음 |
-| [**music**](https://github.com/KitionAI/kition-music) | 노래와 반주 트랙 | `.kmusic` | 아직 지도에 없음 |
+| [**design**](https://github.com/KitionAI/kition-design) | 포스터, 표지, 소셜 게시물 | `.kdesign` | 가스 행성 |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | 웹사이트와 앱 디자인 | `.kmockup` | 결정 행성 |
+| [**music**](https://github.com/KitionAI/kition-music) | 노래와 반주 트랙 | `.kmusic` | 모래 언덕 행성 |
 
 ## 알아 둘 점
 

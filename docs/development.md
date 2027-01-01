@@ -269,6 +269,8 @@ rendered after each group of commands. It is a recording, never a live model, an
   checkouts (kition-showcase, the kit repositories, kition-fonts), each kit's runner
   (`cargo build --release -p kition-<kit>-kit --example showcase`) and `cwebp`. The output is
   committed, so building the site needs none of that. Only replays in the manifest are offered.
+  A kit without a runner here takes the frames kition-showcase recorded with it
+  (`kition-showcase/.trace/<kit>/<slug>/`), so each `upto` has to be a step that was recorded.
 - **Where they play.** `src/components/AgentReplay.astro` and `src/scripts/replay.ts`: one panel
   per page, opened by any `data-replay="<kit>/<scenario>"` element or `?replay=<kit>/<scenario>`.
   It works without WebGL. On a planet page the buildings named in `lights` glow while their
@@ -311,7 +313,7 @@ rendered after each group of commands. It is a recording, never a live model, an
 ## Rules this repo keeps
 
 - Kit order is fixed: motion, note, table, board, photo, film, doc, sheet, slide, pdf,
-  cad, html, scene, design. motion comes first. `scripts/check-data.mjs` enforces it.
+  cad, html, scene, mockup, design, music. motion comes first. `scripts/check-data.mjs` enforces it.
 - Every kit is presented the same way: no kit has a `status` or a maturity label (no Preview,
   Beta or similar), and no planet is drawn under construction. `scripts/check-data.mjs` enforces it.
 - Trademarks (Photoshop, AutoCAD, ...) never appear in planet or building names, and other

@@ -12,7 +12,7 @@
 # - Links to someone else's site carry rel="nofollow ugc" until `badge_verified` is true.
 # - Only the maintainer sets `editors_pick`.
 #
-# kits:     ids from data/universe.yaml, in the fixed order motion, note … design
+# kits:     ids from data/universe.yaml, in the fixed order motion, note … music
 # delivery: embed | script | headless | mcp
 # collab:   none | cloud | server (leave out when unknown)
 # category: office | design | video | engineering | education | developer-tools | ai-agent | other
@@ -34,15 +34,15 @@ products:
     description: >-
       Kition Desktop is the first product built on the kits. It opens each kit's own editor inside the app, so one
       workspace edits Markdown notes, tables, whiteboards, PSDs, videos, DOCX, XLSX, PPTX, PDFs,
-      motion graphics, DXF drawings, HTML, 3D scenes and interface designs. When no editor is open, its agent drives the same kits
+      motion graphics, DXF drawings, HTML, 3D scenes, interface designs, posters and songs. When no editor is open, its agent drives the same kits
       headless, and the kit tools are also served to other AI harnesses over MCP. It is free, for macOS (Apple
       silicon and Intel), Windows and Linux, from https://kition.ai/download.
     description_zh: >-
       Kition Desktop 是第一个用这些 kit 搭起来的产品。它在应用里直接打开每个 kit 自己的编辑器，一个工作台就能编辑
-      Markdown 笔记、表格、白板、PSD、视频、DOCX、XLSX、PPTX、PDF、动态图形、DXF 图纸、HTML、三维场景和界面设计。
+      Markdown 笔记、表格、白板、PSD、视频、DOCX、XLSX、PPTX、PDF、动态图形、DXF 图纸、HTML、三维场景、界面设计、海报和歌曲。
       没有打开编辑器时，Agent 以无界面方式驱动同样的 kit；这些 kit 工具也通过 MCP 提供给其他 AI 工具。
       免费，支持 macOS（Apple 芯片和 Intel）、Windows 和 Linux，下载地址 https://kition.ai/download。
-    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, design]
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, mockup, design, music]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }
@@ -52,9 +52,9 @@ products:
     editors_pick: false
     status: live
     added: 2026-10-25
-    last_checked: 2026-12-05
+    last_checked: 2027-01-01
     sources:
-      - KitionAI/kition README.md (tagline, 2026-12-05)
+      - KitionAI/kition README.md (tagline, 2027-01-01)
       - https://kition.ai/download (free, macOS Apple silicon and Intel, Windows, Linux; 2026-12-05)
       - KitionAI/kition docs/kits.md (kit editors in the app, headless kits, the MCP endpoint)
 
@@ -79,7 +79,7 @@ products:
       组织可以使用带单点登录的账号、个人与团队空间、文件夹、内容权限、分享链接、版本历史、回收站、知识库、
       全文搜索、评论和信箱。每种文件都可以多人同时编辑，每个人有自己的颜色；
       AI Agent（内置的或你自己的）在草稿中修改，由人比较和合并。
-    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, design]
+    kits: [motion, note, table, board, photo, film, doc, sheet, slide, pdf, cad, html, scene, mockup]
     delivery: [embed, headless, mcp]
     category: office
     author: { name: Kition, url: 'https://kition.ai', github: KitionAI }

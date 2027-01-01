@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: eine 3D-Sternenkarte von Kition, der offenen Profi-Suite für KI. Kit-Planeten, Szenario-Galaxien und Aufzeichnungen von KI-Agenten bei echter Arbeit an echten Dateien.
+Kition Universe: eine 3D-Sternenkarte von Kition, der offenen Profi-Suite für KI. 16 Kit-Planeten, Szenario-Galaxien und Aufzeichnungen von KI-Agenten bei echter Arbeit an echten Dateien.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe zeigt das alles auf einen Blick. Es beantwortet drei Fragen: Was
 
 ## Was Sie hier tun können
 
-### Die Planeten der Kits besuchen
+### 16 Planeten besuchen, einen pro Kit
 
-Jeder Planet ist eine eigene Welt: ein Ozeanplanet, ein Gasriese, ein Stadtraster, eine Lavawelt. Ein Klick auf einen Planeten zeigt, was das Kit herstellt. Nach der Landung gehen Sie durch seine Stadt, in der jedes Gebäude für etwas steht, das das Kit kann.
+Jedes Kit hat seine eigene Welt: einen Ozeanplaneten, einen Gasriesen, ein Stadtraster, eine Lavawelt. Ein Klick auf einen Planeten zeigt, was das Kit herstellt. Nach der Landung gehen Sie durch seine Stadt, in der jedes Gebäude für etwas steht, das das Kit kann.
 
 ### Einem Agenten bei der Arbeit zusehen
 
@@ -56,7 +56,7 @@ Zeigen Sie in der Übersicht auf eine Szenario-Galaxie, und Linien führen zu de
 
 ## Die 16 Kits
 
-Jedes Kit ist ein Planet. Design, Mockup und Music haben noch keinen; der Planet design auf der Karte zeigt das Kit, das jetzt Mockup heißt.
+Jedes Kit ist ein Planet.
 
 | Kit | Was es bearbeitet | Datei | Sein Planet |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Jedes Kit ist ein Planet. Design, Mockup und Music haben noch keinen; der Planet
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D-Zeichnungen | `.dxf` | Kraterfels |
 | [**html**](https://universe.kition.ai/planet/html/) | Webseiten | `.html` | Sturmwelt |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 3D-Szenen | `.kscene` | Ozeanwelt |
-| [**design**](https://github.com/KitionAI/kition-design) | Poster, Cover und Social-Media-Beiträge | `.kdesign` | Noch nicht auf der Karte |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites und Apps | `.kmockup` | Noch nicht auf der Karte |
-| [**music**](https://github.com/KitionAI/kition-music) | Songs und Begleitspuren | `.kmusic` | Noch nicht auf der Karte |
+| [**design**](https://github.com/KitionAI/kition-design) | Poster, Cover und Social-Media-Beiträge | `.kdesign` | Gasriese |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites und Apps | `.kmockup` | Kristallwelt |
+| [**music**](https://github.com/KitionAI/kition-music) | Songs und Begleitspuren | `.kmusic` | Dünenwelt |
 
 ## Gut zu wissen
 

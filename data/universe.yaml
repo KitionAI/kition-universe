@@ -8,7 +8,7 @@
 # claim only what the kit's own features.yaml marks `has`.
 #
 # Kit order is fixed: motion, note, table, board, photo, film, doc, sheet, slide,
-# pdf, cad, html, scene, design (motion first; the `order` field decides).
+# pdf, cad, html, scene, mockup, design, music (motion first; the `order` field decides).
 
 site:
   name: Kition Universe
@@ -30,7 +30,7 @@ site:
     license: Apache-2.0
     # Each planet's `version` is the kit version this Kition Desktop release ships: the pins in
     # KitionAI/kition kits/kits.lock.json at the release's tag. Update both together.
-    desktop: 0.2.2026122418
+    desktop: 0.2.2026123007
 
 star:
   name: Kit Harness Protocol
@@ -95,16 +95,16 @@ clusters:
     name: Kition Design
     label: { en: Design Cluster, zh: Design 星团 }
     blurb:
-      en: Images and interface design.
-      zh: 图像和界面设计。
+      en: Images, posters and interface design.
+      zh: 图像、海报和界面设计。
     angle: 196
     distance: 29
   - id: video
     name: Kition Media
     label: { en: Media Cluster, zh: Media 星团 }
     blurb:
-      en: Video editing and motion graphics.
-      zh: 视频剪辑和动态图形。
+      en: Video editing, motion graphics and music.
+      zh: 视频剪辑、动态图形和音乐。
     angle: 140
     distance: 30
   - id: cad
@@ -125,7 +125,7 @@ planets:
     kitId: kit.note
     planet: { en: Library Planet, zh: 图书馆星 }
     ext: .md
-    version: 0.2.9
+    version: 0.2.2026123007
     color: { light: "#5645d4", dark: "#8b7cf0" }
     surface: { style: bands, look: gas, size: 1.18, moons: 1, tilt: 0.2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -197,7 +197,7 @@ planets:
     kitId: kit.table
     planet: { en: Warehouse Planet, zh: 仓库星 }
     ext: .ktable
-    version: 0.2.6
+    version: 0.2.2026123007
     color: { light: "#0c8375", dark: "#3fd1bf" }
     surface: { style: grid, look: city, size: 0.95 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -270,7 +270,7 @@ planets:
     kitId: kit.board
     planet: { en: Doodle Planet, zh: 涂鸦星 }
     ext: .kboard
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#966e00", dark: "#ffd04d" }
     surface: { style: patches, look: terra, size: 1.0, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -343,7 +343,7 @@ planets:
     kitId: kit.photo
     planet: { en: Darkroom Planet, zh: 暗房星 }
     ext: .psd
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#087fa1", dark: "#4ccbf0" }
     surface: { style: swirl, look: storm, size: 1.1, tilt: 0.5 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -418,7 +418,7 @@ planets:
     kitId: kit.film
     planet: { en: Cinema Planet, zh: 电影星 }
     ext: .kfilm
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#2d2f3a", dark: "#a3a7b8" }
     surface: { style: bands, look: gas, size: 1.12, ring: true, tilt: 0.12 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -491,7 +491,7 @@ planets:
     kitId: kit.doc
     planet: { en: Press Planet, zh: 印刷星 }
     ext: .docx
-    version: 0.2.7
+    version: 0.2.2026123007
     color: { light: "#2b5cd9", dark: "#6b9bff" }
     surface: { style: grid, look: terra, size: 1.05, tilt: 0.41 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -563,7 +563,7 @@ planets:
     kitId: kit.sheet
     planet: { en: Finance Planet, zh: 金融星 }
     ext: .xlsx
-    version: 0.2.7
+    version: 0.2.2026123007
     color: { light: "#1a8641", dark: "#4fd17b" }
     surface: { style: grid, look: city, size: 1.08, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -635,7 +635,7 @@ planets:
     kitId: kit.slide
     planet: { en: Theater Planet, zh: 剧场星 }
     ext: .kslide
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#c0550d", dark: "#ff9a55" }
     surface: { style: swirl, look: gas, size: 1.3, moons: 2, tilt: 0.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -708,7 +708,7 @@ planets:
     kitId: kit.pdf
     planet: { en: Archive Planet, zh: 档案星 }
     ext: .pdf
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#db3527", dark: "#ff7a6b" }
     surface: { style: craters, look: rock, size: 0.86 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -782,7 +782,7 @@ planets:
     kitId: kit.motion
     planet: { en: Fireworks Planet, zh: 烟花星 }
     ext: .kmotion
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#b03fd6", dark: "#d27cf0" }
     surface: { style: swirl, look: lava, size: 1.05 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -855,7 +855,7 @@ planets:
     kitId: kit.cad
     planet: { en: Construction Planet, zh: 工地星 }
     ext: .dxf
-    version: 0.2.7
+    version: 0.2.2026123007
     color: { light: "#4f6d8a", dark: "#8eabc8" }
     surface: { style: craters, look: rock, size: 1.05, ring: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -929,7 +929,7 @@ planets:
     kitId: kit.html
     planet: { en: Web Planet, zh: 网页星 }
     ext: .html
-    version: 0.2.7
+    version: 0.2.2026123007
     color: { light: "#b64b22", dark: "#ff986b" }
     surface: { style: grid, look: storm, size: 0.92, clouds: true }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -973,7 +973,7 @@ planets:
     kitId: kit.scene
     planet: { en: Worldbuilding Planet, zh: 造物星 }
     ext: .kscene
-    version: 0.2.8
+    version: 0.2.2026123007
     color: { light: "#9a5a22", dark: "#e3a46b" }
     surface: { style: craters, look: terra, size: 1.2, ring: true, moons: 2 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
@@ -1017,21 +1017,21 @@ planets:
       - { name: object.transform, what: { en: Set an object's transform, zh: 设置物体变换 } }
     ship: { en: Agent ship landing on scene to model a scene and render a camera view, zh: Agent 飞船降落 scene，搭建场景并渲染相机画面 }
 
-  - id: design
+  - id: mockup
     order: 14
-    name: design
+    name: mockup
     cluster: design
-    kitId: kit.design
+    kitId: kit.mockup
     planet: { en: Interface Planet, zh: 界面星 }
-    ext: .kdesign
-    version: 0.2.8
+    ext: .kmockup
+    version: 0.2.2026123007
     color: { light: "#00875f", dark: "#02da96" }
     surface: { style: patches, look: ice, size: 0.9, moons: 1 }
     # what the globe looks like on the star map, in words (keep it true to `surface`)
     world:
       en: "A small crystal world of neat facets, like components snapped to a grid. It has one moon."
       zh: "一颗切面整齐的小晶体星球，像吸附在网格上的组件。有一颗卫星。"
-    tagline: { en: Design interfaces with auto layout, reusable components and variables., zh: 用自动布局、可复用组件和变量设计界面。 }
+    tagline: { en: 'Design websites and apps with auto layout, reusable components and variables.', zh: 用自动布局、可复用组件和变量设计网站和应用。 }
     summary:
       en: An interface design kit with frames, shapes, text, auto layout, components, paint styles and variables. Its visual editor and AI tools operate the same design document.
       zh: 界面设计 kit，包含画框、图形、文字、自动布局、组件、颜色样式和变量。可视化编辑器与 AI 工具操作同一份设计文档。
@@ -1056,12 +1056,122 @@ planets:
         shape: spire
         title: { en: Prototyping, zh: 交互原型 }
         body: { en: Connect interface screens into a prototype and inspect the design through the same engine., zh: 将界面连接成交互原型，并通过同一个引擎检查设计。 }
-    formats: { native: [".kdesign"], opens: [".fig", ".sketch"] }
+    formats: { native: [".kmockup"], opens: [".fig", ".sketch"] }
     commands:
       - { name: node.add, what: { en: 'Add a frame, a shape or text', zh: 新建画框、形状或文字 } }
       - { name: component.add, what: { en: Make a component, zh: 创建组件 } }
       - { name: text.style, what: { en: Style text, zh: 设置文字样式 } }
-    ship: { en: Agent ship landing on design to assemble an interface and inspect its render, zh: Agent 飞船降落 design，搭建界面并检查渲染结果 }
+    ship: { en: Agent ship landing on mockup to assemble an interface and inspect its render, zh: Agent 飞船降落 mockup，搭建界面并检查渲染结果 }
+
+  - id: design
+    order: 15
+    name: design
+    cluster: design
+    kitId: kit.design
+    planet: { en: Poster Planet, zh: 海报星 }
+    ext: .kdesign
+    version: 0.2.2026123007
+    color: { light: "#be185d", dark: "#f9a8d4" }
+    surface: { style: bands, look: gas, size: 1.06, moons: 2, tilt: 0.32 }
+    # what the globe looks like on the star map, in words (keep it true to `surface`)
+    world:
+      en: "A rose gas world, its bands like paint drawn across wet paper. Two small moons follow it, like the same poster in other sizes."
+      zh: "一颗玫瑰色的气态星球，色带像颜料在湿纸上拉开。两颗小卫星跟着它，像同一张海报的另外两个尺寸。"
+    tagline: { en: 'Posters, covers and social posts, in every size you need.', zh: 海报、封面和社媒图，要几个尺寸就有几个。 }
+    summary:
+      en: >-
+        A graphic design kit for posters, covers, logos, cards and social posts. Say what the page is for and it is laid
+        out from your words; everything on it stays a layer you can change, and the other sizes follow the first.
+      zh: 平面设计 kit，做海报、封面、Logo、名片和社媒图。说清楚这一页要做什么，它就用你的文字排好版；页面上的每样东西都是能改的图层，其他尺寸会跟着第一张变。
+    capabilities:
+      - id: compose
+        building: { en: Poster Studio, zh: 海报工作室 }
+        shape: screen
+        title: { en: From words to a page, zh: 从文字到版面 }
+        body: { en: 'Give the words, pick an arrangement and a look, and get a finished page of any size.', zh: 给出文字，选一种排法和一套配色，得到一张任意尺寸、排好版的页面。 }
+      - id: sizes
+        building: { en: Size Workshop, zh: 尺寸工坊 }
+        shape: stack
+        title: { en: 'One design, many sizes', zh: 一个设计，多个尺寸 }
+        body: { en: 'Make a square post, a banner or a story from the same page. Each follows the first until you change something there.', zh: 用同一张页面做方形图、横幅和竖版长图。它们都跟着第一张变，直到你在那一张上单独改了什么。 }
+      - id: layers
+        building: { en: Layer Yard, zh: 图层工场 }
+        shape: block
+        title: { en: Words that stay words, zh: 字始终是字 }
+        body: { en: 'Texts, shapes, pictures and QR codes are layers. Frames lay them out and make room when the words get longer.', zh: 文字、图形、图片和二维码都是图层。画框负责排版，文字变长时会自己让出位置。 }
+      - id: brand
+        building: { en: Brand Tower, zh: 品牌塔 }
+        shape: tower
+        title: { en: Brand colors and text styles, zh: 品牌色和文字样式 }
+        body: { en: 'Name your colors and text styles once, and change them everywhere at once.', zh: 颜色和文字样式只起一次名字，改一处，整个设计都跟着变。 }
+      - id: export
+        building: { en: Print Dock, zh: 出图码头 }
+        shape: crane
+        title: { en: Files for screen and print, zh: 屏幕和印刷用的文件 }
+        body: { en: 'Export PNG, JPEG, SVG and PDF. Open an SVG and go on editing its shapes.', zh: 导出 PNG、JPEG、SVG 和 PDF。也能直接打开 SVG，接着改里面的图形。 }
+    formats: { native: [".kdesign"], opens: [".svg"] }
+    commands:
+      - { name: page.compose, what: { en: Lay out a page from your words, zh: 用你的文字排出一张页面 } }
+      - { name: page.adapt, what: { en: Make the same page in another size, zh: 把同一张页面做成另一个尺寸 } }
+      - { name: text.add, what: { en: Add text, zh: 添加文字 } }
+      - { name: swatch.add, what: { en: Name a brand color, zh: 添加一个品牌色 } }
+      - { name: code.add, what: { en: Add a QR code, zh: 添加二维码 } }
+    ship: { en: Agent ship landing on design to lay out a poster and make its square post, zh: Agent 飞船降落 design，排好海报，再做一张方形图 }
+
+  - id: music
+    order: 16
+    name: music
+    cluster: video
+    kitId: kit.music
+    planet: { en: Melody Planet, zh: 旋律星 }
+    ext: .kmusic
+    version: 0.2.2026123007
+    color: { light: "#0f766e", dark: "#5eead4" }
+    surface: { style: swirl, look: dunes, size: 1.02, moons: 1, tilt: 0.24 }
+    # what the globe looks like on the star map, in words (keep it true to `surface`)
+    world:
+      en: "A teal desert world. Long ridges run round it like a sound wave, and its one moon keeps the beat."
+      zh: "一颗青绿色的沙丘星球，一道道长长的沙脊像声波绕着它走，还有一颗卫星给它打拍子。"
+    tagline: { en: Write songs that end when the picture ends., zh: 写歌、配乐，和画面一起收尾。 }
+    summary:
+      en: >-
+        A music kit for songs and backing tracks. Chords, bass lines and beats are notes you can change, played by the
+        kit's own instruments, and a song can be made exactly as long as the video it belongs to.
+      zh: 音乐 kit，写歌，也做配乐和伴奏。和弦、贝斯和鼓点都是能改的音符，用 kit 自带的乐器演奏，还能把一首歌做成和视频一样长。
+    capabilities:
+      - id: arrange
+        building: { en: Arrangement Hall, zh: 编曲大厅 }
+        shape: stack
+        title: { en: 'Sections, tracks and clips', zh: 段落、音轨和片段 }
+        body: { en: Sections name the verse and the chorus. Clips play a pattern wherever you put them., zh: 段落标出主歌和副歌。片段放在哪里，就在哪里演奏它的乐句。 }
+      - id: notes
+        building: { en: Piano Roll Bridge, zh: 钢琴卷帘桥 }
+        shape: columns
+        title: { en: Notes and patterns, zh: 音符和乐句 }
+        body: { en: 'Write chords, bass lines and beats as notes. Change a pattern and every clip that plays it follows.', zh: 和弦、贝斯和鼓点都写成音符。改一个乐句，所有用到它的片段都跟着变。 }
+      - id: instruments
+        building: { en: Instrument Foundry, zh: 乐器工坊 }
+        shape: dome
+        title: { en: Its own instruments, zh: 自带乐器 }
+        body: { en: 'Piano, strings, guitar, bass, drums and synthesizers come with the kit, with effects, sends and automation.', zh: 钢琴、弦乐、吉他、贝斯、鼓和合成器都随 kit 提供，还有效果器、发送和自动化。 }
+      - id: fit
+        building: { en: Clock Tower, zh: 钟楼 }
+        shape: spire
+        title: { en: As long as the picture, zh: 和画面一样长 }
+        body: { en: 'Ask for 30 seconds: whole phrases are repeated or dropped, the tempo moves a little, and the ending stays.', zh: 说要 30 秒：它按整句重复或删减，再稍微调整速度，结尾始终完整。 }
+      - id: export
+        building: { en: Sound Dock, zh: 声音码头 }
+        shape: crane
+        title: { en: WAV and MIDI, zh: WAV 和 MIDI }
+        body: { en: 'Export the song as one WAV file or one for each track. Bring in MIDI files and write them.', zh: 把整首歌导出成一个 WAV，或者每条音轨一个。MIDI 文件可以导入，也可以导出。 }
+    formats: { native: [".kmusic"], opens: [".mid"] }
+    commands:
+      - { name: section.add, what: { en: Add a verse or a chorus, zh: 添加主歌或副歌 } }
+      - { name: track.add, what: { en: Add a track with an instrument, zh: 添加一条带乐器的音轨 } }
+      - { name: pattern.add, what: { en: Write a pattern of notes, zh: 写一个乐句 } }
+      - { name: clip.add, what: { en: Play a pattern on a track, zh: 让音轨演奏一个乐句 } }
+      - { name: song.fit, what: { en: Make the song an exact length, zh: 把歌做成准确的长度 } }
+    ship: { en: Agent ship landing on music to write a 30-second track for a video, zh: Agent 飞船降落 music，给一段视频写 30 秒的配乐 }
 
 stations:
   - id: bazaar

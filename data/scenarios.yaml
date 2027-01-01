@@ -43,7 +43,7 @@ scene:
     title: { en: Animated scene, zh: 场景动画 }
     body: { en: Set keyframes and animation curves, then render the scene from a camera., zh: 设置关键帧和动画曲线，再从相机渲染场景。 }
 
-design:
+mockup:
   - id: app-interface
     art: page-spread
     uses: [frames, layout]
@@ -317,3 +317,37 @@ cad:
     body:
       en: Type the commands you already know, array the parking bays, and keep everything in DXF.
       zh: 敲熟悉的命令，阵列出停车位，所有内容都保存在 DXF 里。
+
+design:
+  - id: event-poster
+    art: design-poster
+    uses: [compose, layers]
+    title: { en: Event poster, zh: 活动海报 }
+    body: { en: 'Give the name, the date and the place, pick an arrangement, then move and change anything on the page.', zh: 给出名字、日期和地点，选一种排法，页面上的每样东西都还能再移、再改。 }
+  - id: social-set
+    art: design-sizes
+    uses: [sizes, layers]
+    title: { en: One poster in every size, zh: 一张海报，各种尺寸 }
+    body: { en: 'Make the square post and the story from the poster. A new date is written once.', zh: 从海报做出方形图和竖版长图。日期改了，只写一次。 }
+  - id: brand-cards
+    art: design-brand
+    uses: [brand, export]
+    title: { en: Cards and posts in your colors, zh: 品牌名片和配图 }
+    body: { en: 'Keep your colors and text styles by name, use them on cards, covers and posts, and export PDF for print.', zh: 给颜色和文字样式起好名字，用在名片、封面和配图上，再导出 PDF 去印刷。 }
+
+music:
+  - id: video-score
+    art: music-arrange
+    uses: [arrange, fit]
+    title: { en: Music for a video, zh: 视频配乐 }
+    body: { en: 'Write a short track and fit it to the exact length of the cut, with its ending kept.', zh: 写一段短配乐，再对准剪辑的长度，结尾保持完整。 }
+  - id: backing-track
+    art: music-roll
+    uses: [notes, instruments]
+    title: { en: Backing track, zh: 伴奏 }
+    body: { en: 'Chords, a bass line and a beat, written as notes and played by the kit''s own instruments.', zh: 和弦、贝斯和鼓点都写成音符，用 kit 自带的乐器演奏。 }
+  - id: mix-stems
+    art: music-mix
+    uses: [instruments, export]
+    title: { en: Mix and hand over, zh: 混音和交付 }
+    body: { en: 'Set volume, pan and effects, then export the mix or one WAV file for each track.', zh: 调好音量、声像和效果器，导出整首混音，或者每条音轨一个 WAV。 }

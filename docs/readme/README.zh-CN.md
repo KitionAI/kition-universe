@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe：Kition 的 3D 星图，Kition 是为 AI 准备的开源专业软件套件。kit 星球、场景星系，以及 AI Agent 在真实文件上干活的录制回放。
+Kition Universe：Kition 的 3D 星图，Kition 是为 AI 准备的开源专业软件套件。16 颗 kit 星球、场景星系，以及 AI Agent 在真实文件上干活的录制回放。
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 
 ## 在这里可以做什么
 
-### 逛 kit 星球
+### 逛 16 颗星球，一个 kit 一颗
 
-每颗星球都是一个不同的世界：海洋星球、气态巨行星、城市网格、熔岩星球。点一颗星球看它能做什么，再降落下去逛它的城市，城里每栋建筑都是这个 kit 的一项能力。
+每个 kit 有自己的世界：海洋星球、气态巨行星、城市网格、熔岩星球。点一颗星球看它能做什么，再降落下去逛它的城市，城里每栋建筑都是这个 kit 的一项能力。
 
 ### 看 AI Agent 干活
 
@@ -56,7 +56,7 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 
 ## 16 个 kit
 
-每个 kit 是一颗星球。Design、Mockup 和 Music 还没有自己的星球；星图上的 design 星球，介绍的是现在叫 Mockup 的 kit。
+每个 kit 是一颗星球。
 
 | Kit | 编辑什么 | 文件 | 它的星球 |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Kition Universe 让你一眼看清这一切。它回答三个问题：每个 kit
 | [**cad**](https://universe.kition.ai/planet/cad/) | 二维工程制图 | `.dxf` | 陨石坑岩石星 |
 | [**html**](https://universe.kition.ai/planet/html/) | 网页 | `.html` | 风暴星球 |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 三维场景 | `.kscene` | 海洋星球 |
-| [**design**](https://github.com/KitionAI/kition-design) | 海报、封面和社交媒体配图 | `.kdesign` | 还没上星图 |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | 网站和应用界面 | `.kmockup` | 还没上星图 |
-| [**music**](https://github.com/KitionAI/kition-music) | 歌曲和伴奏 | `.kmusic` | 还没上星图 |
+| [**design**](https://github.com/KitionAI/kition-design) | 海报、封面和社交媒体配图 | `.kdesign` | 气态巨行星 |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | 网站和应用界面 | `.kmockup` | 晶体星球 |
+| [**music**](https://github.com/KitionAI/kition-music) | 歌曲和伴奏 | `.kmusic` | 沙丘星球 |
 
 ## 需要知道的
 

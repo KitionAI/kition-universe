@@ -9,8 +9,8 @@ import { scenarioGalaxies, scenarioAsks } from '../src/lib/scenarioGalaxies.ts';
 const ORDER = [...KIT_IDS];
 const LINES = {
   office: ['note', 'table', 'board', 'doc', 'sheet', 'slide', 'pdf', 'html'],
-  design: ['photo', 'design'],
-  video: ['film', 'motion'],
+  design: ['photo', 'design', 'mockup'],
+  video: ['film', 'motion', 'music'],
   cad: ['cad', 'scene'],
 };
 const LOOKS = ['terra', 'gas', 'rock', 'storm', 'city', 'lava', 'ice', 'dunes'];

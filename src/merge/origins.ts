@@ -14,7 +14,9 @@ export const ORIGINS: Record<string, string> = {
   slide: '050c7c7505 2c2f1h6h5f5c 7a9b9677 36283a4836 9ajij097 f9hch6f9',
   scene: '7jaidjak7j 7j8g4c385380c0f3h8gccgdj 4c7baddbgc 38a6h8',
   html: 'akhhkah3a0330a3hak afeefae6a5665a6eaf akafaaa5a0 hheeaa6633 kafaaa5a0a h3e6aa6e3h',
+  mockup: '22297ec9c222 c2i4ibc9 7edgib 52569692 e6e8g9g7e6',
   design: 'akdggag5d18053487fak akbdga bd9848 98c5g5 c5d1 9880 7fbd',
+  music: '15gh 32ie 1532 ghgfie 5768776657 899aa99889 bbccdbcabb',
 };
 export interface Figure { /** its stars */ P: [number, number][]; /** its lines, from star to star */ S: [number, number][] }
 const made = new Map<string, Figure>();

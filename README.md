@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: a 3D star map of Kition, the open pro suite for AI. Kit planets, scenario galaxies, and replays of AI agents doing real work on real files.
+Kition Universe: a 3D star map of Kition, the open pro suite for AI. 16 kit planets, scenario galaxies, and replays of AI agents doing real work on real files.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe is the place to see all of that at a glance. It answers three qu
 
 ## What you can do here
 
-### Visit the kit planets
+### Visit 16 planets, one per kit
 
-Every planet is a world of its own: an ocean planet, a gas giant, a city grid, a lava world. Click a planet to see what the kit makes, then land on it and walk its city, where every building is something the kit can do.
+Each kit has its own world: an ocean planet, a gas giant, a city grid, a lava world. Click a planet to see what the kit makes, then land on it and walk its city, where every building is something the kit can do.
 
 ### Watch an agent at work
 
@@ -56,7 +56,7 @@ From the overview, point at a scenario galaxy to see lines to the kit planets it
 
 ## The 16 kits
 
-Each kit is one planet. Design, Mockup and Music do not have theirs yet; the design planet on the map shows the kit that is now Mockup.
+Each kit is one planet.
 
 | Kit | What it edits | File | Its planet |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Each kit is one planet. Design, Mockup and Music do not have theirs yet; the des
 | [**cad**](https://universe.kition.ai/planet/cad/) | 2D technical drawings | `.dxf` | Cratered rock |
 | [**html**](https://universe.kition.ai/planet/html/) | Web pages | `.html` | Storm world |
 | [**scene**](https://universe.kition.ai/planet/scene/) | 3D scenes | `.kscene` | Ocean world |
-| [**design**](https://github.com/KitionAI/kition-design) | Posters, covers and social posts | `.kdesign` | Not on the map yet |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites and apps | `.kmockup` | Not on the map yet |
-| [**music**](https://github.com/KitionAI/kition-music) | Songs and backing tracks | `.kmusic` | Not on the map yet |
+| [**design**](https://github.com/KitionAI/kition-design) | Posters, covers and social posts | `.kdesign` | Gas giant |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Websites and apps | `.kmockup` | Crystal world |
+| [**music**](https://github.com/KitionAI/kition-music) | Songs and backing tracks | `.kmusic` | Dune world |
 
 ## Good to know
 

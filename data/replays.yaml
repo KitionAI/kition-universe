@@ -18,6 +18,7 @@
 #   photo / product-retouch  - Hue/Saturation adjustment layers on fabric swatches, not a product photo.
 #   photo / social-set       - one Instagram image; no photo sample has export steps.
 #   film / interview-cut     - a lower third over interview footage; no splitting or trimming.
+#   design / brand-cards     - one square post in a shop's own colours; no card, no PDF export.
 #
 # html: ten of the eleven html samples are a single `file.setSource` step, so the landing-page
 # entry can only have ONE frame (the schema asks for 3 to 5). The only html sample with more
@@ -555,10 +556,10 @@
       say: { en: Frame it with an orthographic camera, zh: 用正交相机取景 }
       lights: [render]
 
-# ── design ───────────────────────────────────────────────────────────────────
-- kit: design
+# ── mockup ───────────────────────────────────────────────────────────────────
+- kit: mockup
   scenario: app-interface
-  sample: design/plant-care-login
+  sample: mockup/plant-care-login
   goal:
     en: Design a mobile sign-in screen with auto layout.
     zh: 用自动布局设计一个手机登录界面。
@@ -579,9 +580,9 @@
       say: { en: Add the status bar and home indicator, zh: 加上状态栏和底部横条 }
       lights: [frames]
 
-- kit: design
+- kit: mockup
   scenario: connected-prototype
-  sample: design/habit-app-onboarding-flow
+  sample: mockup/habit-app-onboarding-flow
   goal:
     en: Design a three-screen onboarding flow and link it as a prototype.
     zh: 设计三屏的新手引导流程，并连成可点击的原型。
@@ -598,3 +599,111 @@
     - upto: 64
       say: { en: Link the buttons into a prototype flow, zh: 把按钮连成原型流程 }
       lights: [prototype]
+
+# ── design ───────────────────────────────────────────────────────────────────
+- kit: design
+  scenario: event-poster
+  sample: design/spring-tea-festival-poster
+  goal:
+    en: Design a poster for a spring tea festival.
+    zh: 做一张春茶节的海报。
+  frames:
+    - upto: 2
+      say: { en: Set the paper and hang the sun, zh: 铺好底色，挂上太阳 }
+      lights: [layers]
+    - upto: 6
+      say: { en: Lay four ranges of hills behind each other, zh: 一层一层铺开四重远山 }
+      lights: [layers]
+    - upto: 12
+      say: { en: Draw the rows of tea and begin the words, zh: 画出一行行茶树，写下第一行字 }
+      lights: [layers]
+    - upto: 16
+      say: { en: 'Add the seal, the name and the date', zh: 加上印章、名字和日期 }
+      lights: [layers]
+
+- kit: design
+  scenario: social-set
+  sample: design/autumn-market-poster
+  goal:
+    en: Design a market poster, then make it a square post and a story.
+    zh: 做一张集市海报，再把它变成方形图和竖版长图。
+  frames:
+    - upto: 21
+      say: { en: 'Name the colors and text styles, hang the awning', zh: 定好颜色和文字样式，挂上雨棚 }
+      lights: [brand, layers]
+    - upto: 23
+      say: { en: Write the heading, zh: 写上标题 }
+      lights: [layers]
+    - upto: 29
+      say: { en: Draw the pumpkins and an apple, zh: 画上南瓜和一个苹果 }
+      lights: [layers]
+    - upto: 34
+      say: { en: Put the date and the place in a frame, zh: 把日期和地点放进画框 }
+      lights: [layers]
+    - upto: 37
+      say: { en: 'Add a QR code, then make the square post and the story', zh: 加上二维码，再做出方形图和竖版长图 }
+      lights: [layers, sizes]
+
+- kit: design
+  scenario: brand-cards
+  sample: design/coffee-shop-opening
+  goal:
+    en: Make an opening post in a coffee shop's own colors.
+    zh: 用一家咖啡店自己的颜色做一张开业配图。
+  frames:
+    - upto: 7
+      say: { en: Name the shop's colors and set the table, zh: 给店里的颜色起好名字，摆上桌面 }
+      lights: [brand]
+    - upto: 11
+      say: { en: Draw the saucer and the cup, zh: 画出杯碟和杯子 }
+      lights: [layers]
+    - upto: 14
+      say: { en: Pour the coffee and a heart of milk, zh: 倒上咖啡，拉一颗奶泡爱心 }
+      lights: [layers]
+    - upto: 17
+      say: { en: 'Write the news, the address and the name', zh: 写上消息、地址和店名 }
+      lights: [layers]
+
+# ── music ────────────────────────────────────────────────────────────────────
+- kit: music
+  scenario: video-score
+  sample: music/thirty-second-launch-track
+  goal:
+    en: Write a track for a launch video, exactly thirty seconds long.
+    zh: 给一段发布视频写配乐，正好三十秒。
+  frames:
+    - upto: 9
+      say: { en: Name four sections and pick a guitar pattern, zh: 标出四个段落，写一段吉他拨弦 }
+      lights: [arrange, notes]
+    - upto: 15
+      say: { en: Bring in the tambourine and the drums, zh: 加入铃鼓和鼓组 }
+      lights: [notes, instruments]
+    - upto: 19
+      say: { en: Put a bass line under them, zh: 在下面垫上贝斯 }
+      lights: [notes, instruments]
+    - upto: 26
+      say: { en: 'Lift the peak with piano and a hook', zh: 用钢琴和一句旋律把高潮托起来 }
+      lights: [notes, instruments]
+    - upto: 41
+      say: { en: 'Write the last hit, mix it and fit it to 30 seconds', zh: 写好最后一击，混音，再对准 30 秒 }
+      lights: [instruments, fit]
+
+- kit: music
+  scenario: backing-track
+  sample: music/night-drive-synthwave
+  goal:
+    en: Build a night-drive track from a bass line up.
+    zh: 从一条贝斯开始，写一首夜间开车的曲子。
+  frames:
+    - upto: 8
+      say: { en: Set the tempo and key and start a pulsing bass, zh: 定好速度和调，先起一条律动的贝斯 }
+      lights: [arrange, notes]
+    - upto: 16
+      say: { en: 'Open its filter, add a wide pad and the drums', zh: 打开滤波，加上宽阔的铺底和鼓 }
+      lights: [instruments, notes]
+    - upto: 19
+      say: { en: Break the chords into an arpeggio, zh: 把和弦拆成琶音 }
+      lights: [notes]
+    - upto: 33
+      say: { en: 'Add the lead, a shared room and the final mix', zh: 加上主旋律、共用的混响和最后的混音 }
+      lights: [instruments]

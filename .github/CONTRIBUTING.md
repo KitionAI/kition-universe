@@ -150,7 +150,7 @@ freest spot, at least 100 units from every other galaxy.
   { id:'event-planning', form:'hub', hub:'table', name:c('Event Planning','活动策划'), color:'#7fd0a8', position:[144,0,-443],
     summary:c('Track the tasks, design the poster and send out a signed form.','跟踪任务、设计海报，再发出签好的表单。'),
     outcome:c('A task tracker, an event poster and a filled registration form.','任务跟踪表、活动海报和填好的报名表。'),
-    kits:[k('table','task-tracker'),k('photo','event-poster'),k('pdf','fill-sign')],
+    kits:[k('table','task-tracker'),k('design','event-poster'),k('pdf','fill-sign')],
     by:{ name:'Mira Okafor', github:'mira-okafor' }, added:'2026-11-15' },
 
   // in scenarioAsks:

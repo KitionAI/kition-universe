@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: un mapa estelar en 3D de Kition, la suite profesional abierta para la IA. Planetas de los kits, galaxias de escenarios y grabaciones de agentes de IA haciendo trabajo real en archivos reales.
+Kition Universe: un mapa estelar en 3D de Kition, la suite profesional abierta para la IA. 16 planetas, uno por kit, galaxias de escenarios y grabaciones de agentes de IA haciendo trabajo real en archivos reales.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe es el lugar para verlo todo de un vistazo. Responde a tres pregu
 
 ## Qué puedes hacer aquí
 
-### Visitar los planetas de los kits
+### Visitar 16 planetas, uno por kit
 
-Cada planeta es un mundo propio: un planeta océano, un gigante gaseoso, una ciudad en cuadrícula, un mundo de lava. Haz clic en un planeta para ver qué crea el kit; luego aterriza y recorre su ciudad, donde cada edificio es algo que el kit sabe hacer.
+Cada kit tiene su propio mundo: un planeta océano, un gigante gaseoso, una ciudad en cuadrícula, un mundo de lava. Haz clic en un planeta para ver qué crea el kit; luego aterriza y recorre su ciudad, donde cada edificio es algo que el kit sabe hacer.
 
 ### Ver a un agente trabajar
 
@@ -56,7 +56,7 @@ Desde la vista general, señala una galaxia de escenario para ver las líneas ha
 
 ## Los 16 kits
 
-Cada kit es un planeta. Design, Mockup y Music todavía no tienen el suyo; el planeta design del mapa muestra el kit que ahora se llama Mockup.
+Cada kit es un planeta.
 
 | Kit | Qué edita | Archivo | Su planeta |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Cada kit es un planeta. Design, Mockup y Music todavía no tienen el suyo; el pl
 | [**cad**](https://universe.kition.ai/planet/cad/) | Dibujo técnico 2D | `.dxf` | Roca con cráteres |
 | [**html**](https://universe.kition.ai/planet/html/) | Páginas web | `.html` | Mundo de tormentas |
 | [**scene**](https://universe.kition.ai/planet/scene/) | Escenas 3D | `.kscene` | Mundo océano |
-| [**design**](https://github.com/KitionAI/kition-design) | Carteles, portadas y publicaciones para redes sociales | `.kdesign` | Aún no está en el mapa |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Sitios web y aplicaciones | `.kmockup` | Aún no está en el mapa |
-| [**music**](https://github.com/KitionAI/kition-music) | Canciones y pistas de acompañamiento | `.kmusic` | Aún no está en el mapa |
+| [**design**](https://github.com/KitionAI/kition-design) | Carteles, portadas y publicaciones para redes sociales | `.kdesign` | Gigante gaseoso |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Sitios web y aplicaciones | `.kmockup` | Mundo de cristal |
+| [**music**](https://github.com/KitionAI/kition-music) | Canciones y pistas de acompañamiento | `.kmusic` | Mundo de dunas |
 
 ## Conviene saber
 

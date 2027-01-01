@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe: bản đồ sao 3D của Kition, bộ phần mềm chuyên nghiệp mở dành cho AI. Các hành tinh kit, các thiên hà kịch bản và bản phát lại cảnh tác tử AI làm việc thật trên tệp thật.
+Kition Universe: bản đồ sao 3D của Kition, bộ phần mềm chuyên nghiệp mở dành cho AI. 16 hành tinh, mỗi kit một hành tinh, các thiên hà kịch bản và bản phát lại cảnh tác tử AI làm việc thật trên tệp thật.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe là nơi để nhìn thấy tất cả những điều đó tron
 
 ## Bạn có thể làm gì ở đây
 
-### Ghé thăm các hành tinh kit
+### Ghé thăm 16 hành tinh, mỗi kit một hành tinh
 
-Mỗi hành tinh là một thế giới riêng: hành tinh đại dương, hành tinh khí khổng lồ, thành phố ô lưới, thế giới dung nham. Nhấp vào một hành tinh để xem kit làm ra được gì, rồi hạ cánh và đi dạo trong thành phố của nó, nơi mỗi tòa nhà là một việc kit làm được.
+Mỗi kit có một thế giới riêng: hành tinh đại dương, hành tinh khí khổng lồ, thành phố ô lưới, thế giới dung nham. Nhấp vào một hành tinh để xem kit làm ra được gì, rồi hạ cánh và đi dạo trong thành phố của nó, nơi mỗi tòa nhà là một việc kit làm được.
 
 ### Xem tác tử làm việc
 
@@ -56,7 +56,7 @@ Các sản phẩm xây trên kit là những hành tinh trong Thiên hà sản p
 
 ## 16 kit
 
-Mỗi kit là một hành tinh. Design, Mockup và Music chưa có hành tinh riêng; hành tinh design trên bản đồ giới thiệu kit nay mang tên Mockup.
+Mỗi kit là một hành tinh.
 
 | Kit | Chỉnh sửa gì | Tệp | Hành tinh |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Mỗi kit là một hành tinh. Design, Mockup và Music chưa có hành tinh ri
 | [**cad**](https://universe.kition.ai/planet/cad/) | Bản vẽ kỹ thuật 2D | `.dxf` | Đá nhiều hố va chạm |
 | [**html**](https://universe.kition.ai/planet/html/) | Trang web | `.html` | Thế giới bão |
 | [**scene**](https://universe.kition.ai/planet/scene/) | Cảnh 3D | `.kscene` | Thế giới đại dương |
-| [**design**](https://github.com/KitionAI/kition-design) | Áp phích, ảnh bìa và bài đăng mạng xã hội | `.kdesign` | Chưa có trên bản đồ |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Trang web và ứng dụng | `.kmockup` | Chưa có trên bản đồ |
-| [**music**](https://github.com/KitionAI/kition-music) | Bài hát và nhạc đệm | `.kmusic` | Chưa có trên bản đồ |
+| [**design**](https://github.com/KitionAI/kition-design) | Áp phích, ảnh bìa và bài đăng mạng xã hội | `.kdesign` | Hành tinh khí khổng lồ |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Trang web và ứng dụng | `.kmockup` | Thế giới pha lê |
+| [**music**](https://github.com/KitionAI/kition-music) | Bài hát và nhạc đệm | `.kmusic` | Thế giới cồn cát |
 
 ## Điều nên biết
 

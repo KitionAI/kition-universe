@@ -2,7 +2,7 @@
 
 # Kition Universe
 
-Kition Universe : une carte stellaire en 3D de Kition, la suite professionnelle ouverte pour l’IA. Des planètes de kits, des galaxies de scénarios et des enregistrements d’agents IA qui font un vrai travail sur de vrais fichiers.
+Kition Universe : une carte stellaire en 3D de Kition, la suite professionnelle ouverte pour l’IA. 16 planètes, une par kit, des galaxies de scénarios et des enregistrements d’agents IA qui font un vrai travail sur de vrais fichiers.
 
 [universe.kition.ai](https://universe.kition.ai) · [Kition](https://kition.ai)
 
@@ -20,9 +20,9 @@ Kition Universe permet de voir tout cela d’un coup d’œil. Il répond à tro
 
 ## Ce que vous pouvez faire ici
 
-### Visiter les planètes des kits
+### Visiter 16 planètes, une par kit
 
-Chaque planète est un monde à part : une planète océan, une géante gazeuse, une ville en damier, un monde de lave. Cliquez sur une planète pour voir ce que le kit produit, puis atterrissez et parcourez sa ville, où chaque bâtiment correspond à quelque chose que le kit sait faire.
+Chaque kit a son propre monde : une planète océan, une géante gazeuse, une ville en damier, un monde de lave. Cliquez sur une planète pour voir ce que le kit produit, puis atterrissez et parcourez sa ville, où chaque bâtiment correspond à quelque chose que le kit sait faire.
 
 ### Regarder un agent travailler
 
@@ -56,7 +56,7 @@ Dans la vue d’ensemble, pointez une galaxie de scénario pour voir les lignes 
 
 ## Les 16 kits
 
-Chaque kit est une planète. Design, Mockup et Music n’ont pas encore la leur ; la planète design de la carte montre le kit qui s’appelle maintenant Mockup.
+Chaque kit est une planète.
 
 | Kit | Ce qu’il édite | Fichier | Sa planète |
 | --- | --- | --- | --- |
@@ -73,9 +73,9 @@ Chaque kit est une planète. Design, Mockup et Music n’ont pas encore la leur 
 | [**cad**](https://universe.kition.ai/planet/cad/) | Dessins techniques 2D | `.dxf` | Roche à cratères |
 | [**html**](https://universe.kition.ai/planet/html/) | Pages web | `.html` | Monde de tempêtes |
 | [**scene**](https://universe.kition.ai/planet/scene/) | Scènes 3D | `.kscene` | Monde océan |
-| [**design**](https://github.com/KitionAI/kition-design) | Affiches, couvertures et publications pour les réseaux sociaux | `.kdesign` | Pas encore sur la carte |
-| [**mockup**](https://github.com/KitionAI/kition-mockup) | Sites web et applications | `.kmockup` | Pas encore sur la carte |
-| [**music**](https://github.com/KitionAI/kition-music) | Chansons et pistes d’accompagnement | `.kmusic` | Pas encore sur la carte |
+| [**design**](https://github.com/KitionAI/kition-design) | Affiches, couvertures et publications pour les réseaux sociaux | `.kdesign` | Géante gazeuse |
+| [**mockup**](https://github.com/KitionAI/kition-mockup) | Sites web et applications | `.kmockup` | Monde de cristal |
+| [**music**](https://github.com/KitionAI/kition-music) | Chansons et pistes d’accompagnement | `.kmusic` | Monde de dunes |
 
 ## Bon à savoir
 

@@ -69,7 +69,9 @@ body:
         - label: cad
         - label: html
         - label: scene
+        - label: mockup
         - label: design
+        - label: music
   - type: checkboxes
     id: delivery
     attributes:

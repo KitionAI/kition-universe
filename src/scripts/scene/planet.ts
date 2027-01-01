@@ -47,8 +47,8 @@ const STYLES: Record<string, Style> = {
 };
 const PLANET_STYLE: Record<string, keyof typeof STYLES> = {
   note: 'stone', doc: 'stone', sheet: 'stone', pdf: 'stone',
-  photo: 'glass', motion: 'glass',
-  film: 'brick', slide: 'brick', board: 'brick',
+  photo: 'glass', motion: 'glass', music: 'glass',
+  film: 'brick', slide: 'brick', board: 'brick', design: 'brick',
   table: 'steel', cad: 'steel',
 };
 
